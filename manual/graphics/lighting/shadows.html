@@ -117,6 +117,18 @@
 <p>Lights can define the update rate for shadow updates. Value <code>1</code> means that the shadow will be updated every frame, value <code>0.5</code> defines every 2nd frame update, and so on. The inverted update rate equals the difference in frame in-between updates. This frame gap can be non-integer and a fractional part is accumulated thus while updates can happen only at sequential frames the total update average statistics will be close to the specified value.</p>
 <p>Lowering the update rate for the shadow improves the performance as the shadowmap rendering is called less often thus CPU and GPU performance increases.</p>
 <p>This rate can be additionally lowered when light is far away from the view via <em>Update Rate At Distance</em> property. For example, if light is near view, it will get normal frequent shadow updates but this rate will be scaled down linearly once camera start to move away from the light.</p>
+<h3 id="shadows-filtering">Shadows Filtering</h3>
+<p><img src="media/soft_point_shadows_pcss.gif" alt="Soft Shadows for Point Light with PCSS"></p>
+<p>Depending on the graphics quality shadows can be filtered using:</p>
+<ul>
+<li><code>Low</code> - 1x1 PCF filter,</li>
+<li><code>Medium</code> - 2x2 PCF filter,</li>
+<li><code>High</code> - 3x3 PCF filter,</li>
+<li><code>Ultra</code> - 32-tap PCSS filter.</li>
+</ul>
+<p><code>PCF</code> filtering offers good performance with a fixed-size penumbra size that softens the shadow edges.
+<code>PCSS</code> is more physically accurate as it varies penumbra size based on the distance to the shadow blocker and light source size. Directional Lights control shadow softness via <code>SourceAngle</code> property, point/spot lights are using <code>SourceRadius</code>. Use those properties to adjust the final look of the light.</p>
+<p>Use Graphics Quality window in Editor to preview shadows. Game uses values from <a href="../../editor/game-settings/graphics-settings.html">Graphics Settings</a> asset, which can be changed at runtime via <code>Graphics.ShadowsQuality</code>.</p>
 <h2 id="contact-shadows">Contact Shadows</h2>
 <p><img src="media/contact-shadows.gif" alt="Contact Shadows"></p>
 <p><strong>Contact Shadows</strong> are local-shadows, ray-traced in screen-space, and customizable per light. They can enrich the scene lighting by adding more details to the geometry. This feature can be controlled via the <strong>Contact Shadows Length</strong> value which defines the length of the rays for contact shadows computed via screen-space tracing. Set this to values higher than 0 to enable screen-space shadow rendering per-light. This improves the shadowing details. The actual ray distance is based on the pixel distance from the camera.</p>
@@ -131,7 +143,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/lighting/shadows.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/lighting/shadows.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -151,7 +163,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

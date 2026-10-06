@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>HOWTO: Create a curved and distorted UI | Flax Documentation </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="HOWTO: Create a curved and distorted UI | Flax Documentation ">
+    <meta name="generator" content="docfx 2.58.9.0">
+    
+    <link rel="shortcut icon" href="../../../favicon.ico">
+    <link rel="stylesheet" href="../../../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../../../styles/docfx.css">
+    <link rel="stylesheet" href="../../../styles/main.css">
+    <meta property="docfx:navrel" content="../../../toc.html">
+    <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    <meta property="docfx:newtab" content="true">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@flaxengine">
+    <meta name="og:title" content="HOWTO: Create a curved and distorted UI | Flax Documentation ">
+    <meta property="og:image" content="https://docs.flaxengine.com/media/social-image.jpg">
+  
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    </script>
+  </head>	  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand" href="https://www.flaxengine.com">
+        		<div style="text-align:center; line-height:45px">
+        	    <img id="logo" height="40" width="40" src="../../../logo.png" alt="">
+        		</div>
+        	  </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="howto-create-a-curved-and-distorted-ui">HOWTO: Create a curved and distorted UI</h1>
+
+<p>In this tutorial, you will learn how to create a custom post-process material for UI that makes it look curved and distorted with chromatic aberration. Such effect can be used on the player HUD (Heads-Up Display) to complete game stylization or implement specific art direction.</p>
+<h2 id="1-create-material">1. Create material</h2>
+<p><img src="media/curved-gui-1.png" alt="Create material"></p>
+<p>Create a new material and set its <strong>Domain</strong> to <strong>GUI</strong>. Then add a new <code>GPUTexture</code> parameter and set it&#39;s name to <strong>Input</strong>. This parameter will be assigned by the engine to texture with rendered underlying UI structure. This material will be able to display it in a custom way.</p>
+<h2 id="2-build-a-shader">2. Build a shader</h2>
+<p><img src="media/curved-gui-2.png" alt="Create material"></p>
+<p>Now, you can sample that <strong>Input</strong> texture to display its contents by plugging color into <strong>Emissive</strong> and alpha into <strong>Opacity</strong> of the material main node.</p>
+<p>In this example, you can see an advanced shader that samples a texture 3 times with a custom distortion effect. Code contents of nodes:</p>
+<p>1) Custom Global Code set to <code>Utilities</code>:</p>
+<pre><code class="lang-hlsl">// Reference: https://www.shadertoy.com/view/4lSGRw
+float2 ComputeUV(float2 uv, float k, float kcube)
+{
+    float2 t = uv - 0.5f;
+    float r2 = t.x * t.x + t.y * t.y;
+    float f = 0.;
+
+    if (kcube == 0.0)
+        f = 1.0f + r2 * k;
+    else
+        f = 1.0f + r2 * (k + kcube * sqrt(r2));
+
+    return f * t + 0.5f;   
+}
+
+float2 ComputeUV(float2 uv, float offsetScale)
+{
+    // Animated curvature, instead of using TimeParam you can plug constant value  
+    float k = 1.0 * sin(TimeParam * 0.9);
+    float kcube = 0.5 * sin(TimeParam);
+    float offset = 0.1 * sin(TimeParam * 0.5);
+    return ComputeUV(uv, k + offset * offsetScale, kcube);
+}
+</code></pre><p>2) Custom Code that takes <code>Texcoords</code> as input and outputs UVs to <code>Sample Texture</code> with <code>Linear Clamp</code> sampler:</p>
+<pre><code class="lang-hlsl">Output0 = float4(ComputeUV(Input0.xy, 1), 0, 1);
+</code></pre><p>3) Custom Code that takes <code>Texcoords</code> as input and outputs UVs to <code>Sample Texture</code> with <code>Linear Clamp</code> sampler:</p>
+<pre><code class="lang-hlsl">Output0 = float4(ComputeUV(Input0.xy, 0), 0, 1);
+</code></pre><p>4) Custom Code that takes <code>Texcoords</code> as input and outputs UVs to <code>Sample Texture</code> with <code>Linear Clamp</code> sampler:</p>
+<pre><code class="lang-hlsl">Output0 = float4(ComputeUV(Input0.xy, -1), 0, 1);
+</code></pre><p>5) Custom Code that takes all 3 texture samples and mixes them into the final color:</p>
+<pre><code class="lang-hlsl">float alpha = max(Input0.a, max(Input1.a, Input2.a));
+Output0 = float4(Input0.r, Input1.g, Input2.b, alpha);
+</code></pre><h2 id="3-add-rendertotexturecontrol">3. Add <code>RenderToTextureControl</code></h2>
+<p><img src="media/curved-gui-3.png" alt="Game UI"></p>
+<p>Setup you game UI hierarchy to contain <code>RenderToTextureControl</code> control which shoudl wrap the game UI.</p>
+<p><img src="media/curved-gui-4.png" alt="Game UI"></p>
+<p>Then, assign a custom material to the <strong>Draw Material</strong> property. It will be used to blit the rendered UI texture with a custom material.</p>
+<h2 id="3-test-it-out">3. Test it out!</h2>
+<p>Finally, adjust the exposed properties of the control and see the final results.</p>
+<p><img src="media/curved-gui.gif" alt="Final Results"></p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/ui/tutorials/create-curved-ui.md/#L1" class="contribution-link">Improve this Doc</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In This Article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            Copyright © 2012-2026 Wojciech Figat
+            
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../../../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

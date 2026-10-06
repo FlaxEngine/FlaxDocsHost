@@ -229,6 +229,44 @@ public bool AllowCSMBlending</code></pre>
   
   
   
+  <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_DefaultProbeCubemapFormat" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.DefaultProbeCubemapFormat"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_DefaultProbeCubemapFormat" class="expander" data-toggle="collapse">DefaultProbeCubemapFormat</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_DefaultProbeCubemapFormat" class="collapse in">
+  <div class="markdown level1 summary"><p>Environment Probes texture storage format. Controls the quality fo reflections and memory usage of probes data.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(1502)]
+[EditorDisplay(&quot;Quality&quot;, null)]
+public GraphicsSettings.ProbeCubemapFormats DefaultProbeCubemapFormat</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEditor.Content.Settings.GraphicsSettings.ProbeCubemapFormats.html">GraphicsSettings.ProbeCubemapFormats</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
   <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_DefaultProbeResolution" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.DefaultProbeResolution"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_DefaultProbeResolution" class="expander" data-toggle="collapse">DefaultProbeResolution</a></h4>
   
   <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_DefaultProbeResolution" class="collapse in">
@@ -423,7 +461,7 @@ public bool GenerateSDFOnModelImport</code></pre>
   <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_GICascadesBlending" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.GICascadesBlending"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_GICascadesBlending" class="expander" data-toggle="collapse">GICascadesBlending</a></h4>
   
   <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_GICascadesBlending" class="collapse in">
-  <div class="markdown level1 summary"><p>Enables cascades splits blending for Global Illumination.</p>
+  <div class="markdown level1 summary"><p>Enables smooth blending between Global Illumination cascade splits. If disabled, the transition uses dithering intended for temporal anti-aliasing. Smooth blending can expose rounded cascade boundaries when adjacent cascades contain significantly different lighting.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -461,7 +499,7 @@ public bool GICascadesBlending</code></pre>
   <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_GIProbesSpacing" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.GIProbesSpacing"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_GIProbesSpacing" class="expander" data-toggle="collapse">GIProbesSpacing</a></h4>
   
   <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_GIProbesSpacing" class="collapse in">
-  <div class="markdown level1 summary"><p>The Global Illumination probes spacing distance (in world units). Defines the quality of the GI resolution. Adjust to 200-500 to improve performance and lower frequency GI data.</p>
+  <div class="markdown level1 summary"><p>The global spacing between Global Illumination probes (in world units). Smaller values improve interior detail at a higher GPU cost. Values around 100-150 are a useful starting point for mixed interiors and exteriors; adjust to 200-500 for mostly outdoor scenes and lower-frequency GI. Changing this value recreates the DDGI probe resources and can change the automatic cascade layout.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -470,6 +508,7 @@ public bool GICascadesBlending</code></pre>
     <pre><code class="lang-csharp hljs">[EditorOrder(2120)]
 [Limit(50F, 1000F, 1F)]
 [EditorDisplay(&quot;Global Illumination&quot;, null)]
+[ValueCategory]
 public float GIProbesSpacing</code></pre>
   </div>
 
@@ -652,10 +691,128 @@ public int GlobalSurfaceAtlasResolution</code></pre>
   
   
   
+  <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_OcclusionBoundsScale" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.OcclusionBoundsScale"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_OcclusionBoundsScale" class="expander" data-toggle="collapse">OcclusionBoundsScale</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_OcclusionBoundsScale" class="collapse in">
+  <div class="markdown level1 summary"><p>The object bounds scale for occlusion culling to reduce popping artifacts caused by latency of visibility readback from GPU to CPU. Higher values inflate bounds which improves visual stability but lowers occlusion culling efficiency.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(1461)]
+[EditorDisplay(&quot;Culling&quot;, null)]
+[Limit(1F, 1.5F, 1F)]
+public float OcclusionBoundsScale</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Single</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_OcclusionBufferedFrames" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.OcclusionBufferedFrames"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_OcclusionBufferedFrames" class="expander" data-toggle="collapse">OcclusionBufferedFrames</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_OcclusionBufferedFrames" class="collapse in">
+  <div class="markdown level1 summary"><p>The number of buffered frames for the visibility query results readback from GPU (to avoid stalls). The higher value the more latency but less CPU stalls (to wait for GPU results). Higher values increase object popping artifacts.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(1460)]
+[EditorDisplay(&quot;Culling&quot;, null)]
+[Limit(1F, 4F, 1F)]
+public int OcclusionBufferedFrames</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Int32</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_OcclusionCulling" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.OcclusionCulling"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_OcclusionCulling" class="expander" data-toggle="collapse">OcclusionCulling</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_OcclusionCulling" class="collapse in">
+  <div class="markdown level1 summary"><p>The type of the occlusion culling (implements IOcclusionCulling) that will be used to test visibility of the objects and skip rendering occluded ones. Can be left empty to use frustum-culling only.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(1450)]
+[EditorDisplay(&quot;Culling&quot;, null)]
+[TypeReference]
+[CustomEditorAlias(&quot;FlaxEditor.CustomEditors.Editors.TypeNameEditor&quot;)]
+public string OcclusionCulling</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.String</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
   <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_PostProcessSettings" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.PostProcessSettings"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_PostProcessSettings" class="expander" data-toggle="collapse">PostProcessSettings</a></h4>
   
   <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_PostProcessSettings" class="collapse in">
-  <div class="markdown level1 summary"><p>The default Post Process settings. Can be overriden by PostFxVolume on a level locally, per camera or for a whole map.</p>
+  <div class="markdown level1 summary"><p>The default Post Process settings. Can be overridden by PostFxVolume on a level locally, per camera or for a whole map.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -880,44 +1037,6 @@ public Quality SSRQuality</code></pre>
   
   
   
-  <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_UseHDRProbes" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.UseHDRProbes"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_UseHDRProbes" class="expander" data-toggle="collapse">UseHDRProbes</a></h4>
-  
-  <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_UseHDRProbes" class="collapse in">
-  <div class="markdown level1 summary"><p>If checked, Environment Probes will use HDR texture format. Improves quality in very bright scenes at cost of higher memory usage.</p>
-</div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-
-  <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[EditorOrder(1502)]
-[EditorDisplay(&quot;Quality&quot;, null)]
-public bool UseHDRProbes</code></pre>
-  </div>
-
-  
-  
-  
-  <h5 class="fieldValue">Field Value</h5>
-  <table>
-    <tr>
-      <td>
-        <span class="xref">System.Boolean</span>
-        <p>
-      </td>
-    </tr>
-  </table>
-  
-  
-  
-  
-  
-  
-  
-  
-  </div>
-  
-  
-  
   <h4 id="FlaxEditor_Content_Settings_GraphicsSettings_UseVSync" data-uid="FlaxEditor.Content.Settings.GraphicsSettings.UseVSync"><a href="#collapsible-FlaxEditor_Content_Settings_GraphicsSettings_UseVSync" class="expander" data-toggle="collapse">UseVSync</a></h4>
   
   <div id="collapsible-FlaxEditor_Content_Settings_GraphicsSettings_UseVSync" class="collapse in">
@@ -1028,7 +1147,7 @@ public Quality VolumetricFogQuality</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

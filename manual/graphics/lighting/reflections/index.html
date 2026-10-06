@@ -89,7 +89,7 @@
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="reflections">Reflections</h1>
 
-<p><img src="media/reflections.png" alt="Reflections"></p>
+<p><img src="media/reflections.gif" alt="Reflections"></p>
 <p>One of the key aspects in bringing realism into your scenes is creating a proper <strong>reflection environment</strong>.
 Many materials like metals, marbles or shiny plastics rely on having reflections in all directions.
 Flax Engine offers a wide variety of features to setup scenes for reflections.</p>
@@ -98,6 +98,14 @@ Flax Engine offers a wide variety of features to setup scenes for reflections.</
 <p>The best way to add reflections into your scene is to use an <strong>Environment Probe</strong> actor. It&#39;s a dedicated object that captures the scene around its origin and creates a 360-degree cubemap that is later used to calculate per-pixel reflections on materials.</p>
 <p>Reflection probes should generally be placed at strategic points, where the appearance of a reflective object would change noticeably (eg. tunnels, areas near buildings and places where the ground colour changes). When a reflective object passes near a probe, the reflection sampled by the probe can be used for the object’s reflection map. Furthermore, when several probes are nearby or even overlap, Flax can interpolate between them to allow for gradual changes in reflections. Thus, the use of reflection probes can create quite convincing reflections with acceptable processing overhead.</p>
 <p>To learn more about placing and using <em>environment probes</em> see this dedicated <a href="env-probe.html">page</a>.</p>
+<h2 id="ddgi-reflections">DDGI Reflections</h2>
+<p><img src="media/ddgi-reflections.gif" alt="DDGI Reflections"></p>
+<p>When using <a href="../gi/realtime.html">Realtime Global Illumination</a> change <code>Reflections</code> mode to <code>DDGI</code> in <em>Post Process Settings</em> (in <a href="../../../editor/game-settings/graphics-settings.html">Graphics Settings</a> or on <a href="../../post-effects/post-fx-volumes.html">PostFX Volume</a>) to enable realtime rough reflections from automatically placed probes.</p>
+<p>Those probes are reusing results from indirect diffuse lighting radiance raytracing but convolve traces into radiance that is stored at <code>14x14</code> resolution per-probe (octahedral mapping). Output reflections are lower quality than Environment probes but are far more scalable and provide dynamic reflections by default. Average scene can utilize for example <code>50,000</code> probes at memory cost of <code>49MB</code> of VRAM. Performance overhead varies on resolution, scene and GPU but is usually rather small: <code>0.5ms - 0.9ms</code> (RTX 2080Ti).</p>
+<p>Debug view of DDGI Specular probes:</p>
+<p><img src="media/ddgi-specular-probes.jpg" alt="DDGI Specular Probes"></p>
+<div class="NOTE"><h5>Note</h5><p>To preview reflection probes, enable <em>Global Illumination</em> Debug View mode and edit <code>DDGIDebugProbes</code> material (in engine) to use <code>#define DEBUG_MODE 2</code> (inside Custom Global Code node).</p>
+</div>
 <h2 id="screen-space-reflections">Screen Space Reflections</h2>
 <p><img src="../../post-effects/media/screen-space-reflections.png" alt="Screen Space Reflections"></p>
 <p>Using environment probes may be very limited, and in many situations objects may suffer from invalid reflection color. For those situations, using the <strong>Screen Space Reflections</strong> (<em>SSR</em>) effect helps with creating realistic local reflections. This effect is rendered in screen space, which means only objects that are already on the screen can be reflected (it doesn&#39;t work for offscreen or obscured objects).</p>
@@ -117,7 +125,7 @@ Flax Engine offers a wide variety of features to setup scenes for reflections.</
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/lighting/reflections/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/lighting/reflections/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -137,7 +145,7 @@ Flax Engine offers a wide variety of features to setup scenes for reflections.</
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

@@ -114,6 +114,9 @@
       <a class="xref" href="MaterialShader.html#MaterialShader__cbData">MaterialShader::_cbData</a>
     </div>
     <div>
+      <a class="xref" href="MaterialShader.html#MaterialShader__drawModes">MaterialShader::_drawModes</a>
+    </div>
+    <div>
       <a class="xref" href="MaterialShader.html#MaterialShader__info">MaterialShader::_info</a>
     </div>
     <div>
@@ -127,6 +130,9 @@
     </div>
     <div>
       <a class="xref" href="MaterialShader.html#MaterialShader_CreateDummy_MemoryReadStream___const_MaterialInfo___">MaterialShader::CreateDummy(MemoryReadStream&amp; shaderCacheStream, const MaterialInfo&amp; info)</a>
+    </div>
+    <div>
+      <a class="xref" href="MaterialShader.html#MaterialShader_GetDrawModes__">MaterialShader::GetDrawModes()</a>
     </div>
     <div>
       <a class="xref" href="MaterialShader.html#MaterialShader_GetInfo__">MaterialShader::GetInfo()</a>
@@ -190,7 +196,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_DeferredMaterialShader_const_StringView___.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.DeferredMaterialShader(const%20StringView%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L71" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L77" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="DeferredMaterialShader_DeferredMaterialShader_" data-uid="DeferredMaterialShader.DeferredMaterialShader*"></a>
@@ -236,7 +242,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_Bind_BindParameters___.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.Bind(BindParameters%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L81" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L86" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="DeferredMaterialShader_Bind_" data-uid="DeferredMaterialShader.Bind*"></a>
@@ -279,27 +285,34 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
-    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_CanUseInstancing_InstancingHandler___.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.CanUseInstancing(InstancingHandler%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_CanUseInstancing_const_RenderContext___InstancingHandler___.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.CanUseInstancing(const%20RenderContext%20%26%2CInstancingHandler%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L80" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L85" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="DeferredMaterialShader_CanUseInstancing_" data-uid="DeferredMaterialShader.CanUseInstancing*"></a>
   
-  <h4 id="DeferredMaterialShader_CanUseInstancing_InstancingHandler___" data-uid="DeferredMaterialShader.CanUseInstancing(InstancingHandler &amp;)"><a href="#collapsible-DeferredMaterialShader_CanUseInstancing_InstancingHandler___" class="expander" data-toggle="collapse">CanUseInstancing(InstancingHandler&amp; handler)</a></h4>
+  <h4 id="DeferredMaterialShader_CanUseInstancing_const_RenderContext___InstancingHandler___" data-uid="DeferredMaterialShader.CanUseInstancing(const RenderContext &amp;,InstancingHandler &amp;)"><a href="#collapsible-DeferredMaterialShader_CanUseInstancing_const_RenderContext___InstancingHandler___" class="expander" data-toggle="collapse">CanUseInstancing(const RenderContext&amp; renderContext, InstancingHandler&amp; handler)</a></h4>
   
-  <div id="collapsible-DeferredMaterialShader_CanUseInstancing_InstancingHandler___" class="collapse in">
+  <div id="collapsible-DeferredMaterialShader_CanUseInstancing_const_RenderContext___InstancingHandler___" class="collapse in">
   <div class="markdown level1 summary"><p>Returns true if material can use draw calls instancing. </p></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-cpp hljs">public virtual bool CanUseInstancing(InstancingHandler&amp; handler) const override</code></pre>
+    <pre><code class="lang-cpp hljs">public virtual bool CanUseInstancing(const RenderContext&amp; renderContext, InstancingHandler&amp; handler) const override</code></pre>
   </div>
 
   <h5 class="parameters">Parameters</h5>
   <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="RenderContext.html">RenderContext</a></span>
+        <span class="parametername">renderContext</span>
+        <p><p>The rendering context.</p></p>
+      </td>
+    </tr>
     <tr>
       <td>
         <span class="pull-right"><span class="xref">InstancingHandler</span></span>
@@ -324,7 +337,7 @@
   
   
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="IMaterial.html#IMaterial_CanUseInstancing_InstancingHandler___">IMaterial::CanUseInstancing(InstancingHandler&amp; handler)</a></div>
+  <div><a class="xref" href="IMaterial.html#IMaterial_CanUseInstancing_const_RenderContext___InstancingHandler___">IMaterial::CanUseInstancing(const RenderContext&amp; renderContext, InstancingHandler&amp; handler)</a></div>
   
   
   
@@ -337,7 +350,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_CanUseLightmap__.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.CanUseLightmap()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L79" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L84" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="DeferredMaterialShader_CanUseLightmap_" data-uid="DeferredMaterialShader.CanUseLightmap*"></a>
@@ -379,55 +392,10 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
-    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_GetDrawModes__.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.GetDrawModes()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L78" title="View Source"><i class="fa fa-code"></i></a>
-  </span>
-  
-  <a id="DeferredMaterialShader_GetDrawModes_" data-uid="DeferredMaterialShader.GetDrawModes*"></a>
-  
-  <h4 id="DeferredMaterialShader_GetDrawModes__" data-uid="DeferredMaterialShader.GetDrawModes()"><a href="#collapsible-DeferredMaterialShader_GetDrawModes__" class="expander" data-toggle="collapse">GetDrawModes()</a></h4>
-  
-  <div id="collapsible-DeferredMaterialShader_GetDrawModes__" class="collapse in">
-  <div class="markdown level1 summary"><p>Gets the mask of render passes supported by this material. </p></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-
-  <div class="codewrapper">
-    <pre><code class="lang-cpp hljs">public virtual DrawPass GetDrawModes() const override</code></pre>
-  </div>
-
-  
-  <h5 class="returns">Returns</h5>
-  <table>
-    <tr>
-      <td>
-        <a class="xref" href="DrawPass.html">DrawPass</a>
-        <p><p>The draw passes supported by this material.</p></p>
-      </td>
-    </tr>
-  </table>
-  
-  
-  
-  
-  
-  <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="IMaterial.html#IMaterial_GetDrawModes__">IMaterial::GetDrawModes()</a></div>
-  
-  
-  
-  
-  
-  </div>
-  
-  <span class="small pull-right mobile-hide">
-    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_Load__.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.Load()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L86" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L91" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="DeferredMaterialShader_Load_" data-uid="DeferredMaterialShader.Load*"></a>
@@ -472,7 +440,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=DeferredMaterialShader_Unload__.md&amp;value=---%0Auid%3A%20DeferredMaterialShader.Unload()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L82" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Materials/DeferredMaterialShader.h/#L87" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="DeferredMaterialShader_Unload_" data-uid="DeferredMaterialShader.Unload*"></a>
@@ -535,7 +503,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

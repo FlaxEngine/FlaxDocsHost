@@ -1,0 +1,425 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Network Replication | Flax Documentation </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Network Replication | Flax Documentation ">
+    <meta name="generator" content="docfx 2.58.9.0">
+    
+    <link rel="shortcut icon" href="../../../favicon.ico">
+    <link rel="stylesheet" href="../../../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../../../styles/docfx.css">
+    <link rel="stylesheet" href="../../../styles/main.css">
+    <meta property="docfx:navrel" content="../../../toc.html">
+    <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    <meta property="docfx:newtab" content="true">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@flaxengine">
+    <meta name="og:title" content="Network Replication | Flax Documentation ">
+    <meta property="og:image" content="https://docs.flaxengine.com/media/social-image.jpg">
+  
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    </script>
+  </head>	  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand" href="https://www.flaxengine.com">
+        		<div style="text-align:center; line-height:45px">
+        	    <img id="logo" height="40" width="40" src="../../../logo.png" alt="">
+        		</div>
+        	  </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="network-replication">Network Replication</h1>
+
+<p><code>NetworkReplicator</code> is system responsible for replicating networked objects and sending/receiving RPCs. It supports network role and ownership concepts for objects but also cotains API to spawn/despawn objects at runtime.</p>
+<p>To register object (script or actor) for network call <code>NetworkReplicator.AddObject</code> (eg. in <code>OnEnable</code> method). It will be automatically added to replication and will be able to invoke or execute RPCs. If you want to register dynamically spawned scene object (eg. player prefab) then call <code>NetworkReplicator.SpawnObject</code> (<code>DespawnObject</code> to remove it).</p>
+<p>Statically placed objects on a level (eg. door actor) can register themselves (eg. in <code>OnEnable</code>/<code>BeginPlay</code> method) so when the network is online those objects will be properly replicated with RPCs support since they exist on server and clients (assuming all of them loaded that level).</p>
+<div class="TIP"><h5>Tip</h5><p><code>NetworkReplicator</code> APIs are ignored when <code>NetworkManager</code> is offline.</p>
+</div>
+<pre><code class="lang-cs">public class MyPlayer : Script
+{
+    /// &lt;inheritdoc /&gt;
+    public override void OnEnable()
+    {
+        // Register for replication
+        NetworkReplicator.AddObject(this);
+    }
+
+    /// &lt;inheritdoc /&gt;
+    public override void OnDisable()
+    {
+        // Unregister from replication
+        NetworkReplicator.RemoveObject(this);
+    }
+}
+
+public class MyGameManager : Script
+{
+    public Prefab PlayerPrefab;
+
+    public void SpawnPlayer()
+    {
+        // Spawning prefab object over the network (by default all objects are always owned by the server)
+        var player = PrefabManager.SpawnPrefab(PlayerPrefab);  
+        NetworkReplicator.SpawnObject(player);
+    }
+}
+</code></pre><p>Each object can query own role and ownership via <code>GetObjectRole</code>/<code>GetObjectOwnerClientId</code> including utilities such as <code>IsObjectOwned</code>/<code>IsObjectSimulated</code>/<code>IsObjectReplicated</code>. Object owner can also update its ownership via <code>SetObjectOwnership</code>.</p>
+<h2 id="replication-hierarchy">Replication Hierarchy</h2>
+<p><code>NetworkReplicationHierarchy</code> is a feature that allows the game to configure objects replication mechanism. It&#39;s an optional extension to <code>NetworkReplicator</code> accessible via <code>Hierarchy</code> property and can be set by game to a custom nodes hierarchy. It&#39;s used to store objects for replication in a more optimized structure (eg. grid or hierarchical tree) and it can be used to control the replication rate and target clients for each object individually.</p>
+<p><code>NetworkReplicationHierarchy</code> runs on both server and client but contains only objects that are <em>owned locally</em> - no need to manage objects that should not be replicated by remote clients.</p>
+<p>For example, when a large game level contains 10k networked objects (eg. POIs) then replicating all of them to all connected clients would sacrifice the performance. To solve this problem a simple replication hierarchy can be created that would control Replication FPS for each object and skip unnecessary replications for clients that are too far away. Below is the sample code:</p>
+<div class="TIP"><h5>Tip</h5><p>Use <code>NetworkReplicator.DirtyObject(obj)</code> to mark object as modified for immediate replication (eg. when an object has low Replication FPS but needs to replicate state quickly). You can also set <code>ReplicationFPS</code> of an object to be less than <code>0</code> if you only want it to be replicated on spawn.</p>
+</div>
+<div class="tabGroup" id="tabgroup_Zb-Ho0V+yj">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_Zb-Ho0V+yj_code-csharp" role="tab" aria-controls="tabpanel_Zb-Ho0V+yj_code-csharp" data-tab="code-csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_Zb-Ho0V+yj_code-cpp" role="tab" aria-controls="tabpanel_Zb-Ho0V+yj_code-cpp" data-tab="code-cpp" tabindex="-1">C++</a>
+</li>
+</ul>
+<section id="tabpanel_Zb-Ho0V+yj_code-csharp" role="tabpanel" data-tab="code-csharp">
+<pre><code class="lang-cs">// Custom replication hierarchy type
+public class MyReplicationHierarchy : NetworkReplicationHierarchy
+{
+    private NetworkReplicationGridNode _grid = new NetworkReplicationGridNode();
+
+    ~MyReplicationHierarchy()
+    {
+        // Cleanup memory
+        Destroy(_grid);
+    }
+
+    // Called by NetworkReplicator to insert object into hierarchy
+    public override void AddObject(NetworkReplicationHierarchyObject obj)
+    {
+        // Scale down update rate (it can be setup per-object type or from object interface method)
+        obj.ReplicationFPS = 30;
+
+        var actor = obj.Actor;
+        if (actor != null &amp;&amp; actor.HasStaticFlag(StaticFlags.Transform))
+        {
+            // Insert static objects into a grid for faster replication
+            _grid.AddObject(obj);
+            return;
+        }
+
+        base.AddObject(obj);
+    }
+
+    // Called by NetworkReplicator to remove object from hierarchy
+    public override bool RemoveObject(Object obj)
+    {
+        if (_grid.RemoveObject(obj))
+            return true;
+        return base.RemoveObject(obj);
+    }
+
+    // Called every network update to gather objects for replication
+    public override void Update(NetworkReplicationHierarchyUpdateResult result)
+    {
+        // Setup players locations for distance culling
+        var clients = NetworkManager.Clients;
+        for (var i = 0; i &lt; clients.Length; i++)
+        {
+            var client = clients[i];
+            // TODO: use real-life location of the player
+            result.SetClientLocation(i, Vector3.Zero);
+        }
+
+        // Update hierarchy
+        _grid.Update(result);
+        base.Update(result);
+    }
+}
+
+// Then in your game code before starting the multiplayer:
+NetworkReplicator.Hierarchy = new MyReplicationHierarchy();
+</code></pre></section>
+<section id="tabpanel_Zb-Ho0V+yj_code-cpp" role="tabpanel" data-tab="code-cpp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cpp">
+#include &quot;Engine/Networking/NetworkReplicationHierarchy.h&quot;
+#include &quot;Engine/Networking/NetworkManager.h&quot;
+#include &quot;Engine/Level/Actor.h&quot;
+
+// Custom replication hierarchy type
+API_CLASS() class GAME_API MyReplicationHierarchy : public NetworkReplicationHierarchy
+{
+    DECLARE_SCRIPTING_TYPE_WITH_CONSTRUCTOR_IMPL(MyReplicationHierarchy, NetworkReplicationHierarchy);
+private:
+    NetworkReplicationGridNode _grid;
+
+public:
+    // Called by NetworkReplicator to insert object into hierarchy
+    void AddObject(NetworkReplicationHierarchyObject obj) override
+    {
+        // Scale down update rate (it can be setup per-object type or from object interface method)
+        obj.ReplicationFPS = 30;
+
+        const Actor* actor = obj.GetActor();
+        if (actor &amp;&amp; actor-&gt;HasStaticFlag(StaticFlags::Transform))
+        {
+            // Insert static objects into a grid for faster replication
+            _grid.AddObject(obj);
+            return;
+        }
+
+        NetworkReplicationHierarchy::AddObject(obj);
+    }
+
+    // Called by NetworkReplicator to remove object from hierarchy
+    bool RemoveObject(ScriptingObject* obj) override
+    {
+        if (_grid.RemoveObject(obj))
+            return true;
+        return NetworkReplicationHierarchy::RemoveObject(obj);
+    }
+
+    // Called every network update to gather objects for replication
+    void Update(NetworkReplicationHierarchyUpdateResult* result) override
+    {
+        // Setup players locations for distance culling
+        const auto&amp; clients = NetworkManager::Clients;
+        for (int32 i = 0; i &lt; clients.Count(); i++)
+        {
+            NetworkClient* client = clients[i];
+            // TODO: use real-life location of the player
+            result-&gt;SetClientLocation(i, Vector3::Zero);
+        }
+
+        // Update hierarchy
+        _grid.Update(result);
+        NetworkReplicationHierarchy::Update(result);
+    }
+};
+
+// Then in your game code before starting the multiplayer:
+NetworkReplicator::SetHierarchy(New&lt;MyReplicationHierarchy&gt;());
+</code></pre></section>
+</div>
+<h2 id="object-ownership">Object Ownership</h2>
+<p>In a fully-authoritative setup server owns all gameplay objects replicated over the network thus clients cannot enforce property changes on other clients directly. However, the game might want to retain overship for local client pawns/characters and let servers do the sync or validation only. This might simplify gameplay simulation of the player inputs (players control local pawns) but still allows the server to validate state before replicating it to other clients.</p>
+<p>Objects might rely on the ownership thus can be split into:</p>
+<ul>
+<li><strong>server only</strong> - objects only exist on the server,<ul>
+<li><em>Game Mode</em> - controls the global gameplay logic (eg. winning conditions),</li>
+</ul>
+</li>
+<li><strong>server and clients</strong> - objects exist on the server and all clients,<ul>
+<li><em>Game State</em> - contains global gameplay data,</li>
+<li><em>Player State</em> - contains players data,</li>
+<li><em>Player Pawn</em> - represents player pawn on a scene,</li>
+</ul>
+</li>
+<li><strong>server and owning client</strong> - objects exist on the server and owning client only,<ul>
+<li><em>Player Controller</em> - controls player logic,</li>
+</ul>
+</li>
+<li><strong>owning client only</strong> - objects exist on owning client only,<ul>
+<li><em>UI and HUD</em> - displays the player and gameplay state,</li>
+</ul>
+</li>
+</ul>
+<p>Owning client is a player/client that owns the object (spawned it with authority - eg. player pawn prefab).</p>
+<p>Network object roles:</p>
+<ul>
+<li><strong>None</strong> - not replicated object,</li>
+<li><strong>Owned Authoritative</strong> - server/client owns the object and replicates it to others,</li>
+<li><strong>Replicated</strong> - server/client gets replicated object from other server/client,</li>
+<li><strong>Replicated Simulated</strong>- client gets replicated object from server but can locally autonomously simulate it too (eg. control local pawn with real human input but sync+validate with server - player can smoothly move but won&#39;t go through the walls since server does the validation).</li>
+</ul>
+<h2 id="object-serialization">Object Serialization</h2>
+<p>Game objects and types can define their own serialization/deserialization methods to customize how data is passed through the network via <code>INetworkSerializable</code> interface or by registering via <code>NetworkReplicator::AddSerializer</code>. Serialization methods use <code>NetworkStream</code> which supports streaming raw bytes, structure, in-built types, collections and custom types. When sending larger objects data (bigger than default message size of <code>INetworkDriver</code> which is usually 1500 bytes) the networking system will split message into parts.</p>
+<p>Examples of network object data serialization with fields/properties marked with <code>NetworkReplicated</code> attribute:</p>
+<div class="tabGroup" id="tabgroup_Zb-Ho0V+yj-1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_Zb-Ho0V+yj-1_code-csharp" role="tab" aria-controls="tabpanel_Zb-Ho0V+yj-1_code-csharp" data-tab="code-csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_Zb-Ho0V+yj-1_code-cpp" role="tab" aria-controls="tabpanel_Zb-Ho0V+yj-1_code-cpp" data-tab="code-cpp" tabindex="-1">C++</a>
+</li>
+</ul>
+<section id="tabpanel_Zb-Ho0V+yj-1_code-csharp" role="tabpanel" data-tab="code-csharp">
+<pre><code class="lang-cs">// Automatic replication of custom structures
+public struct CustomStruct
+{
+    [NetworkReplicated] public int MyVar;
+};
+
+// Automatic replication of object properties
+public class MyScript :  Script
+{
+    [NetworkReplicated] public float MyFloat = 0.0f;
+    [NetworkReplicated] public CustomStruct MyStruct;
+    [NetworkReplicated] public PlatformType MyEnum = PlatformType.Windows;
+    [NetworkReplicated] public string MyString = &quot;text&quot;;
+    [NetworkReplicated] public int[] MyArray = new []{ 1, 2, 3 };
+    [NetworkReplicated] public Dictionary&lt;int, string&gt; MyMap;
+};
+
+// Custom network serialization of custom structures
+public struct CustomStructManual : INetworkSerializable
+{
+    public float MyVar;
+
+    public void Serialize(NetworkStream stream)
+    {
+        // Custom data replication
+        stream.WriteSingle(Val);
+    }
+
+    public void Deserialize(NetworkStream stream)
+    {
+        // Custom data replication
+        Val = stream.ReadSingle();
+    }
+};
+</code></pre></section>
+<section id="tabpanel_Zb-Ho0V+yj-1_code-cpp" role="tabpanel" data-tab="code-cpp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cpp">// Automatic replication of custom structures
+API_STRUCT() struct GAME_API CustomStruct
+{
+    DECLARE_SCRIPTING_TYPE_STRUCTURE(CustomStruct);
+
+    API_FIELD(NetworkReplicated) int32 MyVar = 0.0f;
+};
+
+// Automatic replication of object properties
+API_CLASS() class GAME_API MyScript : public Script
+{
+    API_AUTO_SERIALIZATION();
+    DECLARE_SCRIPTING_TYPE(MyScript);
+
+    API_FIELD(NetworkReplicated) float MyFloat = 0.0f;
+    API_FIELD(NetworkReplicated) CustomStruct MyStruct;
+    API_FIELD(NetworkReplicated) PlatformType MyEnum = PlatformType::Windows;
+    API_FIELD(NetworkReplicated) String MyString = TEXT(&quot;text&quot;);
+    API_FIELD(NetworkReplicated) Array&lt;int32&gt; MyArray = { 1, 2, 3 };
+    API_FIELD(NetworkReplicated) Dictionary&lt;int32, String&gt; MyMap;
+};
+
+#include &quot;Engine/Networking/INetworkSerializable.h&quot;
+#include &quot;Engine/Networking/NetworkStream.h&quot;
+
+// Custom network serialization of custom structures
+API_STRUCT() struct GAME_API CustomStructManual : INetworkSerializable
+{
+    DECLARE_SCRIPTING_TYPE_STRUCTURE(CustomStructManual);
+
+    API_FIELD() float Val;
+
+    void Serialize(NetworkStream* stream) override
+    {
+        // Custom data replication
+        stream-&gt;Write(Val);
+    }
+
+    void Deserialize(NetworkStream* stream) override
+    {
+        // Custom data replication
+        stream-&gt;Read(Val);
+    }
+};
+</code></pre></section>
+</div>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/networking/high-level/replication.md/#L1" class="contribution-link">Improve this Doc</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In This Article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            Copyright © 2012-2026 Wojciech Figat
+            
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../../../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

@@ -1,0 +1,173 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Upscaling | Flax Documentation </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Upscaling | Flax Documentation ">
+    <meta name="generator" content="docfx 2.58.9.0">
+    
+    <link rel="shortcut icon" href="../../../favicon.ico">
+    <link rel="stylesheet" href="../../../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../../../styles/docfx.css">
+    <link rel="stylesheet" href="../../../styles/main.css">
+    <meta property="docfx:navrel" content="../../../toc.html">
+    <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    <meta property="docfx:newtab" content="true">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@flaxengine">
+    <meta name="og:title" content="Upscaling | Flax Documentation ">
+    <meta property="og:image" content="https://docs.flaxengine.com/media/social-image.jpg">
+  
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    </script>
+  </head>	  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand" href="https://www.flaxengine.com">
+        		<div style="text-align:center; line-height:45px">
+        	    <img id="logo" height="40" width="40" src="../../../logo.png" alt="">
+        		</div>
+        	  </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="upscaling">Upscaling</h1>
+
+<p>Flax supports performing scene rendering in lower resolution and upscaling the image into the window backbuffer. This allows improving game performance on slower devices. It can be configured via the <code>RenderScale</code> property (per <code>SceneRenderTask</code>). To change the resolution scale for the game viewport use <code>MainRenderTask.Instance.RenderScale</code> (you can preview it in the <em>Graphics Quality window</em> in the Editor). It&#39;s a scale of the rendering resolution relative to the output dimensions. If lower than <code>1</code> the scene and postprocessing will be rendered at a lower resolution and upscaled to the output backbuffer.</p>
+<p>User Interface (<code>UI</code>) is rendered directly to the window backbuffer at native resolution (without upscaling). Except when UI Canvas is using a custom draw location (in. World-Space).</p>
+<h2 id="upscale-location">Upscale Location</h2>
+<p>Scene image upscaling can happpen at different places within the pipleine:</p>
+<table>
+<thead>
+<tr>
+<th>Location</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>After Anti Aliasing</td>
+<td>The up-scaling happens directly to the output buffer (backbuffer) after post processing and anti-aliasing.</td>
+</tr>
+<tr>
+<td>Before Post Processing</td>
+<td>The up-scaling happens before the post processing after scene rendering (after geometry, lighting, volumetrics, transparency and SSR/SSAO).</td>
+</tr>
+<tr>
+<td>During Anti Aliasing</td>
+<td>The up-scaling happens during anti-aliasing. For example, when using Temporal Anti-Aliasing (TAA) it work as Temporal Anti-Aliasing Upsampling (TAAU) to both remove aliasing and upscale the image.</td>
+</tr>
+</tbody>
+</table>
+<p>This <code>UpscaleLocation</code> option can be set on <code>SceneRenderTask</code> or be automatically overridden by the active upscaling plugin (eg. DLSS) within <code>SetupRender</code> event or via <code>PreRender</code> callback on post-effect (by editing <code>renderContext.List-&gt;Setup</code>).</p>
+<h2 id="upscalers">Upscalers</h2>
+<p>Flax supports various methods of upscaling the image depending on the <code>UpscaleLocation</code> property (also set on <code>SceneRenderTask</code>) that defines when to </p>
+<ul>
+<li><code>Multi Scaler</code> - Catmull-Rom filtering with 9-taps,</li>
+<li><code>TAAU</code> - Temporal Anti-Aliasing Upsampling (upscaling during TAA),</li>
+<li>Custom via plugin:<ul>
+<li><a href="https://github.com/FlaxEngine/FidelityFX-FSR">AMD FSR</a>,</li>
+<li><a href="https://github.com/FlaxEngine/DLSS">NVIDIA DLSS</a>,</li>
+</ul>
+</li>
+</ul>
+<h2 id="texture-mip-bias">Texture Mip Bias</h2>
+<p>With upscaling enabled, rendered resolution can be is much lower than displayed resolution. When combined with mipmap optimizations, this can limit the quality of texture samples relative to the displayed resolution. In these situations, specifying a <em>negative mip bias</em> can improve the shaprness of final image.</p>
+<p>The desired mip bias varies with the ratio of <code>(rendered resolution) : (displayed resolution)</code>, which is also defined as <code>RenderScale</code>. The automatic mip bias is calculated as follows: <code>log2(setup.RenderScale)</code>, which produces negative values when upscaling (e.g. <code>-1.0</code> for <code>2x</code> upscaling). <code>SceneRenderTask</code> contains <code>MaterialTextureMipBias</code> field, which can act as an additional mip bias.</p>
+<p>Computed <code>MaterialTextureMipBias</code> (stored inside <code>RenderSetup</code>) is passed to material data to bias mip level of the sampled textures. With an exception for <code>GUI</code> and <code>PostProcess</code> materials.</p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/overview/upscaling.md/#L1" class="contribution-link">Improve this Doc</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In This Article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            Copyright © 2012-2026 Wojciech Figat
+            
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../../../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

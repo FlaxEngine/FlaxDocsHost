@@ -89,7 +89,7 @@
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="howto-create-loading-screen">HOWTO: Create Loading Screen</h1>
 
-<p>When changing maps in a game it often requries few seconds to load all assets and stream the textures/models/audio qualtiy to a desire quality level. The common technique is to show a loading screen during this loading process. In this tutorial you will learn how to use Flax API to read the current assets and streaming stats and display loading screen based on it.</p>
+<p>When changing maps in a game it often requires few seconds to load all assets and stream the textures/models/audio quality to a desire quality level. The common technique is to show a loading screen during this loading process. In this tutorial you will learn how to use Flax API to read the current assets and streaming stats and display loading screen based on it.</p>
 <h3 id="1-create-script-for-loading-screen-control">1. Create script for loading screen control</h3>
 <p>The first step is to create new script (named <code>LoadingScreen</code>) that will be responsible for displaying loading screen UI once the new map starts to load and will hide it when map is loaded.</p>
 <pre><code class="lang-cs">using System;
@@ -175,8 +175,10 @@ public class LoadingScreen : Script
         Hidden?.Invoke();
     }
 }
-</code></pre><h3 id="2-create-loading-screen-prefab-with-ui">2. Create Loading Screen prefab with UI</h3>
-<p>Next step is to create a loading screen prefab with Ui that will be displayed on top of the game while it&#39;s being loaded.</p>
+</code></pre><div class="NOTE"><h5>Note</h5><p>If your game uses DDGI for lighting, then you can include the check <code>Graphics.GI.GetConvergence(MainRenderTask.Instance?.Buffers) &gt;= 1.0f</code> inside <code>IsLoading</code> to wait for GI to spread after scene load.</p>
+</div>
+<h3 id="2-create-loading-screen-prefab-with-ui">2. Create Loading Screen prefab with UI</h3>
+<p>Next step is to create a loading screen prefab with UI that will be displayed on top of the game while it&#39;s being loaded.</p>
 <p>Steps:</p>
 <ul>
 <li>Add <strong>UI Canvas</strong> to a scene</li>
@@ -188,13 +190,13 @@ public class LoadingScreen : Script
 <li>Set Text to <code>Loading...</code> via Value field (can be localized later)</li>
 <li>Adjust the font and other properties</li>
 <li>Set <strong>Background Color</strong> to solid black</li>
-<li>Drag&amp;drop the canvas actor into <em>Content</em> to <strong>create prefeb out of it</strong></li>
+<li>Drag&amp;drop the canvas actor into <em>Content</em> to <strong>create prefab out of it</strong></li>
 <li>Remove it from the scene (it will be spawned from code)</li>
 </ul>
-<p>The result of those steps is a prefab with UI Canvas and UI Conrol that displays the loading screen image. Later you can futher customize it by adding loading progress bar or other loading indication throbber. It could be also customizable per-map to display different background image or some gameplay tooltips.</p>
+<p>The result of those steps is a prefab with UI Canvas and UI Control that displays the loading screen image. Later you can futher customize it by adding loading progress bar or other loading indication throbber. It could be also customizable per-map to display different background image or some gameplay tooltips.</p>
 <p><img src="media/loading-screen-prefab.png" alt="Loading Screen Prefab"></p>
 <h3 id="3-setup-loading-scene-script">3. Setup loading scene script</h3>
-<p>Now you can use created script and prefab to be added to a main maps (exluding streaming levels or sublevels). Simply select Scene actor and add this script to it. Then link the prefab to a script property.</p>
+<p>Now you can use created script and prefab to be added to a main maps (excluding streaming levels or sublevels). Simply select Scene actor and add this script to it. Then link the prefab to a script property.</p>
 <p><img src="media/loading-screen-actor-setup.png" alt="Loading Screen Setup"></p>
 <h3 id="4-play-test">4. Play test</h3>
 <p>The last step is to play test the created loading screen. When playing game in editor or in build it will display loading screen after map change and hide it once all assets are loaded and resources streamed in.</p>
@@ -209,7 +211,7 @@ public class LoadingScreen : Script
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/scripting/tutorials/loading-screen.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/scripting/tutorials/loading-screen.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -229,7 +231,7 @@ public class LoadingScreen : Script
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

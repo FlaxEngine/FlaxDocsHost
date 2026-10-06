@@ -221,6 +221,15 @@
       <a class="xref" href="BinaryAsset.html#BinaryAsset_Dependencies">BinaryAsset::Dependencies</a>
     </div>
     <div>
+      <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_Loaded_event_instead___">Asset::DEPRECATED(&quot;Use Loaded event instead.&quot;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_Reloading_event_instead___">Asset::DEPRECATED(&quot;Use Reloading event instead.&quot;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_Unloaded_event_instead___">Asset::DEPRECATED(&quot;Use Unloaded event instead.&quot;)</a>
+    </div>
+    <div>
       <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_GetReferences_with_assets_and_files_parameter_instead__">Asset::DEPRECATED(&quot;Use GetReferences with assets and files parameter instead&quot;)</a>
     </div>
     <div>
@@ -404,6 +413,9 @@
       <a class="xref" href="BinaryAsset.html#BinaryAsset_LoadChunks_AssetChunksFlag_">BinaryAsset::LoadChunks(AssetChunksFlag chunks)</a>
     </div>
     <div>
+      <a class="xref" href="Asset.html#Asset_Loaded">Asset::Loaded</a>
+    </div>
+    <div>
       <a class="xref" href="ShaderAssetBase.html#ShaderAssetBase_LoadShaderCache_ShaderCacheResult___">ShaderAssetBase::LoadShaderCache(ShaderCacheResult&amp; result)</a>
     </div>
     <div>
@@ -434,9 +446,6 @@
       <a class="xref" href="Asset.html#Asset_onLoad_LoadAssetTask___">Asset::onLoad(LoadAssetTask* task)</a>
     </div>
     <div>
-      <a class="xref" href="Asset.html#Asset_OnLoaded">Asset::OnLoaded</a>
-    </div>
-    <div>
       <a class="xref" href="Asset.html#Asset_onLoaded__">Asset::onLoaded()</a>
     </div>
     <div>
@@ -446,9 +455,6 @@
       <a class="xref" href="Asset.html#Asset_OnManagedInstanceDeleted__">Asset::OnManagedInstanceDeleted()</a>
     </div>
     <div>
-      <a class="xref" href="Asset.html#Asset_OnReloading">Asset::OnReloading</a>
-    </div>
-    <div>
       <a class="xref" href="BinaryAsset.html#BinaryAsset_onRename_const_StringView___">BinaryAsset::onRename(const StringView&amp; newPath)</a>
     </div>
     <div>
@@ -456,9 +462,6 @@
     </div>
     <div>
       <a class="xref" href="Asset.html#Asset_onUnload_MainThread__">Asset::onUnload_MainThread()</a>
-    </div>
-    <div>
-      <a class="xref" href="Asset.html#Asset_OnUnloaded">Asset::OnUnloaded</a>
     </div>
     <div>
       <a class="xref" href="MaterialBase.html#MaterialBase_Params">MaterialBase::Params</a>
@@ -486,6 +489,9 @@
     </div>
     <div>
       <a class="xref" href="Asset.html#Asset_Reload__">Asset::Reload()</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_Reloading">Asset::Reloading</a>
     </div>
     <div>
       <a class="xref" href="Asset.html#Asset_RemoveReference__">Asset::RemoveReference()</a>
@@ -552,6 +558,9 @@
     </div>
     <div>
       <a class="xref" href="Asset.html#Asset_ToString__">Asset::ToString()</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_Unloaded">Asset::Unloaded</a>
     </div>
     <div>
       <a class="xref" href="ShaderAssetBase.html#ShaderAssetBase_UnregisterForShaderReloads_Asset___">ShaderAssetBase::UnregisterForShaderReloads(Asset* asset)</a>
@@ -643,7 +652,7 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
-    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=Material_CanUseInstancing_InstancingHandler___.md&amp;value=---%0Auid%3A%20Material.CanUseInstancing(InstancingHandler%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=Material_CanUseInstancing_const_RenderContext___InstancingHandler___.md&amp;value=---%0Auid%3A%20Material.CanUseInstancing(const%20RenderContext%20%26%2CInstancingHandler%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
     <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Content/Assets/Material.h/#L51" title="View Source"><i class="fa fa-code"></i></a>
@@ -651,19 +660,26 @@
   
   <a id="Material_CanUseInstancing_" data-uid="Material.CanUseInstancing*"></a>
   
-  <h4 id="Material_CanUseInstancing_InstancingHandler___" data-uid="Material.CanUseInstancing(InstancingHandler &amp;)"><a href="#collapsible-Material_CanUseInstancing_InstancingHandler___" class="expander" data-toggle="collapse">CanUseInstancing(InstancingHandler&amp; handler)</a></h4>
+  <h4 id="Material_CanUseInstancing_const_RenderContext___InstancingHandler___" data-uid="Material.CanUseInstancing(const RenderContext &amp;,InstancingHandler &amp;)"><a href="#collapsible-Material_CanUseInstancing_const_RenderContext___InstancingHandler___" class="expander" data-toggle="collapse">CanUseInstancing(const RenderContext&amp; renderContext, InstancingHandler&amp; handler)</a></h4>
   
-  <div id="collapsible-Material_CanUseInstancing_InstancingHandler___" class="collapse in">
+  <div id="collapsible-Material_CanUseInstancing_const_RenderContext___InstancingHandler___" class="collapse in">
   <div class="markdown level1 summary"><p>Returns true if material can use draw calls instancing. </p></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-cpp hljs">public virtual bool CanUseInstancing(InstancingHandler&amp; handler) const override</code></pre>
+    <pre><code class="lang-cpp hljs">public virtual bool CanUseInstancing(const RenderContext&amp; renderContext, InstancingHandler&amp; handler) const override</code></pre>
   </div>
 
   <h5 class="parameters">Parameters</h5>
   <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="RenderContext.html">RenderContext</a></span>
+        <span class="parametername">renderContext</span>
+        <p><p>The rendering context.</p></p>
+      </td>
+    </tr>
     <tr>
       <td>
         <span class="pull-right"><span class="xref">InstancingHandler</span></span>
@@ -688,7 +704,7 @@
   
   
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="IMaterial.html#IMaterial_CanUseInstancing_InstancingHandler___">IMaterial::CanUseInstancing(InstancingHandler&amp; handler)</a></div>
+  <div><a class="xref" href="IMaterial.html#IMaterial_CanUseInstancing_const_RenderContext___InstancingHandler___">IMaterial::CanUseInstancing(const RenderContext&amp; renderContext, InstancingHandler&amp; handler)</a></div>
   
   
   
@@ -1445,7 +1461,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

@@ -94,10 +94,69 @@
 <p><img src="media/debug-view.png" alt="Debug View"></p>
 <p>The full list of options and the documentation is available <a href="https://docs.flaxengine.com/api/FlaxEngine.ViewMode.html">here</a>.</p>
 <p>You can also adjust those options from code:</p>
+<div class="tabGroup" id="tabgroup_mTgHQY7He4">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_mTgHQY7He4_code-cpp" role="tab" aria-controls="tabpanel_mTgHQY7He4_code-cpp" data-tab="code-cpp" tabindex="0" aria-selected="true">C++</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_mTgHQY7He4_code-csharp" role="tab" aria-controls="tabpanel_mTgHQY7He4_code-csharp" data-tab="code-csharp" tabindex="-1">C#</a>
+</li>
+</ul>
+<section id="tabpanel_mTgHQY7He4_code-cpp" role="tabpanel" data-tab="code-cpp">
+<pre><code class="lang-cpp">#include &quot;Engine/Graphics/RenderTask.h&quot;
+
+MainRenderTask::Instance-&gt;View.Mode = ViewMode::Diffuse;
+</code></pre></section>
+<section id="tabpanel_mTgHQY7He4_code-csharp" role="tabpanel" data-tab="code-csharp" aria-hidden="true" hidden="hidden">
 <pre><code class="lang-cs">MainRenderTask.Instance.View.Mode = ViewMode.Diffuse;
-</code></pre><h2 id="lod-preview">LOD Preview</h2>
+</code></pre></section>
+</div>
+<h2 id="general">General</h2>
+<h3 id="default">Default</h3>
+<p><img src="media/View-Default.png" alt="View Mode Default"></p>
+<p><strong>Default</strong> view mode shows the final result of the scene with all materials, lighting and post-processing applied.</p>
+<h3 id="unlit">Unlit</h3>
+<p><img src="media/View-Unlit.png" alt="View Mode Unlit"></p>
+<p><strong>Unlit</strong> view mode shows the material colors with ambient occlusion.</p>
+<h3 id="no-postfx">No PostFx</h3>
+<p><img src="media/View-NoPostFX.png" alt="View Mode No PostFx"></p>
+<p><strong>No PostFx</strong> view mode shows the scene with materials and lighting applied but without any post-processing.</p>
+<h3 id="wireframe">Wireframe</h3>
+<p><img src="media/View-Wireframe.png" alt="View Mode Wireframe"></p>
+<p><strong>Wireframe</strong> view mode shows all polygon edges over the scene. Occluded edge pixels are darker and semi-transparent. Available only in non-Release builds and Editor.</p>
+<h3 id="lighting">Lighting</h3>
+<p><img src="media/View-Lighting.png" alt="View Mode Lighting"></p>
+<p><strong>Lighting</strong> view mode shows lighting without diffuse color from materials to inspect both diffuse and specular light contributions.</p>
+<h3 id="reflections">Reflections</h3>
+<p><img src="media/View-Reflections.png" alt="View Mode Reflections"></p>
+<p><strong>Reflections</strong> view mode shows specular reflections lighting as if all materials were metal.</p>
+<h3 id="lightmap-uvs-density">Lightmap UVs Density</h3>
+<p><img src="media/View-LightmapUVsDensity.png" alt="View Mode Lightmap UVs Density"></p>
+<p><strong>Lightmap UVs Density</strong> view mode shows the lightmap density of objects. Color coding is used to display density with a grid that maps to the actual lightmap texels.</p>
+<h3 id="physics-colliders">Physics Colliders</h3>
+<p><img src="media/View-PhysicsColliders.png" alt="View Mode Physics Colliders"></p>
+<p><strong>Physics Colliders</strong> view mode shows physics collider meshes. Dynamic and kinematic objects use coloring to distinguish them from the static environment.</p>
+<h2 id="gbuffer">GBuffer</h2>
+<h3 id="depth-buffer">Depth Buffer</h3>
+<p><img src="media/View-DepthBuffer.png" alt="View Mode Depth Buffer"></p>
+<p><strong>Depth Buffer</strong> view mode shows the gradient based on pixels depth from camera (black to white).</p>
+<h3 id="diffuse">Diffuse</h3>
+<p><img src="media/View-Diffuse.png" alt="View Mode Diffuse"></p>
+<p><strong>Diffuse</strong> view mode shows materials diffuse color.</p>
+<h3 id="roughness">Roughness</h3>
+<p><img src="media/View-Roughness.png" alt="View Mode Roughness"></p>
+<p><strong>Roughness</strong> view mode shows materials roughness value.</p>
+<h3 id="normals">Normals</h3>
+<p><img src="media/View-Normals.png" alt="View Mode Normals"></p>
+<p><strong>Normals</strong> view mode shows materials surface normals.</p>
+<h3 id="motion-vectors">Motion Vectors</h3>
+<p><img src="media/View-MotionVectors.png" alt="View Mode Motion Vectors"></p>
+<p><strong>Motion Vectors</strong> view mode shows motion of pixels in a screen-space (color based on direction). Static surfaces are rendered in grayscale, while dynamic objects are rendered on top with colors.</p>
+<h2 id="optimization">Optimization</h2>
+<h3 id="lod-preview">LOD Preview</h3>
 <p><img src="media/lod-preview.png" alt="LOD Preview Debug View"></p>
-<p><strong>LOD Preview</strong> displays scene meshes in colors based on the LOD index. This comes handy when debugging model LODs transitions based on distance or object screen-size. The table below shows the legend of the colors used for this debug view.</p>
+<p><strong>LOD Preview</strong> shows scene meshes in colors based on the LOD index. This comes handy when debugging model LODs transitions based on distance or object screen-size. The table below shows the legend of the colors used for this debug view.</p>
 <table>
 <thead>
 <tr>
@@ -120,9 +179,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="material-complexity">Material Complexity</h2>
+<h3 id="material-complexity">Material Complexity</h3>
 <p><img src="media/material-complexity.png" alt="Material Complexity Debug View"></p>
-<p><strong>Material Complexity</strong> displays per-pixel complexity of the materials rendering. It colors the pixels based on the number of shader instructions, blending mode used, textures usage, and tessallation usage. This works in general as a good indication of performance metric of the materials and can be used to analyze and optimize scenes. The table below shows the legend of the colors used for this debug view.</p>
+<p><strong>Material Complexity</strong> shows per-pixel complexity of the materials rendering. It colors the pixels based on the number of shader instructions, blending mode used, textures usage, and tessallation usage. This works in general as a good indication of performance metric of the materials and can be used to analyze and optimize scenes. The table below shows the legend of the colors used for this debug view.</p>
 <table>
 <thead>
 <tr>
@@ -141,9 +200,9 @@
 </tr>
 </tbody>
 </table>
-<h2 id="quad-overdraw">Quad Overdraw</h2>
+<h3 id="quad-overdraw">Quad Overdraw</h3>
 <p><img src="media/quad-overdraw.png" alt="Quad Overdraw Debug View"></p>
-<p><strong>Quad Overdraw</strong> displays per-pixel overdraw that accumulates during scene rendering. It is useful when analyzing geometry complexity (eg. too high poly meshes), models culling, and analyze overdraw from other objects such as particles and decals. The table below shows the legend of the colors used for this debug view based on the amount of triangles covering given pixel.</p>
+<p><strong>Quad Overdraw</strong> shows per-pixel overdraw that accumulates during scene rendering. It is useful when analyzing geometry complexity (eg. too high poly meshes), models culling, and analyze overdraw from other objects such as particles and decals. The table below shows the legend of the colors used for this debug view based on the amount of triangles covering given pixel.</p>
 <table>
 <thead>
 <tr>
@@ -171,6 +230,29 @@
 </tbody>
 </table>
 <p>Reference: <a href="https://blog.selfshadow.com/2012/11/12/counting-quads/">https://blog.selfshadow.com/2012/11/12/counting-quads/</a></p>
+<h3 id="light-overlap">Light Overlap</h3>
+<p><strong>Light Overlap</strong> shows the local light volumes overlaps complexity to visualize how many lights affect each pixel (for performance optimization).</p>
+<h3 id="global-sdf-overdraw">Global SDF Overdraw</h3>
+<p><img src="media/global-sdf-overdraw.png" alt="Global SDF Overdraw Debug View"></p>
+<p><strong>Global SDF Overdraw</strong> shows complexity and overdraw when rendering Global SDF from model/terrain SDFs. It&#39;s usefull when profiling slow Global SDF for a specific scenes. Dynamic objects or tooo many objects affect the complexity of the SDF rasterization process.</p>
+<table>
+<thead>
+<tr>
+<th>Ideal</th>
+<th>Good</th>
+<th>Complex</th>
+<th>Expensive</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Green <div style="background-color: #00f704; width: 10px; padding: 10px; border: 1px solid black;"></div></td>
+<td>Blue <div style="background-color: #3333b2; width: 10px; padding: 10px; border: 1px solid black;"></div></td>
+<td>Orange <div style="background-color: #ff9500; width: 10px; padding: 10px; border: 1px solid black;"></div></td>
+<td>Red <div style="background-color: #ff0000; width: 10px; padding: 10px; border: 1px solid black;"></div></td>
+</tr>
+</tbody>
+</table>
 </article>
           </div>
           
@@ -179,7 +261,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/debugging-tools/debug-view.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/debugging-tools/debug-view.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -199,7 +281,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

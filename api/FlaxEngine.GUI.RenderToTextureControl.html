@@ -316,6 +316,9 @@
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_SetAnchorPreset_FlaxEngine_GUI_AnchorPresets_System_Boolean_System_Boolean_">Control.SetAnchorPreset(AnchorPresets, Boolean, Boolean)</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_SetAnchors_FlaxEngine_Float2_FlaxEngine_Float2_System_Boolean_">Control.SetAnchors(Float2, Float2, Boolean)</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_Dispose">Control.Dispose()</a>
     </div>
     <div>
@@ -347,6 +350,12 @@
     </div>
     <div>
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_OnEndMouseCapture">Control.OnEndMouseCapture()</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_StartTextInput">Control.StartTextInput()</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_EndTextInput">Control.EndTextInput()</a>
     </div>
     <div>
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_GetNavTarget_FlaxEngine_GUI_NavDirection_">Control.GetNavTarget(NavDirection)</a>
@@ -627,7 +636,8 @@ public class RenderToTextureControl : ContainerControl, IComparable, IDrawable</
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public bool AutomaticInvalidate { get; set; }</code></pre>
+    <pre><code class="lang-csharp hljs">[EditorOrder(30)]
+public bool AutomaticInvalidate { get; set; }</code></pre>
   </div>
 
   
@@ -665,7 +675,6 @@ public class RenderToTextureControl : ContainerControl, IComparable, IDrawable</
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[EditorOrder(10)]
-[Tooltip(&quot;If checked, size of the texture will be automatically updated when control dimensions gets changed.&quot;)]
 public bool AutomaticTextureSize { get; set; }</code></pre>
   </div>
 
@@ -678,6 +687,161 @@ public bool AutomaticTextureSize { get; set; }</code></pre>
     <tr>
       <td>
         <span class="xref">System.Boolean</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_GUI_RenderToTextureControl_Bypass_" data-uid="FlaxEngine.GUI.RenderToTextureControl.Bypass*"></a>
+  
+  <h4 id="FlaxEngine_GUI_RenderToTextureControl_Bypass" data-uid="FlaxEngine.GUI.RenderToTextureControl.Bypass"><a href="#collapsible-FlaxEngine_GUI_RenderToTextureControl_Bypass" class="expander" data-toggle="collapse">Bypass</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_RenderToTextureControl_Bypass" class="collapse in">
+  <div class="markdown level1 summary"><p>If checked, the control will be bypassed and will not render its children to texture, instead draw children normally. It can be used to temporarily disable the effect of this control without removing it from the hierarchy.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(200)]
+public bool Bypass { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_GUI_RenderToTextureControl_ConstantInvalidate_" data-uid="FlaxEngine.GUI.RenderToTextureControl.ConstantInvalidate*"></a>
+  
+  <h4 id="FlaxEngine_GUI_RenderToTextureControl_ConstantInvalidate" data-uid="FlaxEngine.GUI.RenderToTextureControl.ConstantInvalidate"><a href="#collapsible-FlaxEngine_GUI_RenderToTextureControl_ConstantInvalidate" class="expander" data-toggle="collapse">ConstantInvalidate</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_RenderToTextureControl_ConstantInvalidate" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets or sets the value whether cached texture data should be invalidated every frame (eg. when UI is animated). </p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(40)]
+public bool ConstantInvalidate { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_GUI_RenderToTextureControl_DrawMaterial_" data-uid="FlaxEngine.GUI.RenderToTextureControl.DrawMaterial*"></a>
+  
+  <h4 id="FlaxEngine_GUI_RenderToTextureControl_DrawMaterial" data-uid="FlaxEngine.GUI.RenderToTextureControl.DrawMaterial"><a href="#collapsible-FlaxEngine_GUI_RenderToTextureControl_DrawMaterial" class="expander" data-toggle="collapse">DrawMaterial</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_RenderToTextureControl_DrawMaterial" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets or sets the GUI material used to draw the cached texture to the screen.
+Can be used to post-process underlying GUI with a custom shader (eg. chromatic-aberration, blur or tint). If not set, simple texture copy is performed.
+Materials has to be created with GUI domain and a GPUTexture parameter (default name is &quot;Input&quot;) to be used as a source texture.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(100)]
+public MaterialBase DrawMaterial { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEngine.MaterialBase.html">MaterialBase</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_GUI_RenderToTextureControl_DrawTextureParameterName_" data-uid="FlaxEngine.GUI.RenderToTextureControl.DrawTextureParameterName*"></a>
+  
+  <h4 id="FlaxEngine_GUI_RenderToTextureControl_DrawTextureParameterName" data-uid="FlaxEngine.GUI.RenderToTextureControl.DrawTextureParameterName"><a href="#collapsible-FlaxEngine_GUI_RenderToTextureControl_DrawTextureParameterName" class="expander" data-toggle="collapse">DrawTextureParameterName</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_RenderToTextureControl_DrawTextureParameterName" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets or sets the name of the GPUTexture parameter on the <a class="xref" href="FlaxEngine.GUI.RenderToTextureControl.html#FlaxEngine_GUI_RenderToTextureControl_DrawMaterial">DrawMaterial</a> to use as a source texture.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(110)]
+[VisibleIf(&quot;HasDrawMaterial&quot;, false)]
+public string DrawTextureParameterName { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.String</span>
         <p>
       </td>
     </tr>
@@ -741,9 +905,8 @@ public bool AutomaticTextureSize { get; set; }</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[EditorOrder(20)]
-[VisibleIf(&quot;CanEditTextureSize&quot;, false)]
+[VisibleIf(&quot;AutomaticTextureSize&quot;, true)]
 [Limit(0F, 4096F, 1F)]
-[Tooltip(&quot;The size of the texture (in pixels).&quot;)]
 public Float2 TextureSize { get; set; }</code></pre>
   </div>
 
@@ -813,8 +976,7 @@ public Float2 TextureSize { get; set; }</code></pre>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[Tooltip(&quot;Invalidates the cached image of children controls and invokes the redraw to the texture.&quot;)]
-public void Invalidate()</code></pre>
+    <pre><code class="lang-csharp hljs">public void Invalidate()</code></pre>
   </div>
 
   
@@ -1027,7 +1189,7 @@ public void Invalidate()</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

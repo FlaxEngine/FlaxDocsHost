@@ -113,6 +113,9 @@
       <a class="xref" href="GPUDeviceDX.html#GPUDeviceDX__adapter">GPUDeviceDX::_adapter</a>
     </div>
     <div>
+      <a class="xref" href="GPUDevice.html#GPUDevice__debugLayer">GPUDevice::_debugLayer</a>
+    </div>
+    <div>
       <a class="xref" href="GPUDevice.html#GPUDevice__drawGpuEventIndex">GPUDevice::_drawGpuEventIndex</a>
     </div>
     <div>
@@ -126,6 +129,9 @@
     </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice__isRendering">GPUDevice::_isRendering</a>
+    </div>
+    <div>
+      <a class="xref" href="GPUDevice.html#GPUDevice__lastVSyncTask">GPUDevice::_lastVSyncTask</a>
     </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice__rendererType">GPUDevice::_rendererType</a>
@@ -287,16 +293,10 @@
       <a class="xref" href="GPUDevice.html#GPUDevice_GetRendererType__">GPUDevice::GetRendererType()</a>
     </div>
     <div>
-      <a class="xref" href="GPUDeviceDX.html#GPUDeviceDX_getRendererType_GPUAdapterDX___">GPUDeviceDX::getRendererType(GPUAdapterDX* adapter)</a>
-    </div>
-    <div>
       <a class="xref" href="GPUDevice.html#GPUDevice_GetResources__">GPUDevice::GetResources()</a>
     </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice_GetShaderProfile__">GPUDevice::GetShaderProfile()</a>
-    </div>
-    <div>
-      <a class="xref" href="GPUDeviceDX.html#GPUDeviceDX_getShaderProfile_GPUAdapterDX___">GPUDeviceDX::getShaderProfile(GPUAdapterDX* adapter)</a>
     </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice_GetState__">GPUDevice::GetState()</a>
@@ -462,7 +462,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12__GPUDeviceDX12__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.~GPUDeviceDX12()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L71" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L85" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12__GPUDeviceDX12_" data-uid="GPUDeviceDX12.~GPUDeviceDX12*"></a>
@@ -496,7 +496,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GPUDeviceDX12_IDXGIFactory4___GPUAdapterDX___.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GPUDeviceDX12(IDXGIFactory4%20*%2CGPUAdapterDX%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L70" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L84" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GPUDeviceDX12_" data-uid="GPUDeviceDX12.GPUDeviceDX12*"></a>
@@ -546,10 +546,52 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Allocator.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Allocator%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L88" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  
+  <h4 id="GPUDeviceDX12_Allocator" data-uid="GPUDeviceDX12.Allocator"><a href="#collapsible-GPUDeviceDX12_Allocator" class="expander" data-toggle="collapse">Allocator</a></h4>
+  
+  <div id="collapsible-GPUDeviceDX12_Allocator" class="collapse in">
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public D3D12MA::Allocator* Allocator = nullptr</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">D3D12MA::Allocator</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_AllowTearing.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.AllowTearing%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L75" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L90" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -591,7 +633,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_DispatchIndirectCommandSignature.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.DispatchIndirectCommandSignature%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L76" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L91" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -633,7 +675,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_DrawIndexedIndirectCommandSignature.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.DrawIndexedIndirectCommandSignature%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L77" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L92" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -675,7 +717,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_DrawIndirectCommandSignature.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.DrawIndirectCommandSignature%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L78" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L93" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -717,7 +759,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_DummyVB.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.DummyVB%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L79" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L94" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -759,7 +801,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Heap_CBV_SRV_UAV.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Heap_CBV_SRV_UAV%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L147" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L163" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -801,7 +843,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Heap_DSV.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Heap_DSV%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L149" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L165" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -843,7 +885,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Heap_RTV.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Heap_RTV%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L148" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L164" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -885,7 +927,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Heap_Sampler.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Heap_Sampler%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L150" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L166" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -924,10 +966,52 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_PendingResourceDiscards.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.PendingResourceDiscards%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L96" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  
+  <h4 id="GPUDeviceDX12_PendingResourceDiscards" data-uid="GPUDeviceDX12.PendingResourceDiscards"><a href="#collapsible-GPUDeviceDX12_PendingResourceDiscards" class="expander" data-toggle="collapse">PendingResourceDiscards</a></h4>
+  
+  <div id="collapsible-GPUDeviceDX12_PendingResourceDiscards" class="collapse in">
+  <div class="markdown level1 summary"></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public Array&lt;ID3D12Resource* &gt; PendingResourceDiscards</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">Array&lt;ID3D12Resource &gt;</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_QueryHeaps.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.QueryHeaps%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L80" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L95" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -969,7 +1053,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_RingHeap_CBV_SRV_UAV.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.RingHeap_CBV_SRV_UAV%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L151" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L167" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -1011,7 +1095,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_RingHeap_Sampler.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.RingHeap_Sampler%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L152" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L168" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -1053,7 +1137,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_UploadBuffer.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.UploadBuffer%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L74" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L89" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   
@@ -1094,23 +1178,23 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
-    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___uint32_.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.AddResourceToLateRelease(IGraphicsUnknown%20*%2Cuint32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___D3D12MA__Allocation___uint32_.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.AddResourceToLateRelease(IGraphicsUnknown%20*%2CD3D12MA%3A%3AAllocation%20*%2Cuint32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L157" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L173" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_AddResourceToLateRelease_" data-uid="GPUDeviceDX12.AddResourceToLateRelease*"></a>
   
-  <h4 id="GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___uint32_" data-uid="GPUDeviceDX12.AddResourceToLateRelease(IGraphicsUnknown *,uint32)"><a href="#collapsible-GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___uint32_" class="expander" data-toggle="collapse">AddResourceToLateRelease(IGraphicsUnknown* resource, uint32 safeFrameCount=DX12_RESOURCE_DELETE_SAFE_FRAMES_COUNT)</a></h4>
+  <h4 id="GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___D3D12MA__Allocation___uint32_" data-uid="GPUDeviceDX12.AddResourceToLateRelease(IGraphicsUnknown *,D3D12MA::Allocation *,uint32)"><a href="#collapsible-GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___D3D12MA__Allocation___uint32_" class="expander" data-toggle="collapse">AddResourceToLateRelease(IGraphicsUnknown* resource, D3D12MA::Allocation* allocation=nullptr, uint32 safeFrameCount=DX12_RESOURCE_DELETE_SAFE_FRAMES_COUNT)</a></h4>
   
-  <div id="collapsible-GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___uint32_" class="collapse in">
+  <div id="collapsible-GPUDeviceDX12_AddResourceToLateRelease_IGraphicsUnknown___D3D12MA__Allocation___uint32_" class="collapse in">
   <div class="markdown level1 summary"></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-cpp hljs">public void AddResourceToLateRelease(IGraphicsUnknown* resource, uint32 safeFrameCount=DX12_RESOURCE_DELETE_SAFE_FRAMES_COUNT)</code></pre>
+    <pre><code class="lang-cpp hljs">public void AddResourceToLateRelease(IGraphicsUnknown* resource, D3D12MA::Allocation* allocation=nullptr, uint32 safeFrameCount=DX12_RESOURCE_DELETE_SAFE_FRAMES_COUNT)</code></pre>
   </div>
 
   <h5 class="parameters">Parameters</h5>
@@ -1119,6 +1203,13 @@
       <td>
         <span class="pull-right"><span class="xref">IGraphicsUnknown</span></span>
         <span class="parametername">resource</span>
+        <p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">D3D12MA::Allocation</span></span>
+        <span class="parametername">allocation</span>
         <p>
       </td>
     </tr>
@@ -1148,7 +1239,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_AllocQuery_GPUQueryType_.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.AllocQuery(GPUQueryType)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L143" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L159" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_AllocQuery_" data-uid="GPUDeviceDX12.AllocQuery*"></a>
@@ -1201,7 +1292,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Create__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Create()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L69" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L83" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_Create_" data-uid="GPUDeviceDX12.Create*"></a>
@@ -1244,7 +1335,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateBuffer_const_StringView___.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateBuffer(const%20StringView%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L199" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L217" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateBuffer_" data-uid="GPUDeviceDX12.CreateBuffer*"></a>
@@ -1299,7 +1390,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateConstantBuffer_uint32_const_StringView___.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateConstantBuffer(uint32%2Cconst%20StringView%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L203" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L221" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateConstantBuffer_" data-uid="GPUDeviceDX12.CreateConstantBuffer*"></a>
@@ -1361,7 +1452,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreatePipelineState__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreatePipelineState()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L197" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L215" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreatePipelineState_" data-uid="GPUDeviceDX12.CreatePipelineState*"></a>
@@ -1406,7 +1497,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateSampler__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateSampler()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L200" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L218" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateSampler_" data-uid="GPUDeviceDX12.CreateSampler*"></a>
@@ -1451,7 +1542,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateShader_const_StringView___.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateShader(const%20StringView%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L196" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L214" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateShader_" data-uid="GPUDeviceDX12.CreateShader*"></a>
@@ -1506,7 +1597,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateSwapChain_Window___.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateSwapChain(Window%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L202" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L220" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateSwapChain_" data-uid="GPUDeviceDX12.CreateSwapChain*"></a>
@@ -1561,7 +1652,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateTexture_const_StringView___.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateTexture(const%20StringView%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L195" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L213" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateTexture_" data-uid="GPUDeviceDX12.CreateTexture*"></a>
@@ -1616,7 +1707,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateTimerQuery__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateTimerQuery()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L198" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L216" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateTimerQuery_" data-uid="GPUDeviceDX12.CreateTimerQuery*"></a>
@@ -1659,7 +1750,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_CreateVertexLayout_const_VertexElements___bool_.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.CreateVertexLayout(const%20VertexElements%20%26%2Cbool)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L201" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L219" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_CreateVertexLayout_" data-uid="GPUDeviceDX12.CreateVertexLayout*"></a>
@@ -1719,7 +1810,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Dispose__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Dispose()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L192" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L210" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_Dispose_" data-uid="GPUDeviceDX12.Dispose*"></a>
@@ -1755,7 +1846,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_DrawBegin__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.DrawBegin()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L190" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L207" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_DrawBegin_" data-uid="GPUDeviceDX12.DrawBegin*"></a>
@@ -1791,7 +1882,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetCommandList__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetCommandList()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L112" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L128" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetCommandList_" data-uid="GPUDeviceDX12.GetCommandList*"></a>
@@ -1834,7 +1925,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetCommandQueue__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetCommandQueue()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L117" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L133" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetCommandQueue_" data-uid="GPUDeviceDX12.GetCommandQueue*"></a>
@@ -1877,7 +1968,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetCommandQueueDX12__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetCommandQueueDX12()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L125" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L141" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetCommandQueueDX12_" data-uid="GPUDeviceDX12.GetCommandQueueDX12*"></a>
@@ -1920,7 +2011,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetDevice__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetDevice()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L90" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L106" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetDevice_" data-uid="GPUDeviceDX12.GetDevice*"></a>
@@ -1963,7 +2054,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetDXGIFactory__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetDXGIFactory()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L104" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L120" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetDXGIFactory_" data-uid="GPUDeviceDX12.GetDXGIFactory*"></a>
@@ -2006,7 +2097,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetMainContext__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetMainContext()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L181" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L196" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetMainContext_" data-uid="GPUDeviceDX12.GetMainContext*"></a>
@@ -2051,7 +2142,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetMainContextDX12__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetMainContextDX12()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L138" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L154" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetMainContextDX12_" data-uid="GPUDeviceDX12.GetMainContextDX12*"></a>
@@ -2094,7 +2185,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetMaxMSAAQuality_uint32_.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetMaxMSAAQuality(uint32)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L159" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L175" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetMaxMSAAQuality_" data-uid="GPUDeviceDX12.GetMaxMSAAQuality*"></a>
@@ -2144,10 +2235,55 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetMemoryStats__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetMemoryStats()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L205" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  <a id="GPUDeviceDX12_GetMemoryStats_" data-uid="GPUDeviceDX12.GetMemoryStats*"></a>
+  
+  <h4 id="GPUDeviceDX12_GetMemoryStats__" data-uid="GPUDeviceDX12.GetMemoryStats()"><a href="#collapsible-GPUDeviceDX12_GetMemoryStats__" class="expander" data-toggle="collapse">GetMemoryStats()</a></h4>
+  
+  <div id="collapsible-GPUDeviceDX12_GetMemoryStats__" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets the current GPU memory stats. </p></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public virtual GPUMemoryStats GetMemoryStats() override</code></pre>
+  </div>
+
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="GPUMemoryStats.html">GPUMemoryStats</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="GPUDevice.html#GPUDevice_GetMemoryStats__">GPUDevice::GetMemoryStats()</a></div>
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetNativePtr__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetNativePtr()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L185" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L200" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetNativePtr_" data-uid="GPUDeviceDX12.GetNativePtr*"></a>
@@ -2189,10 +2325,55 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetNativeQueue__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetNativeQueue()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L204" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  <a id="GPUDeviceDX12_GetNativeQueue_" data-uid="GPUDeviceDX12.GetNativeQueue*"></a>
+  
+  <h4 id="GPUDeviceDX12_GetNativeQueue__" data-uid="GPUDeviceDX12.GetNativeQueue()"><a href="#collapsible-GPUDeviceDX12_GetNativeQueue__" class="expander" data-toggle="collapse">GetNativeQueue()</a></h4>
+  
+  <div id="collapsible-GPUDeviceDX12_GetNativeQueue__" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets the native command queue info of the underlying graphics device. It contains a low-level platform-specific data. </p></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public virtual QueueInfo GetNativeQueue() const override</code></pre>
+  </div>
+
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">QueueInfo</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="GPUDevice.html#GPUDevice_GetNativeQueue__">GPUDevice::GetNativeQueue()</a></div>
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetQueryResult_uint64_uint64___bool_.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetQueryResult(uint64%2Cuint64%20%26%2Cbool)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L194" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L212" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetQueryResult_" data-uid="GPUDeviceDX12.GetQueryResult*"></a>
@@ -2262,7 +2443,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_GetRootSignature__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.GetRootSignature()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L130" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L146" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_GetRootSignature_" data-uid="GPUDeviceDX12.GetRootSignature*"></a>
@@ -2305,7 +2486,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_Init__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.Init()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L189" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L206" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_Init_" data-uid="GPUDeviceDX12.Init*"></a>
@@ -2350,7 +2531,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_NullSRV_D3D12_SRV_DIMENSION_.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.NullSRV(D3D12_SRV_DIMENSION)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L82" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L98" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_NullSRV_" data-uid="GPUDeviceDX12.NullSRV*"></a>
@@ -2403,7 +2584,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_NullUAV__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.NullUAV()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L83" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L99" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_NullUAV_" data-uid="GPUDeviceDX12.NullUAV*"></a>
@@ -2443,10 +2624,46 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_OnCrash__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.OnCrash()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L209" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  <a id="GPUDeviceDX12_OnCrash_" data-uid="GPUDeviceDX12.OnCrash*"></a>
+  
+  <h4 id="GPUDeviceDX12_OnCrash__" data-uid="GPUDeviceDX12.OnCrash()"><a href="#collapsible-GPUDeviceDX12_OnCrash__" class="expander" data-toggle="collapse">OnCrash()</a></h4>
+  
+  <div id="collapsible-GPUDeviceDX12_OnCrash__" class="collapse in">
+  <div class="markdown level1 summary"><p>Called when program crashed due to GPU error (out of memory, hang, error - see Engine::FatalError). By default, it logs all GPU resources to the log. Can be used to update platform-specific stats or extract crash-info. </p></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public virtual void OnCrash() override</code></pre>
+  </div>
+
+  
+  
+  
+  
+  
+  
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="GPUDevice.html#GPUDevice_OnCrash__">GPUDevice::OnCrash()</a></div>
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_RenderEnd__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.RenderEnd()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L191" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L208" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_RenderEnd_" data-uid="GPUDeviceDX12.RenderEnd*"></a>
@@ -2482,7 +2699,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12_WaitForGPU__.md&amp;value=---%0Auid%3A%20GPUDeviceDX12.WaitForGPU()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L193" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L211" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX12_WaitForGPU_" data-uid="GPUDeviceDX12.WaitForGPU*"></a>
@@ -2525,7 +2742,7 @@
                     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX12.md&amp;value=---%0Auid%3A%20GPUDeviceDX12%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Improve this Doc</a>
                   </li>
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L31" class="contribution-link">View Source</a>
+                    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/DX12/GPUDeviceDX12.h/#L44" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>
@@ -2545,7 +2762,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

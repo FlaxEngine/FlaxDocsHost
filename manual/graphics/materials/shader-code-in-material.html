@@ -96,6 +96,7 @@ To learn about HLSL syntax see <a href="https://docs.microsoft.com/en-us/windows
 <h2 id="custom-code">Custom Code</h2>
 <p><img src="media/custom-code-node.png" alt="Custom Code node"></p>
 <p>Custom Code node allows to write raw HLSL code which operates on fixed inputs and outputs. It&#39;s rather simple solution for small code chunks that can implement dynamic branching, dynamic loops or invoke shader functions from external sources (eg. shader library files).</p>
+<p>All inputs and outputs are using <code>float4</code> type but material and shader can use subset of vector components. Passing textures or other values is not supported at this moment.</p>
 <h2 id="global-custom-code">Global Custom Code</h2>
 <p><img src="media/custom-global-code-node.png" alt="Global Custom Code node"></p>
 <p>Global Custom Code node is more robust as it inlines code at a specific location in the material template. For example, it can inject global preprocessor macros, inject custom header file includes, add shader resources binding, or declare global functions.</p>
@@ -107,7 +108,7 @@ To learn about HLSL syntax see <a href="https://docs.microsoft.com/en-us/windows
 <div class="TIP"><h5>Tip</h5><p><code>_project_name__</code> is name of the project from the <code>_project_.flaxproj</code> file.</p>
 </div>
 <p>Example contents of <code>_project_/Source/Shaders/MyFunction.hlsl</code> file:</p>
-<pre><code class="lang-hlsl">#include &quot;./Flax/Noise.hlsl&quot;
+<pre><code class="lang-hlsl">#include &quot;./Flax/Math/Noise.hlsl&quot;
 
 float2 GetRandomValue(float2 uv)
 {
@@ -123,7 +124,7 @@ float2 GetRandomValue(float2 uv)
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/materials/shader-code-in-material.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/materials/shader-code-in-material.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -143,7 +144,7 @@ float2 GetRandomValue(float2 uv)
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

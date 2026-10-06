@@ -98,9 +98,11 @@
 <p><img src="media/ddgi.png" alt="DDGI in Flax Engine"></p>
 <p><a href="https://morgan3d.github.io/articles/2019-04-01-ddgi/">Dynamic Diffuse Global Illumination</a> (<strong>DDGI</strong>) is an algorithm implemented in Flax to render dynamic global illumination with indirect lighting. </p>
 <p>It uses light probes (world-space, automatically placed) to gather indirect lighting at a fixed location and then later sample it in materials (opaque, transparent and volumetric). To prevent light leaking, a common problem of light probe-based solutions, the DDGI algorithm renders a low-resolution depth buffer around each probe and applies the <em>Chebyshev</em> visibility weight.</p>
-<p>DDGI probes are placed around the camera and are split into a series of cascades to cover the whole scene. When the camera moves though the scene, the probes are scrolled to maintain GI coverage.</p>
+<p>DDGI probes are placed around the camera and are split into a series of cascades to cover the whole scene. When the camera moves though the scene, the probes are scrolled to maintain GI coverage. Far-scene outside the GI <em>Distance</em> uses a fallback probe with ambient irradiance from the sky.</p>
 <h3 id="ddgi-algorithm">DDGI Algorithm</h3>
-<p>Flax&#39;s implementation of the DDGI algorithm uses custom a <strong>Software Ray Tracing</strong> solution and an automatically <strong>scrolled probes volume</strong> with up to <strong>4 cascades</strong>. Watch the video below to learn more about the technical and artistic aspects of this rendering feature:</p>
+<p>Flax&#39;s implementation of the DDGI algorithm uses custom a <strong>Software Ray Tracing</strong> solution and an automatically <strong>scrolled probes volume</strong> with up to <strong>4 cascades</strong>. Cascades closer to the camera are update more often compared to far cascades.</p>
+<p>Probes use variable-ray count based on probe state and variance of the irradiance calculated during probe update. This allows scale down ray count to save on perf when nearby lighting has stabilized and doesn&#39;t fluctuate but when for example nearby objects are moving or changing color then ray count automaticallly increases to account for dynamic lighting response. Additionallly, to amortize potential noise artifacts when using low ray count the blend factor used by the probe is high which slows down the GI changes.</p>
+<p>Watch the video below to learn more about the technical and artistic aspects of this rendering feature:</p>
 <center><a href="https://www.gdcvault.com/play/1026182/" target="_blank"><img src="media/ddgi-video-icon.jpg" style="width:80%; border:4px solid #000"></a></center>
 
 <p>Implementation is based on the following papers:</p>
@@ -135,11 +137,27 @@
 </tr>
 <tr>
 <td><strong>Distance</strong></td>
-<td>Draw distance of the Global Illumination effect. Scenes outside the range will use fallback irradiance.</td>
+<td>Camera-centered draw distance of the Global Illumination effect. Scene outside the range will use fallback irradiance. DDGI automatically derives its cascade layout from this distance and the global probe spacing, so continuously blending this value can recreate probe resources and cause a visible lighting reset.</td>
+</tr>
+<tr>
+<td><strong>Indirect Shadows Strength</strong></td>
+<td>Indirect lighting shadows intensity. Default is 1 for fully opaque shadowing, lower values bleed the lighting into shadowed areas. Can be sued for artistic control over GI.</td>
 </tr>
 <tr>
 <td><strong>Fallback Irradiance</strong></td>
 <td>The irradiance lighting outside the GI range used as a fallback to prevent a pure-black scene outside the Global Illumination range.</td>
+</tr>
+<tr>
+<td><strong>Indirect Resolution</strong></td>
+<td>The indirect lighting render resolution. Full gives better quality, but half improves performance.</td>
+</tr>
+<tr>
+<td><strong>Reflections</strong></td>
+<td>The indirect specular reflections rendering mode to use. Set this to <code>DDGI</code> to enable dynamic reflections.</td>
+</tr>
+<tr>
+<td><strong>Reflections Resolution</strong></td>
+<td>The indirect specular reflections render resolution. Full gives better quality, but half improves performance.</td>
 </tr>
 </tbody>
 </table>
@@ -173,6 +191,11 @@
 <p>This uses our custom Software Tracing of the Global Surface Atlas as a fallback method to the default <em>Screen Tracing</em> (also known as <em>Screen Space Reflections</em>), which does screen-space, depth buffer tracing with scene color sampling.</p>
 <p>This screen space rendering method however comes with one major limitation, that is that pixels that are visible on-screen can be used in reflections. With software raytracing using the Global SDF and the Global Surface Atlas, full-scene raytracing is used which provides reflections even for off-screen objects.</p>
 <p>Using this feature can have a significant performance impact (between 0.5-1ms of GPU time), but drastically enhances the look of the scenes by making the lighting more realistic and complete.</p>
+<h3 id="ddgi-specular-reflections">DDGI Specular Reflections</h3>
+<p><img src="../reflections/media/ddgi-reflections.gif" alt="DDGI Specular Reflections"></p>
+<p>Change <code>Reflections</code> mode to <code>DDGI</code> in <em>Post Process Settings</em> to enable realtime rough reflections from automatically placed probes. Those probes are reusing results from indirect diffuse lighting radiance raytracing but convolve traces into radiance that is stored at <code>14x14</code> resolution per-probe (octahedral mapping). Output reflections are lower quality than Environment probes but are far more scalable and provide dynamic reflections by default. Average scene can utilize for example <code>50,000</code> probes at memory cost of <code>49MB</code> of VRAM. Performance overhead varies on resolution, scene and GPU but is usually rather small: <code>0.5ms - 0.9ms</code> (RTX 2080Ti).</p>
+<p>Debug view of DDGI Specular probes:</p>
+<p><img src="../reflections/media/ddgi-specular-probes.jpg" alt="DDGI Specular Probes"></p>
 <h3 id="software-ray-tracing">Software Ray Tracing</h3>
 <p>The key difference between the original DDGI algorithm and the Flax implementation is the use of custom <strong>software raytracing instead of hardware raytracing</strong>. That&#39;s because we wanted to support using realtime GI even on older hardware which often does not support RTX-features.</p>
 <p>Our implementation uses <em>Signed Distance Fields</em> rasterized into the <a href="../../models/sdf.html">Global SDF</a> to perform ray tracing in the scene. However, this returns only the intersection point between ray and scene geometry, while the GI also needs to evaluate the direct and bounced indirect lighting. </p>
@@ -205,15 +228,21 @@
 <li><strong>Meshes need to have simple interiors</strong> (eg. house model with separate walls) - use Global Surface Atlas debug view to analyze your content.</li>
 <li>Large emissive surfaces like a TV screen might need additional light sources to correctly cover specular lighting.</li>
 <li>Small emissive objects might flicker due to imperfections caused by reduced rendering resources resolution.</li>
+<li>Use <strong>Global SDF Overlap</strong> debug view mode to analyze cost of SDF rasterization, which is related to the number of objects in each chunk of the world (shown an a picture below).</li>
 </ul>
-<h3 id="ddgi-cost">DDGI Cost</h3>
-<p> Total GPU memory usage of DDGI is between 200-400 MB (depending on quality and content):</p>
+<p><img src="media/global-sdf-overlap.png" alt="Global SDF Overlap"></p>
+<h3 id="ddgi-memory">DDGI Memory</h3>
+<p>Total GPU memory usage of DDGI is between 200-300 MB (depending on quality and content):</p>
 <ul>
-<li>DDGI uses up to 69 MB of GPU memory (depending on quality) <em>(nice)</em></li>
-<li>Global Surface Atlas uses around 49 MB of GPU memory (or more when using higher resolution)</li>
-<li>Global SDF uses up to 130 MB of GPU memory (depending on the quality)</li>
-<li>Models SDFs can use several MBs of GPU memory</li>
+<li>DDGI uses up to 69 MB of GPU memory (depending on quality),</li>
+<li>Global Surface Atlas uses around 24 MB of GPU memory (based on resolution setting),</li>
+<li>Global SDF uses up to 65 MB of GPU memory (depending on the quality),</li>
+<li>Models SDFs can use several MBs of GPU memory,</li>
+<li>Use <code>Graphics.GI.Dump</code> to log current stats or DDGI rendering internals and memory usage.</li>
 </ul>
+<h3 id="performance--optimization">Performance &amp; Optimization</h3>
+<p>Use <code>StaticFlags</code> on static scene objects to optimize rendering. Dynamic objects are rasterized into Global SDF more often and their surfaces are rendered into Global Surface Atlas at higher refresh rate.</p>
+<p>Setup <em>GI Quality</em> to scale across different devices. GI Quality controls amount of rays that can be shoot from probes every frame. Higher quality uses more rays thus accoutns for more stable and dynamic GI. On lower quality,  with less rays avaliable, GI can contain minor artifacts in low-light scenarios and uses higher blending to reduce nosie which limits GI propagation speed. Additional, <em>Indirect Resolution</em> setting can help on low-end devices by resolving GI lighting in lower resolution with bilateral upscaling (depth and normal weighting).</p>
 </article>
           </div>
           
@@ -222,7 +251,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/lighting/gi/realtime.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/lighting/gi/realtime.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -242,7 +271,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

@@ -263,6 +263,45 @@ bool GetFriends(out OnlineUser[] friends, User localUser = null)</code></pre>
   </div>
   
   
+  <a id="FlaxEngine_Online_IOnlinePlatform_GetGameId_" data-uid="FlaxEngine.Online.IOnlinePlatform.GetGameId*"></a>
+  
+  <h4 id="FlaxEngine_Online_IOnlinePlatform_GetGameId" data-uid="FlaxEngine.Online.IOnlinePlatform.GetGameId"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_GetGameId" class="expander" data-toggle="collapse">GetGameId()</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Online_IOnlinePlatform_GetGameId" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets the platform-specific identifier of this game. The same for all players playing this game. Can be used to check if the user is playing this game or a different one.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+Guid GetGameId()</code></pre>
+  </div>
+
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Guid</span>
+        <p><p>Game identifier.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_Online_IOnlinePlatform_GetLeaderboard_" data-uid="FlaxEngine.Online.IOnlinePlatform.GetLeaderboard*"></a>
   
   <h4 id="FlaxEngine_Online_IOnlinePlatform_GetLeaderboard_System_String_FlaxEngine_Online_OnlineLeaderboard__FlaxEngine_User_" data-uid="FlaxEngine.Online.IOnlinePlatform.GetLeaderboard(System.String,FlaxEngine.Online.OnlineLeaderboard@,FlaxEngine.User)"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_GetLeaderboard_System_String_FlaxEngine_Online_OnlineLeaderboard__FlaxEngine_User_" class="expander" data-toggle="collapse">GetLeaderboard(String, out OnlineLeaderboard, User)</a></h4>
@@ -873,6 +912,67 @@ bool GetUser(out OnlineUser user, User localUser = null)</code></pre>
   </div>
   
   
+  <a id="FlaxEngine_Online_IOnlinePlatform_GetUserAvatar_" data-uid="FlaxEngine.Online.IOnlinePlatform.GetUserAvatar*"></a>
+  
+  <h4 id="FlaxEngine_Online_IOnlinePlatform_GetUserAvatar_FlaxEngine_Online_OnlineUser_FlaxEngine_Texture__" data-uid="FlaxEngine.Online.IOnlinePlatform.GetUserAvatar(FlaxEngine.Online.OnlineUser,FlaxEngine.Texture@)"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_GetUserAvatar_FlaxEngine_Online_OnlineUser_FlaxEngine_Texture__" class="expander" data-toggle="collapse">GetUserAvatar(OnlineUser, out Texture)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Online_IOnlinePlatform_GetUserAvatar_FlaxEngine_Online_OnlineUser_FlaxEngine_Texture__" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets the player avatar image.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+bool GetUserAvatar(OnlineUser user, out Texture avatar)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Online.OnlineUser.html">OnlineUser</a></span>
+        <span class="parametername">user</span>
+        <p><p>The player to get avatar for.</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Texture.html">Texture</a></span>
+        <span class="parametername">avatar</span>
+        <p><p>The loaded avatar texture, null if cannot get it. Caller has to destroy the returned virtual texture once unused.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if failed, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  <h5 id="FlaxEngine_Online_IOnlinePlatform_GetUserAvatar_FlaxEngine_Online_OnlineUser_FlaxEngine_Texture___remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Caller has to destroy the returned virtual texture.</p>
+</div>
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_Online_IOnlinePlatform_GetUserLoggedIn_" data-uid="FlaxEngine.Online.IOnlinePlatform.GetUserLoggedIn*"></a>
   
   <h4 id="FlaxEngine_Online_IOnlinePlatform_GetUserLoggedIn_FlaxEngine_User_" data-uid="FlaxEngine.Online.IOnlinePlatform.GetUserLoggedIn(FlaxEngine.User)"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_GetUserLoggedIn_FlaxEngine_User_" class="expander" data-toggle="collapse">GetUserLoggedIn(User)</a></h4>
@@ -959,6 +1059,172 @@ bool Initialize()</code></pre>
   <h5 id="FlaxEngine_Online_IOnlinePlatform_Initialize_remarks">Remarks</h5>
   <div class="markdown level1 remarks"><p>Called only by Online system.</p>
 </div>
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_Online_IOnlinePlatform_OpenOverlay_" data-uid="FlaxEngine.Online.IOnlinePlatform.OpenOverlay*"></a>
+  
+  <h4 id="FlaxEngine_Online_IOnlinePlatform_OpenOverlay_FlaxEngine_Online_OnlineOverlayDialog_" data-uid="FlaxEngine.Online.IOnlinePlatform.OpenOverlay(FlaxEngine.Online.OnlineOverlayDialog)"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_OpenOverlay_FlaxEngine_Online_OnlineOverlayDialog_" class="expander" data-toggle="collapse">OpenOverlay(OnlineOverlayDialog)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Online_IOnlinePlatform_OpenOverlay_FlaxEngine_Online_OnlineOverlayDialog_" class="collapse in">
+  <div class="markdown level1 summary"><p>Opens the game store overlay to a specific place. Avaliability depends on the platform and store.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+bool OpenOverlay(OnlineOverlayDialog dialog)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Online.OnlineOverlayDialog.html">OnlineOverlayDialog</a></span>
+        <span class="parametername">dialog</span>
+        <p><p>The dialog to display.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if failed, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_Online_IOnlinePlatform_OpenOverlayUrl_" data-uid="FlaxEngine.Online.IOnlinePlatform.OpenOverlayUrl*"></a>
+  
+  <h4 id="FlaxEngine_Online_IOnlinePlatform_OpenOverlayUrl_System_String_FlaxEngine_Online_OnlineOverlayDialog_" data-uid="FlaxEngine.Online.IOnlinePlatform.OpenOverlayUrl(System.String,FlaxEngine.Online.OnlineOverlayDialog)"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_OpenOverlayUrl_System_String_FlaxEngine_Online_OnlineOverlayDialog_" class="expander" data-toggle="collapse">OpenOverlayUrl(String, OnlineOverlayDialog)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Online_IOnlinePlatform_OpenOverlayUrl_System_String_FlaxEngine_Online_OnlineOverlayDialog_" class="collapse in">
+  <div class="markdown level1 summary"><p>Opens the game store overlay to a specific place for a given website URL. Avaliability depends on the platform and store.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+bool OpenOverlayUrl(string url, OnlineOverlayDialog dialog)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.String</span></span>
+        <span class="parametername">url</span>
+        <p><p>The URL of the website to open. Full address with protocol type is required, e.g. <a href="https://www.flaxengine.com/">https://www.flaxengine.com/</a>.</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Online.OnlineOverlayDialog.html">OnlineOverlayDialog</a></span>
+        <span class="parametername">dialog</span>
+        <p><p>The dialog to display.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if failed, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_Online_IOnlinePlatform_OpenOverlayUser_" data-uid="FlaxEngine.Online.IOnlinePlatform.OpenOverlayUser*"></a>
+  
+  <h4 id="FlaxEngine_Online_IOnlinePlatform_OpenOverlayUser_FlaxEngine_Online_OnlineUser_FlaxEngine_Online_OnlineOverlayDialog_" data-uid="FlaxEngine.Online.IOnlinePlatform.OpenOverlayUser(FlaxEngine.Online.OnlineUser,FlaxEngine.Online.OnlineOverlayDialog)"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_OpenOverlayUser_FlaxEngine_Online_OnlineUser_FlaxEngine_Online_OnlineOverlayDialog_" class="expander" data-toggle="collapse">OpenOverlayUser(OnlineUser, OnlineOverlayDialog)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Online_IOnlinePlatform_OpenOverlayUser_FlaxEngine_Online_OnlineUser_FlaxEngine_Online_OnlineOverlayDialog_" class="collapse in">
+  <div class="markdown level1 summary"><p>Opens the game store overlay to a specific place for a given user. Avaliability depends on the platform and store.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+bool OpenOverlayUser(OnlineUser user, OnlineOverlayDialog dialog)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Online.OnlineUser.html">OnlineUser</a></span>
+        <span class="parametername">user</span>
+        <p><p>The user to show Profile/Achievements/Stats pages of.</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Online.OnlineOverlayDialog.html">OnlineOverlayDialog</a></span>
+        <span class="parametername">dialog</span>
+        <p><p>The dialog to display.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if failed, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
   
   
   
@@ -1056,6 +1322,64 @@ bool SetLeaderboardEntry(OnlineLeaderboard leaderboard, int score, bool keepBest
         <span class="pull-right"><span class="xref">System.Boolean</span></span>
         <span class="parametername">keepBest</span>
         <p><p>True if store value only if it&apos;s better than existing value (if any), otherwise will override any existing score for that user.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if failed, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_Online_IOnlinePlatform_SetPresence_" data-uid="FlaxEngine.Online.IOnlinePlatform.SetPresence*"></a>
+  
+  <h4 id="FlaxEngine_Online_IOnlinePlatform_SetPresence_System_String_FlaxEngine_User_" data-uid="FlaxEngine.Online.IOnlinePlatform.SetPresence(System.String,FlaxEngine.User)"><a href="#collapsible-FlaxEngine_Online_IOnlinePlatform_SetPresence_System_String_FlaxEngine_User_" class="expander" data-toggle="collapse">SetPresence(String, User)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Online_IOnlinePlatform_SetPresence_System_String_FlaxEngine_User_" class="collapse in">
+  <div class="markdown level1 summary"><p>Sets the rich-presence status text for the local user. Can be used to display custom status message in the friends list or other places.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+bool SetPresence(string status, User localUser = null)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.String</span></span>
+        <span class="parametername">status</span>
+        <p><p>The status text. Empty to clear presence status.</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.User.html">User</a></span>
+        <span class="parametername">localUser</span>
+        <p><p>The local user (null if use default one).</p>
 </p>
       </td>
     </tr>
@@ -1472,7 +1796,7 @@ bool UserLogout(User localUser = null)</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

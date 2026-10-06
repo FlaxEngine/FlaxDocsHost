@@ -105,7 +105,7 @@
 <tbody>
 <tr>
 <td><strong>Render Mode</strong></td>
-<td>Canvas rendering mode. Possible options include: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>Screen Space</strong></td><td>The screen space rendering mode that places UI elements on the screen, rendered on top of the scene. If the screen is resized or changes resolution, the canvas will automatically change size to match this.</td></tr><tr><td><strong>Camera Space</strong></td><td>The camera space rendering mode that places canvas in a given distance in front of a specified camera. The UI elements are rendered by this camera, which means that the camera settings affect the appearance of the UI. If the camera is set to &#39;Perspective&#39;, the UI elements will be rendered with perspective and the amount of perspective distortion can be controlled by the camera field of view. If the screen is resized, changes resolution, or the camera frustum changes, the canvas will automatically change size to match as well.</td></tr><tr><td><strong>World Space</strong></td><td>The world space rendering mode places the canvas like any other object in the scene. The size of the canvas can be set manually using its transform, and UI elements will render in front of or behind other objects in the scene based on 3D placement. This is useful for UIs that are meant to be a part of the world. This is also known as a &quot;diegetic interface&quot;.</td></tr><tr><td><strong>World Space Face Camera</strong></td><td>The world space rendering mode that places Canvas as any other object in the scene and orients it to face the camera. The size of the Canvas can be set manually using its Transform, and UI elements will render in front of or behind other objects in the scene based on 3D placement. This is useful for UIs that are meant to be a part of the world. This is also known as a &#39;diegetic interface&#39;.</td></tr></tbody></table></td>
+<td>Canvas rendering mode. Possible options include: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>Screen Space</strong></td><td>The screen space rendering mode that places UI elements on the screen, rendered on top of the scene. If the screen is resized or changes resolution, the canvas will automatically change size to match this.</td></tr><tr><td><strong>Camera Space</strong></td><td>The camera space rendering mode that places canvas in a given distance in front of a specified camera. The UI elements are rendered by this camera, which means that the camera settings affect the appearance of the UI. If the camera is set to &#39;Perspective&#39;, the UI elements will be rendered with perspective and the amount of perspective distortion can be controlled by the camera field of view. If the screen is resized, changes resolution, or the camera frustum changes, the canvas will automatically change size to match as well.</td></tr><tr><td><strong>World Space</strong></td><td>The world space rendering mode places the canvas like any other object in the scene. The size of the canvas can be set manually using its transform, and UI elements will render in front of or behind other objects in the scene based on 3D placement. This is useful for UIs that are meant to be a part of the world. This is also known as a &quot;diegetic interface&quot;.</td></tr><tr><td><strong>World Space Face Camera</strong></td><td>The world space rendering mode that places Canvas as any other object in the scene and orients it to face the camera. The size of the Canvas can be set manually using its Transform, and UI elements will render in front of or behind other objects in the scene based on 3D placement. This is useful for UIs that are meant to be a part of the world. This is also known as a &#39;diegetic interface&#39;.</td></tr><tr><td><strong>GPU Texture</strong></td><td>The off-screen rendering mode that draws the contents of the canvas into a GPU texture that can be used in the scene or by other systems. The size of the canvas is automatically set to the size of the texture.</td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>Render Location</strong></td>
@@ -134,6 +134,14 @@
 <tr>
 <td><strong>Distance</strong></td>
 <td>Distance from the RenderCamera to place the plane with GUI. If the screen is resized, changes resolution, or the camera frustum changes then the canvas will automatically change size to match as well. Value is in world units.</td>
+</tr>
+<tr>
+<td><strong>Output Texture</strong></td>
+<td>Output texture for the canvas when render mode is set to <see cref="CanvasRenderMode.GPUTexture"></see>. The size of the canvas will be automatically set to the size of the texture. The canvas will render its content into this texture.</td>
+</tr>
+<tr>
+<td><strong>Viewport Rect</strong></td>
+<td>Four values that define where on the screen this canvas should be drawn. Measured in normalized coordinates (range 0-1). Order: <em>X</em>, <em>Y</em>, <em>Width</em>, <em>Height</em>. For example <code>(0, 0, 1, 1)</code> means full screen, <code>(0, 0, 0.5, 1)</code> means left half of the screen and <code>(0.5, 0, 0.5, 1)</code> means right half of the screen.</td>
 </tr>
 <tr>
 <td></td>
@@ -205,7 +213,7 @@ public class RenderCanvasToTexture : Script
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/ui/canvas/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/ui/canvas/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -225,7 +233,7 @@ public class RenderCanvasToTexture : Script
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

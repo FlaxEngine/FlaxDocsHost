@@ -100,7 +100,7 @@
 </ul>
 <h3 id="2-change-source-code-editor">2. Change source code editor</h3>
 <p><img src="media/vscode-selected.png" alt="Flax Editor Source Code Editor VSCode"></p>
-<p>Open Flax Editor, go to <strong>Tools -&gt; Options</strong> in main menu to open editor options windows. Then select <strong>Source Code</strong> tab and set <strong>Source Code Editor</strong> to <strong>Visual Studio Code</strong>. If this option is missing, then ensure you have VSCode installed. Confirm with the Save button to apply changes.</p>
+<p>Open Flax Editor, go to <strong>Edit -&gt; Editor Options</strong> in main menu to open editor options windows. Then select <strong>Source Code</strong> tab and set <strong>Source Code Editor</strong> to <strong>Visual Studio Code</strong>. If this option is missing, then ensure you have VSCode installed. Confirm with the Save button to apply changes.</p>
 <h3 id="3-attach-script-to-actor">3. Attach script to actor</h3>
 <p>To debug script code it has to be attached to the actor in the scene.
 Simply drag and drop it into the selected actor properties area.</p>
@@ -121,25 +121,6 @@ Simply drag and drop it into the selected actor properties area.</p>
 <p>Now you can use all Visual Studio Code debugging features to verify state of the variables and test your code.</p>
 <p><img src="media/vscode-debugging.png" alt="Script in Visual Studio"></p>
 <p>For more information about C# in Visual Studio Code, see the <a href="https://code.visualstudio.com/docs/languages/csharp">VS Code documentation</a>.</p>
-<h2 id="mono-debugging">Mono debugging</h2>
-<p>In past, Flax used mono for C# runtime (version 1.5 and older) which required <code>ms-vscode.mono-debug</code> extension in VS Code. Mobile and Console platforms still use mono for .NET hosting (including Mono AOT feature). To debug such builds use <strong>Mono Debug</strong> extension.</p>
-<p>To attach with C# debugger to Flax you will need to know the <strong>debugger port</strong>. This can be checked in the log and find the line similar to the following:</p>
-<pre><code>...
-[ 00:00:02.667 ]: [Info] Initialize Scripting...
-[ 00:00:02.667 ]: [Info] Mono debugger server at 127.0.0.1:41816
-...
-</code></pre><p>This informs about the Mono debugger server running on a local machine and the given port. It&#39;s calculated from expression <code>41000 + process_id % 1000</code>. You can also run Flax with specified ip and port with a command-line argument such as <code>-debug 127.0.0.1:55555</code>.</p>
-<p>Once you know the port you can set it in the <code>launch.json</code> file that contains a debugger configuration for VS Code. Find the chunk similar to the following and set the port property to the one your Flax is using right now.</p>
-<pre><code class="lang-json">...
-{
-    &quot;type&quot;: &quot;mono&quot;,
-    &quot;name&quot;: &quot;MyProject (C# attach)|Game.Windows.Development|x64&quot;,
-    &quot;request&quot;: &quot;attach&quot;,
-    &quot;address&quot;: &quot;localhost&quot;,
-    &quot;port&quot;: 55555
-},
-...
-</code></pre><p>If you set the port property to the proper port you can launch this task and attach with debugger. Visual Studio Code should enter a debugging mode and the bottom of the IDE will remain orange. This signifies IDE is ready for debugging.</p>
 </article>
           </div>
           
@@ -148,7 +129,7 @@ Simply drag and drop it into the selected actor properties area.</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/scripting/debugging/visual-studio-code.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/scripting/debugging/visual-studio-code.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -168,7 +149,7 @@ Simply drag and drop it into the selected actor properties area.</p>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

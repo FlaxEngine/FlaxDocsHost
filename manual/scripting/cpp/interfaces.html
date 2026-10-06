@@ -92,6 +92,16 @@
 <p>Flax Scripting API supports using interfaces on classes to splitting unrelated functionality into separate interfaces. This comes useful when desiging larger game systems or when ensuring the code can be extended.</p>
 <h2 id="interface-declaration">Interface declaration</h2>
 <p>Declaring an interface is quite similar to declaring a normal class: simply use <code>API_INTERFACE</code> tag. Then you can declare virtual function to be part of the interface.</p>
+<div class="tabGroup" id="tabgroup_04uE5bJkOb">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb_code-cpp" role="tab" aria-controls="tabpanel_04uE5bJkOb_code-cpp" data-tab="code-cpp" tabindex="0" aria-selected="true">C++</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb_code-csharp" role="tab" aria-controls="tabpanel_04uE5bJkOb_code-csharp" data-tab="code-csharp" tabindex="-1">C#</a>
+</li>
+</ul>
+<section id="tabpanel_04uE5bJkOb_code-cpp" role="tabpanel" data-tab="code-cpp">
 <pre><code class="lang-cpp">#pragma once
 
 #include &quot;Engine/Scripting/ScriptingType.h&quot;
@@ -103,11 +113,29 @@ DECLARE_SCRIPTING_TYPE_MINIMAL(IMyInterface);
     // Interface virtual method
     API_FUNCTION() virtual float GetSpeed(const Vector3&amp; v) = 0;
 };
-</code></pre><div class="TIP"><h5>Tip</h5><p>Interfaces with an abstract method (deleted virtual) that don&#39;t contain <code>API_FUNCTION</code> tag are not supported.</p>
+</code></pre></section>
+<section id="tabpanel_04uE5bJkOb_code-csharp" role="tabpanel" data-tab="code-csharp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cs">public interface IMyInterface
+{
+    // Interface virtual method
+    float GetSpeed(Vector3 v);
+}
+</code></pre></section>
+</div>
+<div class="TIP"><h5>Tip</h5><p>Interfaces with an abstract method (deleted virtual) that don&#39;t contain <code>API_FUNCTION</code> tag are not supported.</p>
 </div>
 <h2 id="interface-implementation">Interface implementation</h2>
 <p>The next step is to define interface inheritance on an class and implement all it&#39;s methods. Interfaces can be implemented on any Scripting Object such as <code>Script</code>, <code>Actor</code>, <code>PersistentScriptingObject</code>. Interface methods are virtual thus they can be overridden also in C# and Visual Scripting.</p>
-<h3 id="c">C++</h3>
+<div class="tabGroup" id="tabgroup_04uE5bJkOb-1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-1_code-cpp" role="tab" aria-controls="tabpanel_04uE5bJkOb-1_code-cpp" data-tab="code-cpp" tabindex="0" aria-selected="true">C++</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-1_code-csharp" role="tab" aria-controls="tabpanel_04uE5bJkOb-1_code-csharp" data-tab="code-csharp" tabindex="-1">C#</a>
+</li>
+</ul>
+<section id="tabpanel_04uE5bJkOb-1_code-cpp" role="tabpanel" data-tab="code-cpp">
 <pre><code class="lang-cpp">#pragma once
 
 #include &quot;IMyInterface.h&quot;
@@ -125,7 +153,8 @@ DECLARE_SCRIPTING_TYPE(InterfaceInCpp);
         return v.Length();
     }
 };
-</code></pre><h3 id="c-1">C#</h3>
+</code></pre></section>
+<section id="tabpanel_04uE5bJkOb-1_code-csharp" role="tabpanel" data-tab="code-csharp" aria-hidden="true" hidden="hidden">
 <pre><code class="lang-cs">// Script that implements custom interface
 public class InterfaceInCSharp : Script, IMyInterface
 {
@@ -135,8 +164,19 @@ public class InterfaceInCSharp : Script, IMyInterface
         return v.Length;
     }
 }
-</code></pre><h2 id="interface-calling">Interface calling</h2>
-<h3 id="c-2">C++</h3>
+</code></pre></section>
+</div>
+<h2 id="interface-calling">Interface calling</h2>
+<div class="tabGroup" id="tabgroup_04uE5bJkOb-2">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-2_code-cpp" role="tab" aria-controls="tabpanel_04uE5bJkOb-2_code-cpp" data-tab="code-cpp" tabindex="0" aria-selected="true">C++</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-2_code-csharp" role="tab" aria-controls="tabpanel_04uE5bJkOb-2_code-csharp" data-tab="code-csharp" tabindex="-1">C#</a>
+</li>
+</ul>
+<section id="tabpanel_04uE5bJkOb-2_code-cpp" role="tabpanel" data-tab="code-cpp">
 <pre><code class="lang-cpp">#pragma once
 
 #include &quot;IMyInterface.h&quot;
@@ -161,7 +201,8 @@ DECLARE_SCRIPTING_TYPE(InterfaceInCpp);
         }
     }
 };
-</code></pre><h3 id="c-3">C#</h3>
+</code></pre></section>
+<section id="tabpanel_04uE5bJkOb-2_code-csharp" role="tabpanel" data-tab="code-csharp" aria-hidden="true" hidden="hidden">
 <pre><code class="lang-cs">public class InterfaceInCSharp : Script, IMyInterface
 {
     // Reference to object with interface implementation (can be set from other script in C# or VS)
@@ -178,20 +219,56 @@ DECLARE_SCRIPTING_TYPE(InterfaceInCpp);
         }
     }
 }
-</code></pre><h2 id="checking-if-object-implements-interface">Checking if object implements interface</h2>
-<h3 id="c-4">C++</h3>
+</code></pre></section>
+</div>
+<h2 id="interface-reference">Interface reference</h2>
+<p>Scripting objects (such as scripts or actors) can implement interfaces and be referenced in scripts using a dedicated type <code>ScriptingObjectInterfaceReference</code>:</p>
+<div class="tabGroup" id="tabgroup_04uE5bJkOb-3">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-3_code-cpp" role="tab" aria-controls="tabpanel_04uE5bJkOb-3_code-cpp" data-tab="code-cpp" tabindex="0" aria-selected="true">C++</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-3_code-csharp" role="tab" aria-controls="tabpanel_04uE5bJkOb-3_code-csharp" data-tab="code-csharp" tabindex="-1">C#</a>
+</li>
+</ul>
+<section id="tabpanel_04uE5bJkOb-3_code-cpp" role="tabpanel" data-tab="code-cpp">
+<pre><code class="lang-cpp">#include &quot;Engine/Scripting/ScriptingObjectInterfaceReference.h&quot;
+
+ScriptingObjectInterfaceReference&lt;IMyInterface&gt; Interface;
+</code></pre></section>
+<section id="tabpanel_04uE5bJkOb-3_code-csharp" role="tabpanel" data-tab="code-csharp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cs">public ScriptingObjectInterfaceReference&lt;IMyInterface&gt; Interface;
+</code></pre></section>
+</div>
+<div class="NOTE"><h5>Note</h5><p>This works only when the referenced interface is a scripting object identified by its unique ID and can be serialized.</p>
+</div>
+<h2 id="checking-if-object-implements-interface">Checking if object implements interface</h2>
+<div class="tabGroup" id="tabgroup_04uE5bJkOb-4">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-4_code-cpp" role="tab" aria-controls="tabpanel_04uE5bJkOb-4_code-cpp" data-tab="code-cpp" tabindex="0" aria-selected="true">C++</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_04uE5bJkOb-4_code-csharp" role="tab" aria-controls="tabpanel_04uE5bJkOb-4_code-csharp" data-tab="code-csharp" tabindex="-1">C#</a>
+</li>
+</ul>
+<section id="tabpanel_04uE5bJkOb-4_code-cpp" role="tabpanel" data-tab="code-cpp">
 <pre><code class="lang-cpp">auto someObject = GetActor();
 if (someObject &amp;&amp; someObject-&gt;GetType().GetInterface(IMyInterface::TypeInitializer))
 {
     // someObject implements IMyInterface interface...
 }
-</code></pre><h3 id="c-5">C#</h3>
+</code></pre></section>
+<section id="tabpanel_04uE5bJkOb-4_code-csharp" role="tabpanel" data-tab="code-csharp" aria-hidden="true" hidden="hidden">
 <pre><code class="lang-cs">var someObject = Actor;
 if (someObject is IMyInterface)
 {
     // someObject implements IMyInterface interface...
 }
-</code></pre></article>
+</code></pre></section>
+</div>
+</article>
           </div>
           
           <div class="hidden-sm col-md-2" role="complementary">
@@ -199,7 +276,7 @@ if (someObject is IMyInterface)
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/scripting/cpp/interfaces.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/scripting/cpp/interfaces.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -219,7 +296,7 @@ if (someObject is IMyInterface)
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

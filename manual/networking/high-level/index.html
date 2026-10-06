@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>High-Level Networking | Flax Documentation </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="High-Level Networking | Flax Documentation ">
+    <meta name="generator" content="docfx 2.58.9.0">
+    
+    <link rel="shortcut icon" href="../../../favicon.ico">
+    <link rel="stylesheet" href="../../../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../../../styles/docfx.css">
+    <link rel="stylesheet" href="../../../styles/main.css">
+    <meta property="docfx:navrel" content="../../../toc.html">
+    <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    <meta property="docfx:newtab" content="true">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@flaxengine">
+    <meta name="og:title" content="High-Level Networking | Flax Documentation ">
+    <meta property="og:image" content="https://docs.flaxengine.com/media/social-image.jpg">
+  
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    </script>
+  </head>	  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand" href="https://www.flaxengine.com">
+        		<div style="text-align:center; line-height:45px">
+        	    <img id="logo" height="40" width="40" src="../../../logo.png" alt="">
+        		</div>
+        	  </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="high-level-networking">High-Level Networking</h1>
+
+<p>High-level networking layer supports creating fully-featured multiplayer games. It features:</p>
+<ul>
+<li>High-level networking abstraction and implementation<ul>
+<li>Singleton service (1 per running game)</li>
+<li>Configuration from game settings</li>
+<li>Ability to adjust configs at runtime (eg. server ip/port)</li>
+</ul>
+</li>
+<li>Allows creating multiplayer games easily<ul>
+<li>Shooters</li>
+<li>Strategy</li>
+<li>Coop</li>
+<li>Competitive</li>
+</ul>
+</li>
+<li>Can be integrated into an existing game project</li>
+<li>Not enabled/user by default<ul>
+<li>Reduce bloat in the engine from this feature</li>
+</ul>
+</li>
+<li>Synchronizes game objects across the network<ul>
+<li>Game session state</li>
+<li>Players data</li>
+<li>Scene objects<ul>
+<li>Actors</li>
+<li>Scripts</li>
+<li>SubObjects</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Provides automatic data replication<ul>
+<li>Ability to prioritize objects to synchronize</li>
+<li>Synchronize objects placed on a map (already on the level)</li>
+<li>Synchronize objects spawned on a map<ul>
+<li>Synchronized object/prefab spawning</li>
+<li>Authoritative or weak</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>Remote procedure call (RPC)<ul>
+<li>Ability to invoke gameplay method on server or remote clients</li>
+<li>Automatic arguments serialization</li>
+<li>Customizable <code>NetworkChannelType</code></li>
+</ul>
+</li>
+<li>Build on top of the existing <a href="../low-level.html">low-level networking</a><ul>
+<li>Offers the ability to swap <code>INetworkDriver</code> backend</li>
+<li>Cross-platform networking</li>
+</ul>
+</li>
+<li>Supports cross-play</li>
+<li>Client-Server connection only (clients cannot communicate directly)</li>
+<li>Scales up to 100 players</li>
+<li>Provides network profiler<ul>
+<li>Analyze data transfer usage per-frame</li>
+</ul>
+</li>
+</ul>
+<h2 id="in-this-section">In this section</h2>
+<ul>
+<li><a href="settings.html">Network Settings</a></li>
+<li><a href="replication.html">Network Replication</a></li>
+<li><a href="rpcs.html">Network RPCs</a></li>
+</ul>
+<h2 id="scripting-integration">Scripting integration</h2>
+<p>If you want to use automatic objects network replication or RPCs codegen, then modify your game code module build scripts by adding <code>Network</code> tag to it - it wil trigger additional processing and code generation to optimize networking.</p>
+<pre><code class="lang-cs">// Game.Build.cs
+
+public override void Setup(BuildOptions options)
+{
+    base.Setup(options);
+
+    Tags[&quot;Network&quot;] = string.Empty;
+    options.PublicDependencies.Add(&quot;Networking&quot;);
+}
+</code></pre><h2 id="network-manager">Network Manager</h2>
+<p>The main manager of high-level networking system is <code>NetworkManager</code> which provides API such as <code>StartServer()</code>/<code>StartClient()</code>/<code>StartHost()</code>/<code>Stop()</code>.  It creates <code>NetworkManager.Peer</code> to run as a server or client.</p>
+<h3 id="clients">Clients</h3>
+<p>Network Manager running as server or host receives new client connections which can be validated/rejected with <code>NetworkManager.ClientConnecting</code> event. For example, game client can send version, player info or local game files checksum to perform server-side verification for competitive multiplayer gaming.</p>
+<p>After performing initial handshake with a new client it&#39;s added to <code>NetworkManager.Clients</code> list and <code>NetworkManager.ClientConnected</code> event is being called (as opposted to <code>NetworkManager.ClientDisconnected</code> event upon connection end or timeout). Network state can be checked with <code>State</code> property (<code>NetworkConnectionState</code> enum) and responsed to changes on <code>NetworkManager.StateChanged</code> event.</p>
+<p>Each client has own unique <code>uint32 ClientId</code> used to identify it within a network session. Network manager in mode Server or Host always uses <code>NetworkManager.ServerClientId = 0</code> to distinguish from other peers.</p>
+<h3 id="extending-network-objects">Extending network objects</h3>
+<p>To extend networking for more custom case you can use <code>INetworkObject</code> interfaces on networked objects:</p>
+<ul>
+<li><code>INetworkObject</code> - allows to extend networked objects lifetime with custom events called on certain points during it&#39;s lifetime (eg. spawn/despawn or during replication).</li>
+<li><code>INetworkSerializable</code> - allows to override default replication logic by using custom serialize/deserialize methods that send object state over network using <code>NetworkStream</code> object.</li>
+</ul>
+<h3 id="profiling-and-debugging">Profiling and debugging</h3>
+<p>To analyze network transfer use Network tab in <a href="../../editor/profiling/profiler.html">Profiler window</a> in Editor.
+To quickly profile networking with lag simulation (eg. due to bad network ocnnection) you can use <code>NetworkLagDriver</code> (set it in <code>Network Settings</code>) which can delay network messages sending to fake the lag between server and client.</p>
+<p>To access objects <strong>replication logs</strong> use:</p>
+<div class="tabGroup" id="tabgroup_U9YFVRHPci">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_U9YFVRHPci_code-csharp" role="tab" aria-controls="tabpanel_U9YFVRHPci_code-csharp" data-tab="code-csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_U9YFVRHPci_code-cpp" role="tab" aria-controls="tabpanel_U9YFVRHPci_code-cpp" data-tab="code-cpp" tabindex="-1">C++</a>
+</li>
+</ul>
+<section id="tabpanel_U9YFVRHPci_code-csharp" role="tabpanel" data-tab="code-csharp">
+<pre><code class="lang-cs">NetworkReplicator.EnableLog = true;
+</code></pre></section>
+<section id="tabpanel_U9YFVRHPci_code-cpp" role="tabpanel" data-tab="code-cpp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cpp">NetworkReplicator::EnableLog = true;
+</code></pre></section>
+</div>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/networking/high-level/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In This Article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            Copyright © 2012-2026 Wojciech Figat
+            
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../../../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

@@ -98,95 +98,99 @@
 <tbody>
 <tr>
 <td><code>Audio.ActiveDevice</code></td>
-<td>Gets the active device.</td>
+<td>Gets the active device. Value type: AudioDevice</td>
 </tr>
 <tr>
 <td><code>Audio.ActiveDeviceIndex</code></td>
-<td>The index of the active device.</td>
+<td>The index of the active device. Returns -1 if set to system default mode. Value type: Int32</td>
+</tr>
+<tr>
+<td><code>Audio.ActiveDeviceResolvedIndex</code></td>
+<td>Gets the resolved index in Devices array of the device currently playing (resolves system default mode to the actual device index). Value type: Int32</td>
 </tr>
 <tr>
 <td><code>Audio.Devices</code></td>
-<td>The all audio devices.</td>
+<td>The all audio devices. Value type: AudioDevice[]</td>
 </tr>
 <tr>
 <td><code>Audio.DopplerFactor</code></td>
-<td>Sets the doppler effect factor. Scale for source and listener velocities. Default is 1.</td>
+<td>Sets the doppler effect factor. Scale for source and listener velocities. Default is 1. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Audio.EnableHRTF</code></td>
-<td>The preference to use HRTF audio (when available on platform). Default is true.</td>
+<td>The preference to use HRTF audio (when available on platform). Default is true. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Audio.MasterVolume</code></td>
-<td>The master volume applied to all the audio sources (normalized to range 0-1).</td>
+<td>The master volume applied to all the audio sources (normalized to range 0-1). Value type: Float</td>
 </tr>
 <tr>
 <td><code>Audio.Volume</code></td>
-<td>Gets the actual master volume (including all side effects and mute effectors).</td>
+<td>Gets the actual master volume (including all side effects and mute effectors). Value type: Float</td>
 </tr>
 <tr>
 <td><code>Engine.Crash</code></td>
-<td>Crashes the engine. Utility used to test crash reporting or game stability monitoring systems.</td>
+<td>Crashes the engine. Utility used to test crash reporting or game stability monitoring systems. Parameters:   error: enum FatalErrorType (None, Unknown, Exception, Assertion, OutOfMemory, GPUCrash, GPUHang, GPUOutOfMemory)</td>
 </tr>
 <tr>
 <td><code>Engine.Exit</code></td>
-<td>Exits the engine.</td>
+<td>Exits the engine. Parameters:   exitCode: Int32   error: enum FatalErrorType (None, Unknown, Exception, Assertion, OutOfMemory, GPUCrash, GPUHang, GPUOutOfMemory)</td>
 </tr>
 <tr>
 <td><code>Globals.BinariesFolder</code></td>
-<td>The game executable files location.</td>
+<td>The game executable files location. Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.CompanyName</code></td>
-<td>The company name (short name used for app data directory).</td>
+<td>The company name (short name used for app data directory). Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.EngineBuildNumber</code></td>
-<td>The engine build version.</td>
+<td>The engine build version. Value type: Int32</td>
 </tr>
 <tr>
 <td><code>Globals.EngineContentFolder</code></td>
-<td>Engine content directory path (editor-only).</td>
+<td>Engine content directory path (editor-only). Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.EngineVersion</code></td>
-<td>The full engine version.</td>
+<td>The full engine version. Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.MainThreadID</code></td>
-<td>Main Engine thread id.</td>
+<td>Main Engine thread id. Value type: UInt64</td>
 </tr>
 <tr>
 <td><code>Globals.ProductLocalFolder</code></td>
-<td>The product local data directory.</td>
+<td>The product local data directory. Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.ProductName</code></td>
-<td>The short name of the product (can be <code>Flax Editor</code> or name of the game e.g. <code>My Space Shooter</code>).</td>
+<td>The short name of the product (can be <code>Flax Editor</code> or name of the game e.g. <code>My Space Shooter</code>). Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.ProjectCacheFolder</code></td>
-<td>Project specific cache folder path (editor-only).</td>
+<td>Project specific cache folder path (editor-only). Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.ProjectContentFolder</code></td>
-<td>Project content directory path.</td>
+<td>Project content directory path. Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.ProjectFolder</code></td>
-<td>Directory that contains project</td>
+<td>Directory that contains project Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.ProjectSourceFolder</code></td>
-<td>Game source code directory path (editor-only).</td>
+<td>Game source code directory path (editor-only). Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.StartupFolder</code></td>
-<td>Main engine directory path.</td>
+<td>Main engine directory path. Value type: String</td>
 </tr>
 <tr>
 <td><code>Globals.TemporaryFolder</code></td>
-<td>Temporary folder path.</td>
+<td>Temporary folder path. Value type: String</td>
 </tr>
 <tr>
 <td><code>GPUDevice.DumpResources</code></td>
@@ -194,159 +198,171 @@
 </tr>
 <tr>
 <td><code>Graphics.AAQuality</code></td>
-<td>Anti Aliasing quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>Anti Aliasing quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
 </tr>
 <tr>
 <td><code>Graphics.AllowCSMBlending</code></td>
-<td>Enables cascades splits blending for directional light shadows.</td>
+<td>Enables cascades splits blending for directional light shadows. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Graphics.GammaColorSpace</code></td>
-<td>Enables Gamma color space workflow (instead of Linear). Gamma color space defines colors with an applied a gamma curve (sRGB) so they are perceptually linear.  This makes sense when the output of the rendering represent final color values that will be presented to a non-HDR screen.</td>
+<td>Enables Gamma color space workflow (instead of Linear). Gamma color space defines colors with an applied a gamma curve (sRGB) so they are perceptually linear.  This makes sense when the output of the rendering represent final color values that will be presented to a non-HDR screen. Value type: Boolean</td>
+</tr>
+<tr>
+<td><code>Graphics.GI.Dump</code></td>
+<td>Dumps Global Illumination rendering info to the log (the next frame). Can be used to inspect DDGI, Global Surface Atlas and Global SDF memory and usage (for optimization). Prints info about the number of probes, cascades and draw state.</td>
 </tr>
 <tr>
 <td><code>Graphics.GICascadesBlending</code></td>
-<td>Enables cascades splits blending for Global Illumination.</td>
+<td>Enables cascades splits blending for Global Illumination. Value type: Boolean</td>
+</tr>
+<tr>
+<td><code>Graphics.GIProbesSpacing</code></td>
+<td>The Global Illumination probes spacing distance (in world units). Defines the quality of the GI resolution. Adjust to 200-500 to improve performance and lower frequency GI data. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Graphics.GIQuality</code></td>
-<td>The Global Illumination quality. Controls the quality of the GI effect. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>The Global Illumination quality. Controls the quality of the GI effect. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
 </tr>
 <tr>
 <td><code>Graphics.GlobalSDFQuality</code></td>
-<td>The Global SDF quality. Controls the volume texture resolution and amount of cascades to use. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>The Global SDF quality. Controls the volume texture resolution and amount of cascades to use. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
+</tr>
+<tr>
+<td><code>Graphics.GlobalSurfaceAtlasResolution</code></td>
+<td>The Global Surface Atlas resolution. Adjust it if atlas <code>flickers</code> due to overflow (eg. to 4096). Value type: Int32</td>
+</tr>
+<tr>
+<td><code>Graphics.MotionVectors.MinObjectScreenSize</code></td>
+<td>The minimum screen size of objects to draw motion vectors. Improves performance by skipping too small objects (eg. sub-pixel) from rendering motion vectors. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Graphics.PostProcessing.ColorGradingVolumeLUT</code></td>
-<td>Toggles between 2D and 3D LUT texture for Color Grading.</td>
+<td>Toggles between 2D and 3D LUT texture for Color Grading. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Graphics.PostProcessSettings</code></td>
-<td>The default Post Process settings. Can be overriden by PostFxVolume on a level locally, per camera or for a whole map.</td>
+<td>The default Post Process settings. Can be overriden by PostFxVolume on a level locally, per camera or for a whole map. Value type: PostProcessSettings</td>
 </tr>
 <tr>
 <td><code>Graphics.ShadowMapsQuality</code></td>
-<td>The shadow maps quality (textures resolution). Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>The shadow maps quality (textures resolution). Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
+</tr>
+<tr>
+<td><code>Graphics.Shadows.Dump</code></td>
+<td>Dumps active shadow projections info to the log (the next frame). Can be used to inspect what lights are casting shadows (for optimization).</td>
 </tr>
 <tr>
 <td><code>Graphics.Shadows.MinObjectPixelSize</code></td>
-<td>The minimum size in pixels of objects to cast shadows. Improves performance by skipping too small objects (eg. sub-pixel) from rendering into shadow maps.</td>
+<td>The minimum size in pixels of objects to cast shadows. Improves performance by skipping too small objects (eg. sub-pixel) from rendering into shadow maps. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Graphics.ShadowsQuality</code></td>
-<td>The shadows quality. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>The shadows filtering quality (sampling). Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
 </tr>
 <tr>
 <td><code>Graphics.ShadowUpdateRate</code></td>
-<td>The global scale for all shadow maps update rate. Can be used to slow down shadows rendering frequency on lower quality settings or low-end platforms. Default 1.</td>
+<td>The global scale for all shadow maps update rate. Can be used to slow down shadows rendering frequency on lower quality settings or low-end platforms. Default 1. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Graphics.SpreadWorkload</code></td>
-<td>Debug utility to toggle graphics workloads amortization over several frames by systems such as shadows mapping, global illumination or surface atlas. Can be used to test performance in the worst-case scenario (eg. camera-cut).</td>
+<td>Debug utility to toggle graphics workloads amortization over several frames by systems such as shadows mapping, global illumination or surface atlas. Can be used to test performance in the worst-case scenario (eg. camera-cut). Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Graphics.SSAOQuality</code></td>
-<td>Screen Space Ambient Occlusion quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>Screen Space Ambient Occlusion quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
 </tr>
 <tr>
 <td><code>Graphics.SSRQuality</code></td>
-<td>Screen Space Reflections quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>Screen Space Reflections quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
 </tr>
 <tr>
 <td><code>Graphics.TestValue</code></td>
-<td>Debug utility to control visual or rendering features during development. For example, can be used to branch different code paths in shaders for A/B testing (perf or quality).</td>
+<td>Debug utility to control visual or rendering features during development. For example, can be used to branch different code paths in shaders for A/B testing (perf or quality). Value type: Float</td>
 </tr>
 <tr>
 <td><code>Graphics.UseVSync</code></td>
-<td>Enables rendering synchronization with the refresh rate of the display device to avoid &quot;tearing&quot; artifacts.</td>
+<td>Enables rendering synchronization with the refresh rate of the display device to avoid &quot;tearing&quot; artifacts. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Graphics.VolumetricFogQuality</code></td>
-<td>Volumetric Fog quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3).</td>
+<td>Volumetric Fog quality setting. Available values are: Low, Medium, High, Ultra (or 0, 1, 2, 3). Value type: enum Quality (Low, Medium, High, Ultra, MAX)</td>
 </tr>
 <tr>
 <td><code>Level.StreamingFrameBudget</code></td>
-<td>Fraction of the frame budget to limit time spent on levels streaming. For example, value of 0.3 means that 30% of frame time can be spent on levels loading within a single frame (eg. 0.3 at 60fps is 4.8ms budget).</td>
+<td>Fraction of the frame budget to limit time spent on levels streaming. For example, value of 0.3 means that 30% of frame time can be spent on levels loading within a single frame (eg. 0.3 at 60fps is 4.8ms budget). Value type: Float</td>
 </tr>
 <tr>
 <td><code>Level.TickEnabled</code></td>
-<td>True if game objects (actors and scripts) can receive a tick during engine Update/LateUpdate/FixedUpdate events. Can be used to temporarily disable gameplay logic updating.</td>
+<td>True if game objects (actors and scripts) can receive a tick during engine Update/LateUpdate/FixedUpdate events. Can be used to temporarily disable gameplay logic updating. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.Clients</code></td>
-<td>List of all clients: connecting, connected and disconnected. Empty on clients.</td>
+<td>List of all clients: connecting, connected and disconnected. Empty on clients. Value type: NetworkClient[]</td>
 </tr>
 <tr>
 <td><code>NetworkManager.Frame</code></td>
-<td>Current network system frame number (incremented every tick). Can be used for frames counting in networking and replication.</td>
-</tr>
-<tr>
-<td><code>NetworkManager.GetClient</code></td>
-<td>Gets the network client for a given connection. Returns null if failed to find it.</td>
-</tr>
-<tr>
-<td><code>NetworkManager.GetClient</code></td>
-<td>Gets the network client for a given connection. Returns null if failed to find it.</td>
+<td>Current network system frame number (incremented every tick). Can be used for frames counting in networking and replication. Value type: UInt32</td>
 </tr>
 <tr>
 <td><code>NetworkManager.IsClient</code></td>
-<td>Returns true if network is a client.</td>
+<td>Returns true if network is a client. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.IsConnected</code></td>
-<td>Returns true if network is connected and online.</td>
+<td>Returns true if network is connected and online. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.IsHost</code></td>
-<td>Returns true if network is a host (both client and server).</td>
+<td>Returns true if network is a host (both client and server). Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.IsOffline</code></td>
-<td>Returns true if network is online or disconnected.</td>
+<td>Returns true if network is online or disconnected. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.IsServer</code></td>
-<td>Returns true if network is a server.</td>
+<td>Returns true if network is a server. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.LocalClient</code></td>
-<td>Local client, valid only when Network Manager is running in client or host mode (server doesn&#39;t have a client).</td>
+<td>Local client, valid only when Network Manager is running in client or host mode (server doesn&#39;t have a client). Value type: NetworkClient</td>
 </tr>
 <tr>
 <td><code>NetworkManager.LocalClientId</code></td>
-<td>Local client identifier. Valid even on server that doesn&#39;t have LocalClient.</td>
+<td>Local client identifier. Valid even on server that doesn&#39;t have LocalClient. Value type: UInt32</td>
 </tr>
 <tr>
 <td><code>NetworkManager.Mode</code></td>
-<td>Current manager mode.</td>
+<td>Current manager mode. Value type: enum NetworkManagerMode (Offline, Server, Client, Host)</td>
 </tr>
 <tr>
 <td><code>NetworkManager.NetworkFPS</code></td>
-<td>The target amount of the network logic updates per second (frequency of replication, events sending and network ticking). Use 0 to run every game update.</td>
+<td>The target amount of the network logic updates per second (frequency of replication, events sending and network ticking). Use 0 to run every game update. Value type: Float</td>
 </tr>
 <tr>
 <td><code>NetworkManager.Peer</code></td>
-<td>Current network peer (low-level).</td>
+<td>Current network peer (low-level). Value type: NetworkPeer</td>
 </tr>
 <tr>
 <td><code>NetworkManager.ServerClientId</code></td>
-<td>Server client identifier. Constant value of 0.</td>
+<td>Server client identifier. Constant value of 0. Value type: UInt32</td>
 </tr>
 <tr>
 <td><code>NetworkManager.StartClient</code></td>
-<td>Starts the network in client mode. Returns true if failed (eg. invalid config).</td>
+<td>Starts the network in client mode. Returns true if failed (eg. invalid config). Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.StartHost</code></td>
-<td>Starts the network in host mode. Returns true if failed (eg. invalid config).</td>
+<td>Starts the network in host mode. Returns true if failed (eg. invalid config). Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.StartServer</code></td>
-<td>Starts the network in server mode. Returns true if failed (eg. invalid config).</td>
+<td>Starts the network in server mode. Returns true if failed (eg. invalid config). Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>NetworkManager.State</code></td>
-<td>Current network connection state.</td>
+<td>Current network connection state. Value type: enum NetworkConnectionState (Offline, Connecting, Connected, Disconnecting, Disconnected)</td>
 </tr>
 <tr>
 <td><code>NetworkManager.Stop</code></td>
@@ -354,123 +370,115 @@
 </tr>
 <tr>
 <td><code>NetworkReplicator.EnableLog</code></td>
-<td>Enables verbose logging of the networking runtime. Can be used to debug problems of missing RPC invoke or object replication issues.</td>
+<td>Enables verbose logging of the networking runtime. Can be used to debug problems of missing RPC invoke or object replication issues. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Physics.Gravity</code></td>
-<td>The current gravity force.</td>
+<td>The current gravity force. Value type: Vector3</td>
 </tr>
 <tr>
 <td><code>ProfilerGPU.Dump</code></td>
-<td>Profiles next frame(s) rendering performance and dumps the results to the log (as a hierarchy structure). When using more than 1 frame, the results are averaged for more accurate profiling (especially for A/B testing).</td>
+<td>Profiles next frame(s) rendering performance and dumps the results to the log (as a hierarchy structure). When using more than 1 frame, the results are averaged for more accurate profiling (especially for A/B testing). Parameters:   frames: Int32</td>
 </tr>
 <tr>
 <td><code>ProfilerGPU.Enabled</code></td>
-<td>True if GPU profiling is enabled, otherwise false to disable events collecting and GPU timer queries usage. Can be changed during rendering.</td>
+<td>True if GPU profiling is enabled, otherwise false to disable events collecting and GPU timer queries usage. Can be changed during rendering. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>ProfilerGPU.EventsEnabled</code></td>
-<td>True if GPU events are enabled (see GPUContext.EventBegin), otherwise false. Cannot be changed during rendering.</td>
+<td>True if GPU events are enabled (see GPUContext.EventBegin), otherwise false. Cannot be changed during rendering. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>ProfilerMemory.Dump</code></td>
-<td>Dumps the memory allocations stats (grouped).</td>
+<td>Dumps the memory allocations stats (grouped). Parameters:   options: String</td>
 </tr>
 <tr>
 <td><code>ProfilingTools.Enabled</code></td>
-<td>Controls the engine profiler (CPU, GPU, etc.) usage.</td>
+<td>Controls the engine profiler (CPU, GPU, etc.) usage. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Screen.CursorLock</code></td>
-<td>The cursor lock mode.</td>
+<td>The cursor lock mode. Value type: enum CursorLockMode (None, Locked, Clipped)</td>
 </tr>
 <tr>
 <td><code>Screen.CursorVisible</code></td>
-<td>The cursor visible flag.</td>
-</tr>
-<tr>
-<td><code>Screen.GameViewportToScreen</code></td>
-<td>Converts the game viewport position to the screen-space position.</td>
+<td>The cursor visible flag. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Screen.GameWindowMode</code></td>
-<td>The game window mode.</td>
+<td>The game window mode. Value type: enum GameWindowMode (Windowed, Fullscreen, Borderless, FullscreenBorderless)</td>
 </tr>
 <tr>
 <td><code>Screen.IsFullscreen</code></td>
-<td>The fullscreen mode.</td>
+<td>The fullscreen mode. Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Screen.MainWindow</code></td>
-<td>Gets the main window.</td>
-</tr>
-<tr>
-<td><code>Screen.ScreenToGameViewport</code></td>
-<td>Converts the screen-space position to the game viewport position.</td>
+<td>Gets the main window. Value type: Window</td>
 </tr>
 <tr>
 <td><code>Screen.Size</code></td>
-<td>The window size (in screen-space, includes DPI scale).</td>
+<td>The window size (in screen-space, includes DPI scale). Value type: Float2</td>
 </tr>
 <tr>
 <td><code>Screenshot.Capture</code></td>
-<td>Captures the specified render target contents and saves it to the file.  Remember that downloading data from the GPU may take a while so screenshot may be taken one or more frames later due to latency.  Staging textures are saved immediately.</td>
+<td>Captures the specified render target contents and saves it to the file.  Remember that downloading data from the GPU may take a while so screenshot may be taken one or more frames later due to latency.  Staging textures are saved immediately. Parameters:   target: GPUTexture   path: String</td>
 </tr>
 <tr>
 <td><code>Streaming.Stats</code></td>
-<td>Gets streaming statistics.</td>
+<td>Gets streaming statistics. Value type: StreamingStats</td>
 </tr>
 <tr>
 <td><code>Time.DeltaTime</code></td>
-<td>Gets time in seconds it took to complete the last frame, Time.TimeScale dependent.</td>
+<td>Gets time in seconds it took to complete the last frame, Time.TimeScale dependent. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.DrawFPS</code></td>
-<td>The target amount of the frames rendered per second (target game FPS).</td>
+<td>The target amount of the frames rendered per second (target game FPS). Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.GamePaused</code></td>
-<td>The value indicating whenever game logic is paused (physics, script updates, etc.).</td>
+<td>The value indicating whenever game logic is paused (physics, script updates, etc.). Value type: Boolean</td>
 </tr>
 <tr>
 <td><code>Time.GameTime</code></td>
-<td>Gets time at the beginning of this frame. This is the time in seconds since the start of the game.</td>
+<td>Gets time at the beginning of this frame. This is the time in seconds since the start of the game. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.PhysicsFPS</code></td>
-<td>The target amount of the physics simulation updates per second (also fixed updates frequency).</td>
+<td>The target amount of the physics simulation updates per second (also fixed updates frequency). Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.SetFixedDeltaTime</code></td>
-<td>Sets the fixed FPS for game logic updates (draw and update).</td>
+<td>Sets the fixed FPS for game logic updates (draw and update). Parameters:   enable: Boolean   value: Float</td>
 </tr>
 <tr>
 <td><code>Time.StartupTime</code></td>
-<td>The time at which the game started (UTC local).</td>
+<td>The time at which the game started (UTC local). Value type: DateTime</td>
 </tr>
 <tr>
 <td><code>Time.Synchronize</code></td>
-<td>Synchronizes update, fixed update and draw. Resets any pending deltas for fresh ticking in sync.</td>
+<td>Synchronizes update, fixed update and draw. Resets any pending deltas for fresh ticking in sync. Parameters:   resetTotalTime: Boolean</td>
 </tr>
 <tr>
 <td><code>Time.TimeScale</code></td>
-<td>The game time scale factor. Default is 1.</td>
+<td>The game time scale factor. Default is 1. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.TimeSinceStartup</code></td>
-<td>Gets the time since startup in seconds (unscaled).</td>
+<td>Gets the time since startup in seconds (unscaled). Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.UnscaledDeltaTime</code></td>
-<td>Gets timeScale-independent time in seconds it took to complete the last frame.</td>
+<td>Gets timeScale-independent time in seconds it took to complete the last frame. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.UnscaledGameTime</code></td>
-<td>Gets timeScale-independent time at the beginning of this frame. This is the time in seconds since the start of the game.</td>
+<td>Gets timeScale-independent time at the beginning of this frame. This is the time in seconds since the start of the game. Value type: Float</td>
 </tr>
 <tr>
 <td><code>Time.UpdateFPS</code></td>
-<td>The target amount of the game logic updates per second (script updates frequency).</td>
+<td>The target amount of the game logic updates per second (script updates frequency). Value type: Float</td>
 </tr>
 </tbody>
 </table>
@@ -482,7 +490,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/scripting/advanced/debug-commands.gen.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/scripting/advanced/debug-commands.gen.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -502,7 +510,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

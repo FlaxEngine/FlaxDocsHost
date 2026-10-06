@@ -136,12 +136,6 @@
       </tr>
       <tr>
         <td>
-          <p><a class="xref" href="SkinnedMeshDrawData.html">SkinnedMeshDrawData</a></p>
-          <p><p>Data storage for the skinned meshes rendering </p></p>
-        </td>
-      </tr>
-      <tr>
-        <td>
           <p><a class="xref" href="SkinnedMesh.html">SkinnedMesh</a></p>
           <p><p>Represents part of the skinned model that is made of vertices and can be rendered using custom material, transformation and skeleton bones hierarchy. </p></p>
         </td>
@@ -681,6 +675,12 @@
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="SkinnedMeshBones.html">SkinnedMeshBones</a></p>
+          <p><p>Contains skeletal bones pose data for skinned mesh rendering. </p></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="SkeletonNode.html">SkeletonNode</a></p>
           <p><p>Describes a single skeleton node data. Used by the runtime. </p></p>
         </td>
@@ -730,7 +730,7 @@
       <tr>
         <td>
           <p><a class="xref" href="RenderContextBatch.html">RenderContextBatch</a></p>
-          <p><p>The high-level renderer context batch that encapsulates multiple rendering requests within a single task (eg. optimize main view scene rendering and shadow projections at once). </p></p>
+          <p><p>The high-level renderer context batch that encapsulates multiple rendering requests within a single task (eg. optimize main view scene rendering and shadow projections at once). Contains a set of context where the main (first) one is drawing the scene, while others are utility context for shadow maps (batched int oa single drawing process). All views share the same world origin. </p></p>
         </td>
       </tr>
       <tr>
@@ -867,6 +867,12 @@
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="GPUMemoryStats.html">GPUMemoryStats</a></p>
+          <p><p>Contains information about current GPU memory usage and budget. </p></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="GPUMemoryPass.html">GPUMemoryPass</a></p>
           <p><p>GPU pass that manually controls memory barriers and cache flushes when performing batched copy/upload operations with GPU context. Can be used to optimize GPU buffers usage by running different copy operations simultaneously. </p></p>
         </td>
@@ -875,6 +881,12 @@
         <td>
           <p><a class="xref" href="GPULimits.html">GPULimits</a></p>
           <p><p>Graphics Device limits and constraints descriptor. </p></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p><a class="xref" href="GPUDrawPass.html">GPUDrawPass</a></p>
+          <p><p>GPU pass that explicitly defines render targets and depth buffer within a rendering pass. Can be used to optimize GPU rendering on tiled GPUs with manual control over attachment operations (load, store, clear, discard, etc.) that reduce memory bandwidth usage. </p><p>Draw Pass discards any render targets or depth buffer bound to the context (reduces state-tracking).</p></p>
         </td>
       </tr>
       <tr>
@@ -1009,6 +1021,12 @@
     <table>
       <tr>
         <td>
+          <p><a class="xref" href="ImageFormat.html">ImageFormat</a></p>
+          <p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="TextureDimensions.html">TextureDimensions</a></p>
           <p>
         </td>
@@ -1130,6 +1148,12 @@
       <tr>
         <td>
           <p><a class="xref" href="ReflectionsTraceMode.html">ReflectionsTraceMode</a></p>
+          <p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p><a class="xref" href="ReflectionsMode.html">ReflectionsMode</a></p>
           <p>
         </td>
       </tr>
@@ -1261,6 +1285,12 @@
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="GPUDrawPassAction.html">GPUDrawPassAction</a></p>
+          <p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FormatSupport.html">FormatSupport</a></p>
           <p>
         </td>
@@ -1297,7 +1327,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

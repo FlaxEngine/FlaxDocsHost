@@ -100,6 +100,38 @@ Using this feature can help with games development and can be involved in testin
 <pre><code>Start-Process -Wait FlaxEditor.exe -Args &quot;-std -project `&quot;&lt;project-path&gt;`&quot;&quot;
 </code></pre><p>It will also send the log (including C# API <a href="https://docs.flaxengine.com/api/FlaxEngine.Debug.html#FlaxEngine_Debug_Log_System_Object_">Debug.Log</a>) to the standard process output so in case of issues they can be easily detected. What is, even more, the editor may start without a window (headless mode) and perform some additional actions like clearing cooker cache or project cache.
 Of course, all those things can be made manually by using Flax Editor C# API and Editor Plugins (see <a href="https://docs.flaxengine.com/api/FlaxEditor.GameCooker.html">here</a>).</p>
+<h2 id="command-line-in-code">Command line in code</h2>
+<p>Game or plugin scripts can access current command line via:</p>
+<div class="tabGroup" id="tabgroup_cv0BsJxzhc">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_cv0BsJxzhc_code-csharp" role="tab" aria-controls="tabpanel_cv0BsJxzhc_code-csharp" data-tab="code-csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_cv0BsJxzhc_code-cpp" role="tab" aria-controls="tabpanel_cv0BsJxzhc_code-cpp" data-tab="code-cpp" tabindex="-1">C++</a>
+</li>
+</ul>
+<section id="tabpanel_cv0BsJxzhc_code-csharp" role="tabpanel" data-tab="code-csharp">
+<pre><code class="lang-cs">using FlaxEngine;
+
+if (Engine.CommandLine.Contains(&quot;-skipIntro&quot;))
+{
+    //..
+}
+</code></pre></section>
+<section id="tabpanel_cv0BsJxzhc_code-cpp" role="tabpanel" data-tab="code-cpp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cpp">#include &quot;Engine/Engine/Engine.h&quot;
+
+if (Engine::GetCommandLine().Contains(TEXT(&quot;-skipIntro&quot;)))
+{
+    //..
+}
+
+// or use: (incl. value parsing)
+bool value;
+bool hasValue = CommandLine::Get(TEXT(&quot;skipIntro&quot;), value);
+</code></pre></section>
+</div>
 <h2 id="options">Options</h2>
 <table>
 <thead>
@@ -132,14 +164,6 @@ Of course, all those things can be made manually by using Flax Editor C# API and
 <tr>
 <td><strong>-std</strong></td>
 <td>Redirects log to the standard process output (std).</td>
-</tr>
-<tr>
-<td><strong>-debug <code>ip:port</code></strong></td>
-<td>Sets the Mono debugger address and port (or just port) used for the remote debugging. The default Mono debugger IP=127.0.0.1, Port=41000+(process_id%1000). Can be just port number to use <em>localhost</em>.</td>
-</tr>
-<tr>
-<td><strong>-debugwait</strong></td>
-<td>Instructs Mono debugger to wait for client attach for 5 seconds. Can be used to debug initialization code when a standalone game starts.</td>
 </tr>
 <tr>
 <td><strong>-headless</strong></td>
@@ -182,12 +206,16 @@ Of course, all those things can be made manually by using Flax Editor C# API and
 <td>Hints to use Intel GPU (if available).</td>
 </tr>
 <tr>
-<td><strong>-monolog</strong></td>
-<td>Enables advanced debugging for Mono runtime. Can be used to debug problems with managed scripting runtime. Produces lots of logs.</td>
+<td><strong>-gpudebug</strong></td>
+<td>Activates GPU Debug Layers and additional assertions for rendering validation. Only in <code>Development</code> or <code>Debug</code> builds.</td>
 </tr>
 <tr>
 <td><strong>-mute</strong></td>
 <td>Disables audio playback and uses Null Audio Backend.</td>
+</tr>
+<tr>
+<td><strong>-CoreLimit=X</strong></td>
+<td>Limits the maximum amount of CPU cores that engine can use.</td>
 </tr>
 </tbody>
 </table>
@@ -254,7 +282,7 @@ Of course, all those things can be made manually by using Flax Editor C# API and
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/editor/advanced/command-line-access.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/editor/advanced/command-line-access.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -274,7 +302,7 @@ Of course, all those things can be made manually by using Flax Editor C# API and
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

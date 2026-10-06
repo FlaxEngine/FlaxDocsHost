@@ -226,6 +226,15 @@
       <a class="xref" href="BinaryAsset.html#BinaryAsset_Dependencies">BinaryAsset::Dependencies</a>
     </div>
     <div>
+      <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_Loaded_event_instead___">Asset::DEPRECATED(&quot;Use Loaded event instead.&quot;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_Reloading_event_instead___">Asset::DEPRECATED(&quot;Use Reloading event instead.&quot;)</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_Unloaded_event_instead___">Asset::DEPRECATED(&quot;Use Unloaded event instead.&quot;)</a>
+    </div>
+    <div>
       <a class="xref" href="Asset.html#Asset_DEPRECATED__Use_GetReferences_with_assets_and_files_parameter_instead__">Asset::DEPRECATED(&quot;Use GetReferences with assets and files parameter instead&quot;)</a>
     </div>
     <div>
@@ -430,6 +439,9 @@
       <a class="xref" href="BinaryAsset.html#BinaryAsset_LoadChunks_AssetChunksFlag_">BinaryAsset::LoadChunks(AssetChunksFlag chunks)</a>
     </div>
     <div>
+      <a class="xref" href="Asset.html#Asset_Loaded">Asset::Loaded</a>
+    </div>
+    <div>
       <span class="xref">Texture</span>
     </div>
     <div>
@@ -463,9 +475,6 @@
       <a class="xref" href="Asset.html#Asset_onLoad_LoadAssetTask___">Asset::onLoad(LoadAssetTask* task)</a>
     </div>
     <div>
-      <a class="xref" href="Asset.html#Asset_OnLoaded">Asset::OnLoaded</a>
-    </div>
-    <div>
       <a class="xref" href="Asset.html#Asset_onLoaded__">Asset::onLoaded()</a>
     </div>
     <div>
@@ -475,9 +484,6 @@
       <a class="xref" href="Asset.html#Asset_OnManagedInstanceDeleted__">Asset::OnManagedInstanceDeleted()</a>
     </div>
     <div>
-      <a class="xref" href="Asset.html#Asset_OnReloading">Asset::OnReloading</a>
-    </div>
-    <div>
       <a class="xref" href="BinaryAsset.html#BinaryAsset_onRename_const_StringView___">BinaryAsset::onRename(const StringView&amp; newPath)</a>
     </div>
     <div>
@@ -485,9 +491,6 @@
     </div>
     <div>
       <a class="xref" href="Asset.html#Asset_onUnload_MainThread__">Asset::onUnload_MainThread()</a>
-    </div>
-    <div>
-      <a class="xref" href="Asset.html#Asset_OnUnloaded">Asset::OnUnloaded</a>
     </div>
     <div>
       <a class="xref" href="ScriptingObject.html#ScriptingObject_RegisterObject__">ScriptingObject::RegisterObject()</a>
@@ -506,6 +509,9 @@
     </div>
     <div>
       <a class="xref" href="Asset.html#Asset_Reload__">Asset::Reload()</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_Reloading">Asset::Reloading</a>
     </div>
     <div>
       <a class="xref" href="Asset.html#Asset_RemoveReference__">Asset::RemoveReference()</a>
@@ -584,6 +590,9 @@
     </div>
     <div>
       <a class="xref" href="TextureBase.html#TextureBase_unload_bool_">TextureBase::unload(bool isReloading)</a>
+    </div>
+    <div>
+      <a class="xref" href="Asset.html#Asset_Unloaded">Asset::Unloaded</a>
     </div>
     <div>
       <a class="xref" href="ScriptingObject.html#ScriptingObject_UnregisterObject__">ScriptingObject::UnregisterObject()</a>
@@ -689,6 +698,73 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=Texture_FromMemory_Span_byte__ImageFormat_bool_.md&amp;value=---%0Auid%3A%20Texture.FromMemory(Span%3Cbyte%3E%2CImageFormat%2Cbool)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Content/Assets/Texture.h/#L69" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  <a id="Texture_FromMemory_" data-uid="Texture.FromMemory*"></a>
+  
+  <h4 id="Texture_FromMemory_Span_byte__ImageFormat_bool_" data-uid="Texture.FromMemory(Span&lt;byte&gt;,ImageFormat,bool)"><a href="#collapsible-Texture_FromMemory_Span_byte__ImageFormat_bool_" class="expander" data-toggle="collapse">FromMemory(Span&lt;byte&gt; data, ImageFormat format, bool generateMips=false)</a></h4>
+  
+  <div id="collapsible-Texture_FromMemory_Span_byte__ImageFormat_bool_" class="collapse in">
+  <div class="markdown level1 summary"><p>Loads the texture from the image memory and creates the virtual texture asset for it. Supported data formats depend on a runtime platform. All platform support loading PNG, BMP, TGA, HDR and JPEG files. </p></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public static Texture* FromMemory(Span&lt;byte&gt; data, ImageFormat format, bool generateMips=false)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">Span&lt;byte&gt;</span></span>
+        <span class="parametername">data</span>
+        <p><p>The source image file data (eg. raw PNG file contents).</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="ImageFormat.html">ImageFormat</a></span>
+        <span class="parametername">format</span>
+        <p><p>The source image file format (from extension).</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">bool</span></span>
+        <span class="parametername">generateMips</span>
+        <p><p>True if generate mipmaps for the imported texture.</p></p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="Texture.html">Texture</a>
+        <p><p>The loaded texture (virtual asset) or null if fails.</p></p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=Texture_LoadFile_const_StringView___bool_.md&amp;value=---%0Auid%3A%20Texture.LoadFile(const%20StringView%20%26%2Cbool)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
@@ -716,6 +792,74 @@
         <span class="pull-right"><a class="xref" href="StringView.html">StringView</a></span>
         <span class="parametername">path</span>
         <p><p>The source image file path.</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">bool</span></span>
+        <span class="parametername">generateMips</span>
+        <p><p>True if generate mipmaps for the imported texture.</p></p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">bool</span>
+        <p><p>True if fails, otherwise false.</p></p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=Texture_LoadMemory_Span_byte__ImageFormat_bool_.md&amp;value=---%0Auid%3A%20Texture.LoadMemory(Span%3Cbyte%3E%2CImageFormat%2Cbool)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Content/Assets/Texture.h/#L60" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  <a id="Texture_LoadMemory_" data-uid="Texture.LoadMemory*"></a>
+  
+  <h4 id="Texture_LoadMemory_Span_byte__ImageFormat_bool_" data-uid="Texture.LoadMemory(Span&lt;byte&gt;,ImageFormat,bool)"><a href="#collapsible-Texture_LoadMemory_Span_byte__ImageFormat_bool_" class="expander" data-toggle="collapse">LoadMemory(Span&lt;byte&gt; data, ImageFormat format, bool generateMips=false)</a></h4>
+  
+  <div id="collapsible-Texture_LoadMemory_Span_byte__ImageFormat_bool_" class="collapse in">
+  <div class="markdown level1 summary"><p>Loads the texture from the image memory. Supported data formats depend on a runtime platform. All platform support loading PNG, BMP, TGA, HDR and JPEG files. </p><p>Valid only for virtual assets.</p>
+<p></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public bool LoadMemory(Span&lt;byte&gt; data, ImageFormat format, bool generateMips=false)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">Span&lt;byte&gt;</span></span>
+        <span class="parametername">data</span>
+        <p><p>The source image file data (eg. raw PNG file contents).</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="ImageFormat.html">ImageFormat</a></span>
+        <span class="parametername">format</span>
+        <p><p>The source image file format (from extension).</p></p>
       </td>
     </tr>
     <tr>
@@ -813,7 +957,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=Texture_Save_const_StringView___.md&amp;value=---%0Auid%3A%20Texture.Save(const%20StringView%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Content/Assets/Texture.h/#L55" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Content/Assets/Texture.h/#L74" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="Texture_Save_" data-uid="Texture.Save*"></a>
@@ -895,7 +1039,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

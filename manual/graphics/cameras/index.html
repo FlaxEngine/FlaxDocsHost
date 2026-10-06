@@ -161,6 +161,10 @@ The Editor will create new Camera actor with default properties.</p>
 <td><strong>Render Mode</strong></td>
 <td>Describes frame rendering modes for this camera. See <a href="https://docs.flaxengine.com/api/FlaxEngine.ViewMode.html">ViewMode</a>.</td>
 </tr>
+<tr>
+<td><strong>Viewport Rect</strong></td>
+<td>values that define where on the screen this camera should be drawn. Measured in normalized coordinates (range 0-1). Order: <em>X</em>, <em>Y</em>, <em>Width</em>, <em>Height</em>. For example <code>(0, 0, 1, 1)</code> means full screen, <code>(0, 0, 0.5, 1)</code> means left half of the screen and <code>(0.5, 0, 0.5, 1)</code> means right half of the screen.</td>
+</tr>
 </tbody>
 </table>
 <h2 id="masking-object-layers">Masking object layers</h2>
@@ -232,6 +236,8 @@ The far plane is the furthest point the camera can see. It&#39;s also known as a
 <p>The renderer supports including an alpha channel in the output image. It might be required for games that want to composite draw output over other images (eg. a minimap or a game character preview over the game UI). It can be enabled per-SceneRenderTask by setting the <code>UseAlpha</code> property on the render buffers used by that task:</p>
 <pre><code class="lang-cs">MainRenderTask.Instance.Buffers.UseAlpha = true;
 </code></pre><p>Then, the renderer will use <code>R16G16B16A16</code> format for the image textures and passthrough the alpha channel. This affects game performance, as the default <code>R11G11B10</code> format is more optimized for lower memory bandwidth. When using alpha in output try to disable unused PostFx features to reduce memory pressure and improve performance.</p>
+<h1 id="split-screen">Split Screen</h1>
+<p>See the dedicated documentation page <a href="split-screen.html">here</a>.</p>
 <h2 id="override-view">Override view</h2>
 <p>Flax uses an extensible RenderTask system for high-level rendering architecture. By default a game uses the <code>MainRenderTask.Instance</code> to drive the scene rendering into the main game viewport. You can use it to plug into the rendering pipeline for custom effects, rendering or view override.</p>
 <div class="tabGroup" id="tabgroup_xJdqemeYyZ">
@@ -320,7 +326,7 @@ inline MyScript::MyScript(const SpawnParams&amp; params)
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/cameras/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/cameras/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -340,7 +346,7 @@ inline MyScript::MyScript(const SpawnParams&amp; params)
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

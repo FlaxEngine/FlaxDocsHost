@@ -152,6 +152,9 @@
       <a class="xref" href="Array.html#Array_Array_const_T___const_int32_">Array::Array(const T* data, const int32 length)</a>
     </div>
     <div>
+      <a class="xref" href="Array.html#Array_Array_class_Span_T__">Array::Array(class Span&lt;T&gt; span)</a>
+    </div>
+    <div>
       <a class="xref" href="Array.html#Array_Array_std__initializer_list_T__">Array::Array(std::initializer_list&lt;T&gt; initList)</a>
     </div>
     <div>
@@ -167,10 +170,10 @@
       <a class="xref" href="Array.html#Array_At_const_int32_">Array::At(const int32 index)</a>
     </div>
     <div>
-      <a class="xref" href="Array.html#Array_begin__">Array::begin()</a>
+      <a class="xref" href="Array.html#Array_Begin__">Array::Begin()</a>
     </div>
     <div>
-      <a class="xref" href="Array.html#Array_Begin__">Array::Begin()</a>
+      <a class="xref" href="Array.html#Array_begin__">Array::begin()</a>
     </div>
     <div>
       <a class="xref" href="Array.html#Array_Capacity__">Array::Capacity()</a>
@@ -323,9 +326,6 @@
       <a class="xref" href="Array.html#Array_SetCapacity_const_int32_const_bool_">Array::SetCapacity(const int32 capacity, const bool preserveContents=true)</a>
     </div>
     <div>
-      <a class="xref" href="ISerializable.html#ISerializable_ShouldSerialize_const_void___">ISerializable::ShouldSerialize(const void* otherObj)</a>
-    </div>
-    <div>
       <a class="xref" href="Array.html#Array_Swap_Array___">Array::Swap(Array&amp; other)</a>
     </div>
     <div>
@@ -401,7 +401,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=ModelInstanceEntries_Deserialize_DeserializeStream___ISerializeModifier___.md&amp;value=---%0Auid%3A%20ModelInstanceEntries.Deserialize(DeserializeStream%20%26%2CISerializeModifier%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Models/ModelInstanceEntry.h/#L119" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Models/ModelInstanceEntry.h/#L120" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="ModelInstanceEntries_Deserialize_" data-uid="ModelInstanceEntries.Deserialize*"></a>
@@ -637,7 +637,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=ModelInstanceEntries_Serialize_SerializeStream___const_void___.md&amp;value=---%0Auid%3A%20ModelInstanceEntries.Serialize(SerializeStream%20%26%2Cconst%20void%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Models/ModelInstanceEntry.h/#L118" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Models/ModelInstanceEntry.h/#L119" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="ModelInstanceEntries_Serialize_" data-uid="ModelInstanceEntries.Serialize*"></a>
@@ -905,6 +905,61 @@
   
   </div>
   
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=ModelInstanceEntries_ShouldSerialize_const_void___.md&amp;value=---%0Auid%3A%20ModelInstanceEntries.ShouldSerialize(const%20void%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Graphics/Models/ModelInstanceEntry.h/#L118" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  <a id="ModelInstanceEntries_ShouldSerialize_" data-uid="ModelInstanceEntries.ShouldSerialize*"></a>
+  
+  <h4 id="ModelInstanceEntries_ShouldSerialize_const_void___" data-uid="ModelInstanceEntries.ShouldSerialize(const void *)"><a href="#collapsible-ModelInstanceEntries_ShouldSerialize_const_void___" class="expander" data-toggle="collapse">ShouldSerialize(const void* otherObj)</a></h4>
+  
+  <div id="collapsible-ModelInstanceEntries_ShouldSerialize_const_void___" class="collapse in">
+  <div class="markdown level1 summary"><p>Compares with other instance to decide whether serialize this instance (eg. any field orp property is modified). Used to skip object serialization if not needed. </p></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public virtual bool ShouldSerialize(const void* otherObj) const override</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">void</span></span>
+        <span class="parametername">otherObj</span>
+        <p><p>The instance of the object (always valid) to compare with to decide whether serialize this instance.</p></p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">bool</span>
+        <p><p>True if any field or property is modified compared to the other object instance, otherwise false.</p></p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  <h5 class="overrides">Overrides</h5>
+  <div><a class="xref" href="ISerializable.html#ISerializable_ShouldSerialize_const_void___">ISerializable::ShouldSerialize(const void* otherObj)</a></div>
+  
+  
+  
+  
+  
+  </div>
+  
   
 </article>
           </div>
@@ -937,7 +992,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

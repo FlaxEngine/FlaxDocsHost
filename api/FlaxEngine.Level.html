@@ -2034,6 +2034,111 @@ public static Scene LoadSceneFromBytes(byte[] data)</code></pre>
   </div>
   
   
+  <a id="FlaxEngine_Level_PreloadSceneAsync_" data-uid="FlaxEngine.Level.PreloadSceneAsync*"></a>
+  
+  <h4 id="FlaxEngine_Level_PreloadSceneAsync_FlaxEngine_SceneReference_" data-uid="FlaxEngine.Level.PreloadSceneAsync(FlaxEngine.SceneReference)"><a href="#collapsible-FlaxEngine_Level_PreloadSceneAsync_FlaxEngine_SceneReference_" class="expander" data-toggle="collapse">PreloadSceneAsync(SceneReference)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Level_PreloadSceneAsync_FlaxEngine_SceneReference_" class="collapse in">
+  <div class="markdown level1 summary"><p>Begins preloading scene in the background. Intended to use by scene streaming systems that want to prepare scene but not add to the level yet.
+Loads scene asset, deserializes actors and scripts, setup objects hierarchy with transformations and initializes them (incl. calling OnAwake for scripts).
+Preloaded scene is not added to the loaded scenes and not active in the game (no BeginPlay/OnEnable/OnStart called yet). Use <a class="xref" href="FlaxEngine.Level.html#FlaxEngine_Level_LoadScene_System_Guid_">LoadScene(Guid)</a> or <a class="xref" href="FlaxEngine.Level.html#FlaxEngine_Level_LoadSceneAsync_System_Guid_">LoadSceneAsync(Guid)</a> to finish loading preloaded scene and add it to the level.
+Preloaded scene can be normally unloaded via <a class="xref" href="FlaxEngine.Level.html#FlaxEngine_Level_UnloadScene_System_Guid_">UnloadScene(Guid)</a> to release resources if it&apos;s not needed anymore.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool PreloadSceneAsync(SceneReference sceneAsset)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.SceneReference.html">SceneReference</a></span>
+        <span class="parametername">sceneAsset</span>
+        <p><p>The asset with the scene to preload.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if preloading cannot be done, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_Level_PreloadSceneAsync_" data-uid="FlaxEngine.Level.PreloadSceneAsync*"></a>
+  
+  <h4 id="FlaxEngine_Level_PreloadSceneAsync_System_Guid_" data-uid="FlaxEngine.Level.PreloadSceneAsync(System.Guid)"><a href="#collapsible-FlaxEngine_Level_PreloadSceneAsync_System_Guid_" class="expander" data-toggle="collapse">PreloadSceneAsync(Guid)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Level_PreloadSceneAsync_System_Guid_" class="collapse in">
+  <div class="markdown level1 summary"><p>Begins preloading scene in the background. Intended to use by scene streaming systems that want to prepare scene but not add to the level yet.
+Loads scene asset, deserializes actors and scripts, setup objects hierarchy with transformations and initializes them (incl. calling OnAwake for scripts).
+Preloaded scene is not added to the loaded scenes and not active in the game (no BeginPlay/OnEnable/OnStart called yet). Use <a class="xref" href="FlaxEngine.Level.html#FlaxEngine_Level_LoadScene_System_Guid_">LoadScene(Guid)</a> or <a class="xref" href="FlaxEngine.Level.html#FlaxEngine_Level_LoadSceneAsync_System_Guid_">LoadSceneAsync(Guid)</a> to finish loading preloaded scene and add it to the level.
+Preloaded scene can be normally unloaded via <a class="xref" href="FlaxEngine.Level.html#FlaxEngine_Level_UnloadScene_System_Guid_">UnloadScene(Guid)</a> to release resources if it&apos;s not needed anymore.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+public static bool PreloadSceneAsync(Guid id)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Guid</span></span>
+        <span class="parametername">id</span>
+        <p><p>Scene ID</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if preloading cannot be done, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_Level_SaveAllScenes_" data-uid="FlaxEngine.Level.SaveAllScenes*"></a>
   
   <h4 id="FlaxEngine_Level_SaveAllScenes" data-uid="FlaxEngine.Level.SaveAllScenes"><a href="#collapsible-FlaxEngine_Level_SaveAllScenes" class="expander" data-toggle="collapse">SaveAllScenes()</a></h4>
@@ -2371,7 +2476,7 @@ public static bool SpawnActor(Actor actor, Actor parent)</code></pre>
   <h4 id="FlaxEngine_Level_UnloadAllScenes" data-uid="FlaxEngine.Level.UnloadAllScenes"><a href="#collapsible-FlaxEngine_Level_UnloadAllScenes" class="expander" data-toggle="collapse">UnloadAllScenes()</a></h4>
   
   <div id="collapsible-FlaxEngine_Level_UnloadAllScenes" class="collapse in">
-  <div class="markdown level1 summary"><p>Unloads all scenes.</p>
+  <div class="markdown level1 summary"><p>Unloads all scenes. Cancels all scene preloading.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -2410,7 +2515,7 @@ public static bool UnloadAllScenes()</code></pre>
   <h4 id="FlaxEngine_Level_UnloadAllScenesAsync" data-uid="FlaxEngine.Level.UnloadAllScenesAsync"><a href="#collapsible-FlaxEngine_Level_UnloadAllScenesAsync" class="expander" data-toggle="collapse">UnloadAllScenesAsync()</a></h4>
   
   <div id="collapsible-FlaxEngine_Level_UnloadAllScenesAsync" class="collapse in">
-  <div class="markdown level1 summary"><p>Unloads all scenes. Done in the background.</p>
+  <div class="markdown level1 summary"><p>Unloads all scenes. Done in the background. Cancels all scene preloading.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -2455,7 +2560,107 @@ public static bool UnloadScene(Scene scene)</code></pre>
       <td>
         <span class="pull-right"><a class="xref" href="FlaxEngine.Scene.html">Scene</a></span>
         <span class="parametername">scene</span>
-        <p>
+        <p><p>Scene</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if action cannot be done, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_Level_UnloadScene_" data-uid="FlaxEngine.Level.UnloadScene*"></a>
+  
+  <h4 id="FlaxEngine_Level_UnloadScene_FlaxEngine_SceneReference_" data-uid="FlaxEngine.Level.UnloadScene(FlaxEngine.SceneReference)"><a href="#collapsible-FlaxEngine_Level_UnloadScene_FlaxEngine_SceneReference_" class="expander" data-toggle="collapse">UnloadScene(SceneReference)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Level_UnloadScene_FlaxEngine_SceneReference_" class="collapse in">
+  <div class="markdown level1 summary"><p>Unloads given scene.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public static bool UnloadScene(SceneReference sceneAsset)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.SceneReference.html">SceneReference</a></span>
+        <span class="parametername">sceneAsset</span>
+        <p><p>The asset with the scene to unload.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if action cannot be done, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_Level_UnloadScene_" data-uid="FlaxEngine.Level.UnloadScene*"></a>
+  
+  <h4 id="FlaxEngine_Level_UnloadScene_System_Guid_" data-uid="FlaxEngine.Level.UnloadScene(System.Guid)"><a href="#collapsible-FlaxEngine_Level_UnloadScene_System_Guid_" class="expander" data-toggle="collapse">UnloadScene(Guid)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Level_UnloadScene_System_Guid_" class="collapse in">
+  <div class="markdown level1 summary"><p>Unloads given scene.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+public static bool UnloadScene(Guid id)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Guid</span></span>
+        <span class="parametername">id</span>
+        <p><p>Scene ID</p>
+</p>
       </td>
     </tr>
   </table>
@@ -2504,7 +2709,8 @@ public static void UnloadSceneAsync(Scene scene)</code></pre>
       <td>
         <span class="pull-right"><a class="xref" href="FlaxEngine.Scene.html">Scene</a></span>
         <span class="parametername">scene</span>
-        <p>
+        <p><p>Scene</p>
+</p>
       </td>
     </tr>
   </table>
@@ -2832,6 +3038,43 @@ public static event Action&lt;Scene, Guid&gt; SceneLoadError</code></pre>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[Unmanaged]
 public static event Action&lt;Scene, Guid&gt; SceneLoading</code></pre>
+  </div>
+
+  
+  
+  
+  
+  
+  <h5 class="eventType">Event Type</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Action</span>&lt;<a class="xref" href="FlaxEngine.Scene.html">Scene</a>, <span class="xref">System.Guid</span>&gt;
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEngine_Level_ScenePreloaded" data-uid="FlaxEngine.Level.ScenePreloaded"><a href="#collapsible-FlaxEngine_Level_ScenePreloaded" class="expander" data-toggle="collapse">ScenePreloaded</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Level_ScenePreloaded" class="collapse in">
+  <div class="markdown level1 summary"><p>Fired when scene gets preloaded (loaded but not yet added to the level).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+public static event Action&lt;Scene, Guid&gt; ScenePreloaded</code></pre>
   </div>
 
   
@@ -3215,7 +3458,7 @@ public static event Action ScriptsReloadStart</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

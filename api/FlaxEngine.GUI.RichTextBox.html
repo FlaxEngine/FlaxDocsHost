@@ -155,6 +155,9 @@
       <a class="xref" href="FlaxEngine.GUI.RichTextBoxBase.html#FlaxEngine_GUI_RichTextBoxBase_OnDestroy">RichTextBoxBase.OnDestroy()</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.GUI.RichTextBoxBase.html#FlaxEngine_GUI_RichTextBoxBase_TextBlocks">RichTextBoxBase.TextBlocks</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.GUI.TextBoxBase.html#FlaxEngine_GUI_TextBoxBase_DelChar">TextBoxBase.DelChar</a>
     </div>
     <div>
@@ -632,6 +635,9 @@
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_SetAnchorPreset_FlaxEngine_GUI_AnchorPresets_System_Boolean_System_Boolean_">Control.SetAnchorPreset(AnchorPresets, Boolean, Boolean)</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_SetAnchors_FlaxEngine_Float2_FlaxEngine_Float2_System_Boolean_">Control.SetAnchors(Float2, Float2, Boolean)</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_Dispose">Control.Dispose()</a>
     </div>
     <div>
@@ -654,6 +660,12 @@
     </div>
     <div>
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_EndMouseCapture">Control.EndMouseCapture()</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_StartTextInput">Control.StartTextInput()</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_EndTextInput">Control.EndTextInput()</a>
     </div>
     <div>
       <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_GetNavTarget_FlaxEngine_GUI_NavDirection_">Control.GetNavTarget(NavDirection)</a>
@@ -928,7 +940,7 @@ public class RichTextBox : RichTextBoxBase, IComparable, IDrawable</code></pre>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[EditorOrder(40)]
+    <pre><code class="lang-csharp hljs">[EditorOrder(60)]
 public Dictionary&lt;string, IBrush&gt; Images</code></pre>
   </div>
 
@@ -965,7 +977,7 @@ public Dictionary&lt;string, IBrush&gt; Images</code></pre>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">[EditorOrder(30)]
+    <pre><code class="lang-csharp hljs">[EditorOrder(50)]
 public Dictionary&lt;string, TextBlockStyle&gt; Styles</code></pre>
   </div>
 
@@ -1030,6 +1042,46 @@ public Dictionary&lt;string, TextBlockStyle&gt; Styles</code></pre>
   </h3>
   
   
+  <a id="FlaxEngine_GUI_RichTextBox_BaseLinesGapScale_" data-uid="FlaxEngine.GUI.RichTextBox.BaseLinesGapScale*"></a>
+  
+  <h4 id="FlaxEngine_GUI_RichTextBox_BaseLinesGapScale" data-uid="FlaxEngine.GUI.RichTextBox.BaseLinesGapScale"><a href="#collapsible-FlaxEngine_GUI_RichTextBox_BaseLinesGapScale" class="expander" data-toggle="collapse">BaseLinesGapScale</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_RichTextBox_BaseLinesGapScale" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets or sets the gap between lines when wrapping and more than a single line is displayed.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(40)]
+[Tooltip(&quot;The gap between lines when wrapping and more than a single line is displayed.&quot;)]
+[Limit(0F, 100F, 0.01F)]
+public float BaseLinesGapScale { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Single</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_GUI_RichTextBox_TextStyle_" data-uid="FlaxEngine.GUI.RichTextBox.TextStyle*"></a>
   
   <h4 id="FlaxEngine_GUI_RichTextBox_TextStyle" data-uid="FlaxEngine.GUI.RichTextBox.TextStyle"><a href="#collapsible-FlaxEngine_GUI_RichTextBox_TextStyle" class="expander" data-toggle="collapse">TextStyle</a></h4>
@@ -1054,6 +1106,45 @@ public TextBlockStyle TextStyle { get; set; }</code></pre>
     <tr>
       <td>
         <a class="xref" href="FlaxEngine.GUI.TextBlockStyle.html">TextBlockStyle</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_GUI_RichTextBox_Wrapping_" data-uid="FlaxEngine.GUI.RichTextBox.Wrapping*"></a>
+  
+  <h4 id="FlaxEngine_GUI_RichTextBox_Wrapping" data-uid="FlaxEngine.GUI.RichTextBox.Wrapping"><a href="#collapsible-FlaxEngine_GUI_RichTextBox_Wrapping" class="expander" data-toggle="collapse">Wrapping</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_RichTextBox_Wrapping" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets or sets the text wrapping within the control bounds.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(30)]
+[Tooltip(&quot;The text wrapping within the control bounds.&quot;)]
+public TextWrapping Wrapping { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEngine.TextWrapping.html">TextWrapping</a>
         <p>
       </td>
     </tr>
@@ -1267,7 +1358,7 @@ public TextBlockStyle TextStyle { get; set; }</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

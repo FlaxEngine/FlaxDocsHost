@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Culling | Flax Documentation </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Culling | Flax Documentation ">
+    <meta name="generator" content="docfx 2.58.9.0">
+    
+    <link rel="shortcut icon" href="../../../favicon.ico">
+    <link rel="stylesheet" href="../../../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../../../styles/docfx.css">
+    <link rel="stylesheet" href="../../../styles/main.css">
+    <meta property="docfx:navrel" content="../../../toc.html">
+    <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    <meta property="docfx:newtab" content="true">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@flaxengine">
+    <meta name="og:title" content="Culling | Flax Documentation ">
+    <meta property="og:image" content="https://docs.flaxengine.com/media/social-image.jpg">
+  
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    </script>
+  </head>	  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand" href="https://www.flaxengine.com">
+        		<div style="text-align:center; line-height:45px">
+        	    <img id="logo" height="40" width="40" src="../../../logo.png" alt="">
+        		</div>
+        	  </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="culling">Culling</h1>
+
+<p>Flax provides various methods of object culling for visibility and occlusion. These methods are useful for optimizing game performance. Each one of them aims to reduce the number of drawn objects on the screen, which improves performance. Follow this documentation to learn more about how to utilize culling.</p>
+<h2 id="object-bounds">Object Bounds</h2>
+<p>Every drawable object has a set of bounds of an axis-aligned box and a sphere. Those bounds are used by engine by various systems but most primarly by rendering to cull objects. Meshes which objects are outside the view frustum or are occluded by others can be skipped during drawing.</p>
+<p>In most cases, bounds are automatically calculated by the engine based on the contents they encapsulate. Variosu actors provide <code>BoundsScale</code> property to scale those bound sup or down for greather control. Use it to account for GPU-driven mesh distortion such as vertex displacement, which can break culling (mesh bounds on CPU are different than actual mesh on GPU after transformation).</p>
+<p>To visualize model bounds open it in Editor and select option <strong>View -&gt; Show -&gt; Bounds</strong>. Some actors, such as Text Render, Particle Effect or Animated Model display actor bounds when selected.</p>
+<p><img src="media/show-bounds.png" alt="Object Bounds"></p>
+<h2 id="frustum-culling">Frustum Culling</h2>
+<p><img src="media/frustum-culling.png" alt="Frustum Culling"></p>
+<p>Flax automatically performs view frustum culling in order to prevent rendering objects that are outside the viewport. During multi-threaded scene rendering, objects are culled using their sphere bounds. Certain objects use their own internal culling structure too. For example, foliage uses a quad-tree hierarchy for optimized instance culling.</p>
+<h2 id="screen-size-culling">Screen-Size Culling</h2>
+<p><img src="media/min-screen-size.png" alt="Min Screen-Size Culling"></p>
+<p>Objects can be culled based on their size on the screen. It&#39;s a default method of selecting mesh LODs in the engine, as it doesn&#39;t depend on object distance to the camera but on the unified portion of the screen that the projected object bounds cover. The model has a <em>Min Screen Size</em> property that skips drawing if it&#39;s smaller than the specified portion of the screen (<code>0</code> disables it; e.g., <code>0.4</code> requires the object to cover <code>40%</code> of the screen or more). Similarly, it selects which LOD to use for object rendering.</p>
+<p><img src="media/screen-size-lods.png" alt="Screen-Size Culling"></p>
+<p>Additionally, engine provides optimization options for certain rendering stages:</p>
+<ul>
+<li><code>Graphics.Shadows.MinObjectPixelSize</code> - skips drawing too small objects into shadow maps (eg. 1px),</li>
+<li><code>Graphics.MotionVectors.MinObjectScreenSize</code> - skips drawing too small objects into motion vectors buffer (eg. too far away).</li>
+</ul>
+<h2 id="occlusion-culling">Occlusion Culling</h2>
+<p>Occlusion culling extends the default visibility check by determining whether an object is occluded by others to skip drawing it. This method can yield significant performance improvements in interiors-based games or open-worlds where lots of objects still end up in view but are obscured.</p>
+<p>Flax provides an extendable interface for various occlusion culling implementation algorithms via <code>IOcclusionCulling</code>. It&#39;s used in unified way inside engine to perform visibility checks for the scene objects (incl. meshes and lights). Implementations can use hardware occlusion queries, software rasterization, Hi-Z tests, or any other method to determine if an object is visible in the current view frustum and not occluded by other geometry.</p>
+<p>To setup Occlusion Culling, open Graphics Settings and set <code>Occlusion Culling</code> property to type your project needs. Flax provides in-built methods of occlusion to choose from.</p>
+<p><img src="media/occlusion-cullling-options.png" alt="Occlusion Culling Options"></p>
+<p>Flag <code>ViewFlags.OcclusionCulling</code> can be used to toggle occlusion culling for specific views (eg. player inventory item preview).</p>
+<h3 id="hardware-occlusion-culling">Hardware Occlusion Culling</h3>
+<p><strong>Hardware Occlusion Culling</strong> is a system based on hardware occlusion queries implemented by the GPU driver. Those queries draw bounds of the objects using the current Depth Buffer to determine whether any pixel passes through depth and stencil tests. If the result is non-zero, then it means the object is most likely visible and should be rendered. If no pixel passes the depth test, then object is occluded an don&#39;t neeed to be rendered. Results are readback with a few frames of latency. This latency avoids hitches (CPU doesn&#39;t need to wait for GPU to finish the current frame) but can cause object-popping artifacts during fast motion.</p>
+<h3 id="hzb-occlusion-culling">HZB Occlusion Culling</h3>
+<p><strong>HZB Occlusion Culling</strong> is a system based on Hierarchical Z-Buffer visibility test. It builds a mipmap chain from the current Depth Buffer and runs a compute shader to test object bounding boxes against it. Results are readback with a few frames latency This latency avoids hitches (CPU doesn&#39;t need to wait for GPU to finish the current frame) but can cause object-popping artifacts during fast motion.</p>
+<h3 id="comparison">Comparison</h3>
+<p>Comparison of the available occlusion culling methods:</p>
+<table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Pros</th>
+<th>Cons</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Hardware Occlusion Culling</strong></td>
+<td>Very precise.</td>
+<td>Objects popping. Doesn&#39;t scale well in large scenes.</td>
+</tr>
+<tr>
+<td><strong>HZB Occlusion Culling</strong></td>
+<td>Accurate, more conservative than hardware queries.</td>
+<td>Minor objects popping.</td>
+</tr>
+</tbody>
+</table>
+<p>Remember to <a href="../../editor/profiling/profiler.html">profile</a> your scenes and content.</p>
+<h3 id="graphics-settings">Graphics Settings</h3>
+<p>Edit <a href="../../editor/game-settings/graphics-settings.html">Graphics Settings</a> asset to customize the following options:</p>
+<ul>
+<li><strong>Occlusion Culling</strong> - The type of the occlusion culling (implements <code>IOcclusionCulling</code>) that will be used to test visibility of the objects and skip rendering occluded ones. Can be left empty to use frustum-culling only.</li>
+<li><strong>Occlusion Buffered Frames</strong> - The number of buffered frames for the visibility query results readback from GPU (to avoid stalls). The higher value the more latency but less CPU stalls (to wait for GPU results). Higher values increase object popping artifacts.</li>
+<li><strong>Occlusion Bounds Scale</strong> - The object bounds scale for occlusion culling to reduce popping artifacts caused by latency of visibility readback from GPU to CPU. Higher values inflate bounds which improves visual stability but lowers occlusion culling efficiency.</li>
+</ul>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/overview/culling.md/#L1" class="contribution-link">Improve this Doc</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In This Article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            Copyright © 2012-2026 Wojciech Figat
+            
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../../../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

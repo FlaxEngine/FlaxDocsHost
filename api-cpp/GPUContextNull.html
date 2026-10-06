@@ -124,6 +124,9 @@
       <a class="xref" href="ScriptingObject.html#ScriptingObject__type">ScriptingObject::_type</a>
     </div>
     <div>
+      <a class="xref" href="GPUContext.html#GPUContext_BeginDrawPass_GPUDrawPass___">GPUContext::BeginDrawPass(GPUDrawPass&amp; pass)</a>
+    </div>
+    <div>
       <a class="xref" href="GPUContext.html#GPUContext_BindSR_int32_GPUTexture___">GPUContext::BindSR(int32 slot, GPUTexture* t)</a>
     </div>
     <div>
@@ -179,6 +182,9 @@
     </div>
     <div>
       <a class="xref" href="GPUContext.html#GPUContext_DrawIndexed_uint32_int32_int32_">GPUContext::DrawIndexed(uint32 indicesCount, int32 startVertex = 0, int32 startIndex = 0)</a>
+    </div>
+    <div>
+      <a class="xref" href="GPUContext.html#GPUContext_EndDrawPass__">GPUContext::EndDrawPass()</a>
     </div>
     <div>
       <a class="xref" href="Object.html#Object_Flags">Object::Flags</a>
@@ -872,7 +878,7 @@
   
   
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="GPUContext.html#GPUContext_ClearDepth_GPUTextureView___float_uint8_">GPUContext::ClearDepth(GPUTextureView* depthBuffer, float depthValue=1.0f, uint8 stencilValue = 0)</a></div>
+  <div><a class="xref" href="GPUContext.html#GPUContext_ClearDepth_GPUTextureView___float_uint8_">GPUContext::ClearDepth(GPUTextureView* depthBuffer, float depthValue=GPU_DEPTH_RANGE_MAX, uint8 stencilValue = 0)</a></div>
   
   
   
@@ -1493,7 +1499,7 @@
   
   
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="GPUContext.html#GPUContext_Dispatch_GPUShaderProgramCS___uint32_uint32_uint32_">GPUContext::Dispatch(GPUShaderProgramCS* shader, uint32 threadGroupCountX, uint32 threadGroupCountY, uint32 threadGroupCountZ)</a></div>
+  <div><a class="xref" href="GPUContext.html#GPUContext_Dispatch_GPUShaderProgramCS___uint32_uint32_uint32_">GPUContext::Dispatch(GPUShaderProgramCS* shader, uint32 threadGroupCountX, uint32 threadGroupCountY=1, uint32 threadGroupCountZ=1)</a></div>
   
   
   
@@ -2503,7 +2509,8 @@
   <h4 id="GPUContextNull_SetDepthBounds_float_float_" data-uid="GPUContextNull.SetDepthBounds(float,float)"><a href="#collapsible-GPUContextNull_SetDepthBounds_float_float_" class="expander" data-toggle="collapse">SetDepthBounds(float minDepth, float maxDepth)</a></h4>
   
   <div id="collapsible-GPUContextNull_SetDepthBounds_float_float_" class="collapse in">
-  <div class="markdown level1 summary"><p>Sets the minimum and maximum depth values for depth bounds test. </p></div>
+  <div class="markdown level1 summary"><p>Sets the minimum and maximum depth values for depth bounds test. </p><p>Both values must be between 0.0 and 1.0, MinDepth must be less than or equal to MaxDepth.</p>
+<p></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
@@ -2535,7 +2542,7 @@
   
   
   <h5 class="overrides">Overrides</h5>
-  <div><a class="xref" href="GPUContext.html#GPUContext_SetDepthBounds_float_float_">GPUContext::SetDepthBounds(float minDepth, float maxDepth)</a></div>
+  <div><a class="xref" href="GPUContext.html#GPUContext_SetDepthBounds_float_float_">GPUContext::SetDepthBounds(float minDepth = 0.0f, float maxDepth=1.0f)</a></div>
   
   
   
@@ -3112,7 +3119,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

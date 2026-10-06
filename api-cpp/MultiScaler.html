@@ -169,23 +169,109 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
-    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___.md&amp;value=---%0Auid%3A%20MultiScaler.BuildHiZ(GPUContext%20*%2CGPUTexture%20*%2CGPUTexture%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_BilateralUpscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___GPUTexture___GPUTexture___const_BlendingMode___.md&amp;value=---%0Auid%3A%20MultiScaler.BilateralUpscale(GPUContext%20*%2Cconst%20Viewport%20%26%2CGPUTexture%20*%2CGPUTextureView%20*%2CGPUTexture%20*%2CGPUTexture%20*%2Cconst%20BlendingMode%20%26)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L83" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L107" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
-  <a id="MultiScaler_BuildHiZ_" data-uid="MultiScaler.BuildHiZ*"></a>
+  <a id="MultiScaler_BilateralUpscale_" data-uid="MultiScaler.BilateralUpscale*"></a>
   
-  <h4 id="MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___" data-uid="MultiScaler.BuildHiZ(GPUContext *,GPUTexture *,GPUTexture *)"><a href="#collapsible-MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___" class="expander" data-toggle="collapse">BuildHiZ(GPUContext* context, GPUTexture* srcDepth, GPUTexture* dstHiZ)</a></h4>
+  <h4 id="MultiScaler_BilateralUpscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___GPUTexture___GPUTexture___const_BlendingMode___" data-uid="MultiScaler.BilateralUpscale(GPUContext *,const Viewport &amp;,GPUTexture *,GPUTextureView *,GPUTexture *,GPUTexture *,const BlendingMode &amp;)"><a href="#collapsible-MultiScaler_BilateralUpscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___GPUTexture___GPUTexture___const_BlendingMode___" class="expander" data-toggle="collapse">BilateralUpscale(GPUContext* context, const Viewport&amp; viewport, GPUTexture* src, GPUTextureView* dst, GPUTexture* depth, GPUTexture* normal, const BlendingMode&amp; blendMode=BlendingMode::Opaque)</a></h4>
   
-  <div id="collapsible-MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___" class="collapse in">
-  <div class="markdown level1 summary"><p>Generates the Hierarchical Z-Buffer (HiZ). Uses <code>min</code> operator (<code>max</code> for inverted depth) to output the furthest depths for conservative usage. </p></div>
+  <div id="collapsible-MultiScaler_BilateralUpscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___GPUTexture___GPUTexture___const_BlendingMode___" class="collapse in">
+  <div class="markdown level1 summary"><p>Upscales the texture using bilateral filtering (depth+normal weighting). </p></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-cpp hljs">public void BuildHiZ(GPUContext* context, GPUTexture* srcDepth, GPUTexture* dstHiZ)</code></pre>
+    <pre><code class="lang-cpp hljs">public void BilateralUpscale(GPUContext* context, const Viewport&amp; viewport, GPUTexture* src, GPUTextureView* dst, GPUTexture* depth, GPUTexture* normal, const BlendingMode&amp; blendMode=BlendingMode::Opaque)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="GPUContext.html">GPUContext</a></span>
+        <span class="parametername">context</span>
+        <p><p>The context.</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="Viewport.html">Viewport</a></span>
+        <span class="parametername">viewport</span>
+        <p><p>The viewport of the destination texture.</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="GPUTexture.html">GPUTexture</a></span>
+        <span class="parametername">src</span>
+        <p><p>The source texture.</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="GPUTextureView.html">GPUTextureView</a></span>
+        <span class="parametername">dst</span>
+        <p><p>The destination texture.</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="GPUTexture.html">GPUTexture</a></span>
+        <span class="parametername">depth</span>
+        <p><p>The depth buffer (hardware depth).</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="GPUTexture.html">GPUTexture</a></span>
+        <span class="parametername">normal</span>
+        <p><p>The normal buffer (RGB encoded for GBuffer).</p></p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="BlendingMode.html">BlendingMode</a></span>
+        <span class="parametername">blendMode</span>
+        <p><p>The blending mode to use when drawing the image. Can be used to composite upscaled image in additive mode (eg. into lighting/reflections buffer).</p></p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  <span class="small pull-right mobile-hide">
+    <span class="divider"> </span>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___bool_.md&amp;value=---%0Auid%3A%20MultiScaler.BuildHiZ(GPUContext%20*%2CGPUTexture%20*%2CGPUTexture%20*%2Cbool)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
+  </span>
+  <span class="small pull-right mobile-hide">
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L86" title="View Source"><i class="fa fa-code"></i></a>
+  </span>
+  
+  <a id="MultiScaler_BuildHiZ_" data-uid="MultiScaler.BuildHiZ*"></a>
+  
+  <h4 id="MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___bool_" data-uid="MultiScaler.BuildHiZ(GPUContext *,GPUTexture *,GPUTexture *,bool)"><a href="#collapsible-MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___bool_" class="expander" data-toggle="collapse">BuildHiZ(GPUContext* context, GPUTexture* srcDepth, GPUTexture* dstHiZ, bool closest=true)</a></h4>
+  
+  <div id="collapsible-MultiScaler_BuildHiZ_GPUContext___GPUTexture___GPUTexture___bool_" class="collapse in">
+  <div class="markdown level1 summary"><p>Generates the Hierarchical Z-Buffer (HiZ) for a given depth buffer with a mip chain. </p></div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-cpp hljs">public void BuildHiZ(GPUContext* context, GPUTexture* srcDepth, GPUTexture* dstHiZ, bool closest=true)</code></pre>
   </div>
 
   <h5 class="parameters">Parameters</h5>
@@ -211,6 +297,13 @@
         <p><p>The destination HiZ texture (has to have DepthStencil or RenderTarget flag).</p></p>
       </td>
     </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">bool</span></span>
+        <span class="parametername">closest</span>
+        <p><p>True if generate the closest depth values, otherwise will use the furthest depths filter.</p></p>
+      </td>
+    </tr>
   </table>
   
   
@@ -230,7 +323,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_Dispose__.md&amp;value=---%0Auid%3A%20MultiScaler.Dispose()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L98" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L113" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_Dispose_" data-uid="MultiScaler.Dispose*"></a>
@@ -266,7 +359,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_DownscaleDepth_GPUContext___int32_int32_GPUTexture___GPUTextureView___.md&amp;value=---%0Auid%3A%20MultiScaler.DownscaleDepth(GPUContext%20*%2Cint32%2Cint32%2CGPUTexture%20*%2CGPUTextureView%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L75" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L77" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_DownscaleDepth_" data-uid="MultiScaler.DownscaleDepth*"></a>
@@ -274,7 +367,7 @@
   <h4 id="MultiScaler_DownscaleDepth_GPUContext___int32_int32_GPUTexture___GPUTextureView___" data-uid="MultiScaler.DownscaleDepth(GPUContext *,int32,int32,GPUTexture *,GPUTextureView *)"><a href="#collapsible-MultiScaler_DownscaleDepth_GPUContext___int32_int32_GPUTexture___GPUTextureView___" class="expander" data-toggle="collapse">DownscaleDepth(GPUContext* context, int32 dstWidth, int32 dstHeight, GPUTexture* src, GPUTextureView* dst)</a></h4>
   
   <div id="collapsible-MultiScaler_DownscaleDepth_GPUContext___int32_int32_GPUTexture___GPUTextureView___" class="collapse in">
-  <div class="markdown level1 summary"><p>Downscales the depth buffer (to half resolution). Uses <code>min</code> operator (<code>max</code> for inverted depth) to output the furthest depths for conservative usage. </p></div>
+  <div class="markdown level1 summary"><p>Downscales the depth buffer (to half resolution). Uses <code>max</code> operator (<code>min</code> for inverted depth) to output the furthest depths for conservative usage. </p></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
@@ -338,7 +431,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_Filter_FilterMode_GPUContext___int32_int32_GPUTextureView___GPUTextureView___GPUTextureView___.md&amp;value=---%0Auid%3A%20MultiScaler.Filter(FilterMode%2CGPUContext%20*%2Cint32%2Cint32%2CGPUTextureView%20*%2CGPUTextureView%20*%2CGPUTextureView%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L54" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L56" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_Filter_" data-uid="MultiScaler.Filter*"></a>
@@ -424,7 +517,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_Filter_FilterMode_GPUContext___int32_int32_GPUTextureView___GPUTextureView___.md&amp;value=---%0Auid%3A%20MultiScaler.Filter(FilterMode%2CGPUContext%20*%2Cint32%2Cint32%2CGPUTextureView%20*%2CGPUTextureView%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L65" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L67" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_Filter_" data-uid="MultiScaler.Filter*"></a>
@@ -503,7 +596,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_Init__.md&amp;value=---%0Auid%3A%20MultiScaler.Init()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L97" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L112" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_Init_" data-uid="MultiScaler.Init*"></a>
@@ -548,7 +641,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_OnShaderReloading_Asset___.md&amp;value=---%0Auid%3A%20MultiScaler.OnShaderReloading(Asset%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L100" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L115" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_OnShaderReloading_" data-uid="MultiScaler.OnShaderReloading*"></a>
@@ -592,7 +685,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_setupResources__.md&amp;value=---%0Auid%3A%20MultiScaler.setupResources()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L113" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L120" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_setupResources_" data-uid="MultiScaler.setupResources*"></a>
@@ -637,7 +730,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_ToString__.md&amp;value=---%0Auid%3A%20MultiScaler.ToString()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L96" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L111" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_ToString_" data-uid="MultiScaler.ToString*"></a>
@@ -682,7 +775,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler_Upscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___.md&amp;value=---%0Auid%3A%20MultiScaler.Upscale(GPUContext%20*%2Cconst%20Viewport%20%26%2CGPUTexture%20*%2CGPUTextureView%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L92" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L95" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="MultiScaler_Upscale_" data-uid="MultiScaler.Upscale*"></a>
@@ -690,7 +783,7 @@
   <h4 id="MultiScaler_Upscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___" data-uid="MultiScaler.Upscale(GPUContext *,const Viewport &amp;,GPUTexture *,GPUTextureView *)"><a href="#collapsible-MultiScaler_Upscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___" class="expander" data-toggle="collapse">Upscale(GPUContext* context, const Viewport&amp; viewport, GPUTexture* src, GPUTextureView* dst)</a></h4>
   
   <div id="collapsible-MultiScaler_Upscale_GPUContext___const_Viewport___GPUTexture___GPUTextureView___" class="collapse in">
-  <div class="markdown level1 summary"><p>Upscales the texture. </p></div>
+  <div class="markdown level1 summary"><p>Upscales the texture using Catmull-Rom filtering with 9-taps. </p></div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
@@ -754,7 +847,7 @@
                     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=MultiScaler.md&amp;value=---%0Auid%3A%20MultiScaler%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" class="contribution-link">Improve this Doc</a>
                   </li>
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L12" class="contribution-link">View Source</a>
+                    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/Renderer/Utils/MultiScaler.h/#L13" class="contribution-link">View Source</a>
                   </li>
                 </ul>
               </div>
@@ -774,7 +867,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

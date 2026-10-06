@@ -93,6 +93,11 @@
 <p>Flax is compiled for Windows platform using Microsoft Visual C++ compiler. It uses <strong>v140 toolset</strong> (VC++ 2015), <strong>Windows 10 SDK</strong> (or Windows 8.1 SDK) with Multi-Threaded DLL runtime and <strong>.Net Framework 4.5.2 SDK</strong> Targeting Pack.</p>
 <div class="NOTE"><h5>Note</h5><p>Flax requires <strong>Visual C++ Redistributable for Visual Studio 2015</strong> to be installed on Windows in order to start.</p>
 </div>
+<h3 id="arm64-support">ARM64 support</h3>
+<p>Flax can run on Windows ARM64 devices both Editor and cooked Game. At this moment, engine is not redistributed with ARM64 binaries nor third-party dependencies which can be built manually by the devs who wish to use or support Windows ARM64 in their projects.</p>
+<p>Engine requires specific third-party dependencies to be built to compile for Windows ARM64. Run the following script inside the engine source workspace:</p>
+<pre><code>&quot;Development/Scripts/Windows/CallBuildTool.bat&quot; -log -BuildDeps -verbose  -platform=Windows -arch=arm64
+</code></pre><p>It will automatically download all dependency packages (eg. <code>PhysX</code>, <code>Assimp</code>, <code>freetype</code>) used by the engine on Windows and compile them for ARM64 architecture. Then you can build and use engine.</p>
 <h2 id="build-options">Build options</h2>
 <p><img src="media/build-windows.jpg" alt="Build Options"></p>
 <table>
@@ -177,7 +182,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/platforms/windows.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/platforms/windows.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -197,7 +202,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

@@ -140,6 +140,9 @@
       <a class="xref" href="FlaxEngine.TextureBase.html#FlaxEngine_TextureBase_SetPixels_FlaxEngine_Color___System_Int32_System_Int32_System_Boolean_">TextureBase.SetPixels(Color[], Int32, Int32, Boolean)</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.TextureBase.html#FlaxEngine_TextureBase_GetTextureData">TextureBase.GetTextureData()</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.TextureBase.html#FlaxEngine_TextureBase_Init_FlaxEngine_TextureBase_InitData__">TextureBase.Init(TextureBase.InitData)</a>
     </div>
     <div>
@@ -219,6 +222,9 @@
     </div>
     <div>
       <a class="xref" href="FlaxEngine.Asset.html#FlaxEngine_Asset_MemoryUsage">Asset.MemoryUsage</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.Asset.html#FlaxEngine_Asset_Loaded">Asset.Loaded</a>
     </div>
     <div>
       <a class="xref" href="FlaxEngine.Object.html#FlaxEngine_Object___unmanagedPtr">Object.__unmanagedPtr</a>
@@ -434,6 +440,72 @@ public static Texture FromFile(string path, bool generateMips = false)</code></p
   </div>
   
   
+  <a id="FlaxEngine_Texture_FromMemory_" data-uid="FlaxEngine.Texture.FromMemory*"></a>
+  
+  <h4 id="FlaxEngine_Texture_FromMemory_System_Byte___FlaxEngine_ImageFormat_System_Boolean_" data-uid="FlaxEngine.Texture.FromMemory(System.Byte[],FlaxEngine.ImageFormat,System.Boolean)"><a href="#collapsible-FlaxEngine_Texture_FromMemory_System_Byte___FlaxEngine_ImageFormat_System_Boolean_" class="expander" data-toggle="collapse">FromMemory(Byte[], ImageFormat, Boolean)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Texture_FromMemory_System_Byte___FlaxEngine_ImageFormat_System_Boolean_" class="collapse in">
+  <div class="markdown level1 summary"><p>Loads the texture from the image memory and creates the virtual texture asset for it. Supported data formats depend on a runtime platform. All platform support loading PNG, BMP, TGA, HDR and JPEG files.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+public static Texture FromMemory(byte[] data, ImageFormat format, bool generateMips = false)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Byte</span>[]</span>
+        <span class="parametername">data</span>
+        <p><p>The source image file data (eg. raw PNG file contents).</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.ImageFormat.html">ImageFormat</a></span>
+        <span class="parametername">format</span>
+        <p><p>The source image file format (from extension).</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Boolean</span></span>
+        <span class="parametername">generateMips</span>
+        <p><p>True if generate mipmaps for the imported texture.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEngine.Texture.html">Texture</a>
+        <p><p>The loaded texture (virtual asset) or null if fails.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_Texture_LoadFile_" data-uid="FlaxEngine.Texture.LoadFile*"></a>
   
   <h4 id="FlaxEngine_Texture_LoadFile_System_String_System_Boolean_" data-uid="FlaxEngine.Texture.LoadFile(System.String,System.Boolean)"><a href="#collapsible-FlaxEngine_Texture_LoadFile_System_String_System_Boolean_" class="expander" data-toggle="collapse">LoadFile(String, Boolean)</a></h4>
@@ -494,6 +566,75 @@ public bool LoadFile(string path, bool generateMips = false)</code></pre>
   
   </div>
   
+  
+  <a id="FlaxEngine_Texture_LoadMemory_" data-uid="FlaxEngine.Texture.LoadMemory*"></a>
+  
+  <h4 id="FlaxEngine_Texture_LoadMemory_System_Byte___FlaxEngine_ImageFormat_System_Boolean_" data-uid="FlaxEngine.Texture.LoadMemory(System.Byte[],FlaxEngine.ImageFormat,System.Boolean)"><a href="#collapsible-FlaxEngine_Texture_LoadMemory_System_Byte___FlaxEngine_ImageFormat_System_Boolean_" class="expander" data-toggle="collapse">LoadMemory(Byte[], ImageFormat, Boolean)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Texture_LoadMemory_System_Byte___FlaxEngine_ImageFormat_System_Boolean_" class="collapse in">
+  <div class="markdown level1 summary"><p>Loads the texture from the image memory. Supported data formats depend on a runtime platform. All platform support loading PNG, BMP, TGA, HDR and JPEG files.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+public bool LoadMemory(byte[] data, ImageFormat format, bool generateMips = false)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Byte</span>[]</span>
+        <span class="parametername">data</span>
+        <p><p>The source image file data (eg. raw PNG file contents).</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.ImageFormat.html">ImageFormat</a></span>
+        <span class="parametername">format</span>
+        <p><p>The source image file format (from extension).</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Boolean</span></span>
+        <span class="parametername">generateMips</span>
+        <p><p>True if generate mipmaps for the imported texture.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  <h5 class="returns">Returns</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Boolean</span>
+        <p><p>True if fails, otherwise false.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  <h5 id="FlaxEngine_Texture_LoadMemory_System_Byte___FlaxEngine_ImageFormat_System_Boolean__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Valid only for virtual assets.</p>
+</div>
+  
+  
+  
+  </div>
+  
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
       <a class="xref" href="FlaxEditor.Utilities.Extensions.html#FlaxEditor_Utilities_Extensions_ReflectiveCompare__1___0___0_">Extensions.ReflectiveCompare&lt;T&gt;(T, T)</a>
@@ -530,7 +671,7 @@ public bool LoadFile(string path, bool generateMips = false)</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

@@ -142,8 +142,24 @@ You can change most of these values at runtime using the <a href="https://docs.f
 <td>Default probes cubemap resolution (use for Environment Probes, can be overridden per-actor). Recommended is default <code>128x128</code>. For mobile platforms try using a lower resolution to get more performance.</td>
 </tr>
 <tr>
-<td><strong>Use HDR Probes</strong></td>
-<td>If checked, Environment Probes will use HDR texture format. Improves quality in very bright scenes at cost of higher memory usage.</td>
+<td><strong>Default Probe Cubemap Format</strong></td>
+<td>Environment Probes texture storage format. Controls the quality fo reflections and memory usage of probes data. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>R8G8B8A8</strong></td><td>LDR uncompressed format (32-bit per pixel).</td></tr><tr><td><strong>R11G11B10</strong></td><td>HDR uncompressed format (32-bit per pixel, no alpha).</td></tr><tr><td><strong>BC6</strong></td><td>HDR compressed format (8-bit per pixel, no alpha). Converted into ASTC/Basis for mobile/web. Realtime probes will fallback to R11G11B10.</td></tr><tr><td><strong>BC7</strong></td><td>HDR compressed format (8-bit per pixel). Converted into ASTC/Basis for mobile/web. Realtime probes will fallback to R11G11B10.</td></tr></tbody></table></td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Occlusion Culling</strong></td>
+<td>The type of the occlusion culling (implements <code>IOcclusionCulling</code>) that will be used to test visibility of the objects and skip rendering occluded ones. Can be left empty to use frustum-culling only.</td>
+</tr>
+<tr>
+<td><strong>Occlusion Buffered Frames</strong></td>
+<td>The number of buffered frames for the visibility query results readback from GPU (to avoid stalls). The higher value the more latency but less CPU stalls (to wait for GPU results). Higher values increase object popping artifacts.</td>
+</tr>
+<tr>
+<td><strong>Occlusion Bounds Scale</strong></td>
+<td>The object bounds scale for occlusion culling to reduce popping artifacts caused by latency of visibility readback from GPU to CPU. Higher values inflate bounds which improves visual stability but lowers occlusion culling efficiency.</td>
 </tr>
 <tr>
 <td></td>
@@ -175,11 +191,11 @@ You can change most of these values at runtime using the <a href="https://docs.f
 </tr>
 <tr>
 <td><strong>GI Probes Spacing</strong></td>
-<td>The Global Illumination probes spacing distance (in world units). Defines the quality of the GI resolution. Adjust to 200-500 to improve performance and lower frequency GI data.</td>
+<td>The global spacing between Global Illumination probes (in world units). Smaller values improve interior detail at a higher GPU cost. Values around 100-150 are a useful starting point for mixed interiors and exteriors; adjust to 200-500 for mostly outdoor scenes and lower-frequency GI. Changing this value recreates the DDGI probe resources and can change the automatic cascade layout.</td>
 </tr>
 <tr>
 <td><strong>GI Cascades Blending</strong></td>
-<td>Enables cascades splits blending for Global Illumination.</td>
+<td>Enables smooth blending between Global Illumination cascade splits. If disabled, the transition uses dithering intended for temporal anti-aliasing. Smooth blending can expose rounded cascade boundaries when adjacent cascades contain significantly different lighting.</td>
 </tr>
 <tr>
 <td><strong>Global Surface Atlas Resolution</strong></td>
@@ -211,7 +227,7 @@ You can change most of these values at runtime using the <a href="https://docs.f
 </tr>
 <tr>
 <td><strong>Post Process Settings</strong></td>
-<td>The default Post Process settings. Can be overriden by PostFxVolume on a level locally, per camera or for a whole map.</td>
+<td>The default Post Process settings. Can be overridden by PostFxVolume on a level locally, per camera or for a whole map.</td>
 </tr>
 </tbody>
 </table>
@@ -223,7 +239,7 @@ You can change most of these values at runtime using the <a href="https://docs.f
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/editor/game-settings/graphics-settings.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/editor/game-settings/graphics-settings.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -243,7 +259,7 @@ You can change most of these values at runtime using the <a href="https://docs.f
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

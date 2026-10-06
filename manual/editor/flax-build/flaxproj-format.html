@@ -1,0 +1,216 @@
+﻿<!DOCTYPE html>
+<!--[if IE]><![endif]-->
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+    <title>Flax Project Format (.flaxproj) | Flax Documentation </title>
+    <meta name="viewport" content="width=device-width">
+    <meta name="title" content="Flax Project Format (.flaxproj) | Flax Documentation ">
+    <meta name="generator" content="docfx 2.58.9.0">
+    
+    <link rel="shortcut icon" href="../../../favicon.ico">
+    <link rel="stylesheet" href="../../../styles/docfx.vendor.css">
+    <link rel="stylesheet" href="../../../styles/docfx.css">
+    <link rel="stylesheet" href="../../../styles/main.css">
+    <meta property="docfx:navrel" content="../../../toc.html">
+    <meta property="docfx:tocrel" content="../../toc.html">
+    
+    <meta property="docfx:rel" content="../../../">
+    <meta property="docfx:newtab" content="true">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="@flaxengine">
+    <meta name="og:title" content="Flax Project Format (.flaxproj) | Flax Documentation ">
+    <meta property="og:image" content="https://docs.flaxengine.com/media/social-image.jpg">
+  
+    <script async="" src="https://www.googletagmanager.com/gtag/js?id=UA-88357703-2"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'UA-88357703-2');
+    </script>
+  </head>	  <body data-spy="scroll" data-target="#affix" data-offset="120">
+    <div id="wrapper">
+      <header>
+        <nav id="autocollapse" class="navbar navbar-inverse ng-scope" role="navigation">
+          <div class="container">
+            <div class="navbar-header">
+              <button type="button" class="navbar-toggle" data-toggle="collapse" data-target="#navbar">
+                <span class="sr-only">Toggle navigation</span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+                <span class="icon-bar"></span>
+              </button>
+              <a class="navbar-brand" href="https://www.flaxengine.com">
+        		<div style="text-align:center; line-height:45px">
+        	    <img id="logo" height="40" width="40" src="../../../logo.png" alt="">
+        		</div>
+        	  </a>
+            </div>
+            <div class="collapse navbar-collapse" id="navbar">
+              <form class="navbar-form navbar-right" role="search" id="search">
+                <div class="form-group">
+                  <input type="text" class="form-control" id="search-query" placeholder="Search" autocomplete="off">
+                </div>
+              </form>
+            </div>
+          </div>
+        </nav>
+        
+        <div class="subnav navbar navbar-default">
+          <div class="container hide-when-search" id="breadcrumb">
+            <ul class="breadcrumb">
+              <li></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="container body-content">
+        
+        <div id="search-results">
+          <div class="search-list">Search Results for <span></span></div>
+          <div class="sr-items">
+            <p><i class="glyphicon glyphicon-refresh index-loading"></i></p>
+          </div>
+          <ul id="pagination" data-first="First" data-prev="Previous" data-next="Next" data-last="Last"></ul>
+        </div>
+      </div>
+      <div role="main" class="container body-content hide-when-search">
+        
+        <div class="sidenav hide-when-search">
+          <a class="btn toc-toggle collapse" data-toggle="collapse" href="#sidetoggle" aria-expanded="false" aria-controls="sidetoggle">Show / Hide Table of Contents</a>
+          <div class="sidetoggle collapse" id="sidetoggle">
+            <div id="sidetoc"></div>
+          </div>
+        </div>
+        <div class="article row grid-right">
+          <div class="col-md-10">
+            <article class="content wrap" id="_content" data-uid="">
+<h1 id="flax-project-format-flaxproj">Flax Project Format (.flaxproj)</h1>
+
+<p>Flax uses its own project file format known as <code>.flaxproj</code> which is a JSON-based text file. Each project defines its own properties such as name, version, and references. Projects can contain custom properties (eg. used by external plugins or custom gam tools).</p>
+<h2 id="example-flaxproj">Example .flaxproj</h2>
+<pre><code class="lang-json">{
+  &quot;Name&quot;: &quot;My Project&quot;,
+  &quot;Version&quot;: &quot;1.0&quot;,
+  &quot;Company&quot;: &quot;&quot;,
+  &quot;Copyright&quot;: &quot;&quot;,
+  &quot;GameTarget&quot;: &quot;MyProjectTarget&quot;,
+  &quot;EditorTarget&quot;: &quot;MyProjectEditorTarget&quot;,
+  &quot;References&quot;: [
+    {
+      &quot;Name&quot;: &quot;$(EnginePath)/Flax.flaxproj&quot;
+    },
+    {
+      &quot;Name&quot;: &quot;$(ProjectPath)/Plugins/MyPlugin/MyPlugin.flaxproj&quot;
+    }
+  ],
+  &quot;DefaultScene&quot;: &quot;297f662e43c41143e406ae9ab85097f2&quot;
+}
+</code></pre><h2 id="project-references">Project References</h2>
+<p>Each project can reference other projects. Usually, game projects reference only Flax Engine project and some plugins. References are path-based, can be relative to the project file directory or absolute paths. Additionally, special macros can be used to point to specific folders:</p>
+<ul>
+<li><code>$(EnginePath)</code> - currently used engine folder (root),</li>
+<li><code>$(ProjectPath)</code> - current  project folder.</li>
+</ul>
+<h2 id="reference">Reference</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Name</strong></td>
+<td>The project name.</td>
+</tr>
+<tr>
+<td><strong>Version</strong></td>
+<td>The project version. In format: <em>major.minor.build.revision</em>.</td>
+</tr>
+<tr>
+<td><strong>Company</strong></td>
+<td>The project publisher company.</td>
+</tr>
+<tr>
+<td><strong>Copyright</strong></td>
+<td>The project copyright note.</td>
+</tr>
+<tr>
+<td><strong>GameTarget</strong></td>
+<td>The name of the build target to use for the game building (final, cooked game code).</td>
+</tr>
+<tr>
+<td><strong>EditorTarget</strong></td>
+<td>The name of the build target to use for the game in editor building (editor game code).</td>
+</tr>
+<tr>
+<td><strong>References</strong></td>
+<td>The list of project references.</td>
+</tr>
+<tr>
+<td><strong>DefaultScene</strong></td>
+<td>The default scene asset identifier to open on project startup.</td>
+</tr>
+<tr>
+<td><strong>DefaultSceneSpawn</strong></td>
+<td>The default scene spawn point (position and view direction).</td>
+</tr>
+<tr>
+<td><strong>MinEngineVersion</strong></td>
+<td>The minimum version supported by this project.</td>
+</tr>
+<tr>
+<td><strong>EngineNickname</strong></td>
+<td>The user-friendly nickname of the engine installation to use when opening the project. Can be used to open game project with a custom engine distributed for team members. This value must be the same in engine and game projects to be paired.</td>
+</tr>
+<tr>
+<td><strong>Configuration</strong></td>
+<td>The custom build configuration entries loaded from project file. In format: key-value pairs.</td>
+</tr>
+</tbody>
+</table>
+<p>To learn more about project properties and API see the <a href="https://docs.flaxengine.com/api/FlaxEditor.ProjectInfo.html">reference</a>.</p>
+</article>
+          </div>
+          
+          <div class="hidden-sm col-md-2" role="complementary">
+            <div class="sideaffix">
+              <div class="contribution">
+                <ul class="nav">
+                  <li>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/editor/flax-build/flaxproj-format.md/#L1" class="contribution-link">Improve this Doc</a>
+                  </li>
+                </ul>
+              </div>
+              <nav class="bs-docs-sidebar hidden-print hidden-xs hidden-sm affix" id="affix">
+                <h5>In This Article</h5>
+                <div></div>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <footer>
+        <div class="grad-bottom"></div>
+        <div class="footer">
+          <div class="container">
+            <span class="pull-right">
+              <a href="#top">Back to top</a>
+            </span>
+            Copyright © 2012-2026 Wojciech Figat
+            
+          </div>
+        </div>
+      </footer>
+    </div>
+    
+    <script type="text/javascript" src="../../../styles/docfx.vendor.js"></script>
+    <script type="text/javascript" src="../../../styles/docfx.js"></script>
+    <script type="text/javascript" src="../../../styles/main.js"></script>
+  </body>
+</html>

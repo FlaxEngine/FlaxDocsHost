@@ -164,7 +164,7 @@ public float BounceIntensity</code></pre>
   <h4 id="FlaxEngine_GlobalIlluminationSettings_Distance" data-uid="FlaxEngine.GlobalIlluminationSettings.Distance"><a href="#collapsible-FlaxEngine_GlobalIlluminationSettings_Distance" class="expander" data-toggle="collapse">Distance</a></h4>
   
   <div id="collapsible-FlaxEngine_GlobalIlluminationSettings_Distance" class="collapse in">
-  <div class="markdown level1 summary"><p>Draw distance of the Global Illumination effect. Scene outside the range will use fallback irradiance.</p>
+  <div class="markdown level1 summary"><p>Camera-centered draw distance of the Global Illumination effect. Scene outside the range will use fallback irradiance. DDGI automatically derives its cascade layout from this distance and the global probe spacing, so continuously blending this value can recreate probe resources and cause a visible lighting reset.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -172,6 +172,7 @@ public float BounceIntensity</code></pre>
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[EditorOrder(30)]
 [Limit(1000F, 3.40282347E+38F, 1F)]
+[ValueCategory]
 public float Distance</code></pre>
   </div>
 
@@ -220,6 +221,81 @@ public Color FallbackIrradiance</code></pre>
     <tr>
       <td>
         <a class="xref" href="FlaxEngine.Color.html">Color</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEngine_GlobalIlluminationSettings_IndirectResolution" data-uid="FlaxEngine.GlobalIlluminationSettings.IndirectResolution"><a href="#collapsible-FlaxEngine_GlobalIlluminationSettings_IndirectResolution" class="expander" data-toggle="collapse">IndirectResolution</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GlobalIlluminationSettings_IndirectResolution" class="collapse in">
+  <div class="markdown level1 summary"><p>The indirect lighting render resolution. Full gives better quality, but half improves performance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(50)]
+public ResolutionMode IndirectResolution</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEngine.ResolutionMode.html">ResolutionMode</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEngine_GlobalIlluminationSettings_IndirectShadowsStrength" data-uid="FlaxEngine.GlobalIlluminationSettings.IndirectShadowsStrength"><a href="#collapsible-FlaxEngine_GlobalIlluminationSettings_IndirectShadowsStrength" class="expander" data-toggle="collapse">IndirectShadowsStrength</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GlobalIlluminationSettings_IndirectShadowsStrength" class="collapse in">
+  <div class="markdown level1 summary"><p>Indirect lighting shadows intensity. Default is 1 for fully opaque shadowing, lower values bleed the lighting into shadowed areas. Can be sued for artistic control over GI.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(35)]
+[Limit(0F, 1F, 0.001F)]
+public float IndirectShadowsStrength</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Single</span>
         <p>
       </td>
     </tr>
@@ -295,6 +371,80 @@ public GlobalIlluminationMode Mode</code></pre>
     <tr>
       <td>
         <a class="xref" href="FlaxEngine.GlobalIlluminationMode.html">GlobalIlluminationMode</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEngine_GlobalIlluminationSettings_Reflections" data-uid="FlaxEngine.GlobalIlluminationSettings.Reflections"><a href="#collapsible-FlaxEngine_GlobalIlluminationSettings_Reflections" class="expander" data-toggle="collapse">Reflections</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GlobalIlluminationSettings_Reflections" class="collapse in">
+  <div class="markdown level1 summary"><p>The indirect specular reflections rendering mode to use.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(100)]
+public ReflectionsMode Reflections</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEngine.ReflectionsMode.html">ReflectionsMode</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEngine_GlobalIlluminationSettings_ReflectionsResolution" data-uid="FlaxEngine.GlobalIlluminationSettings.ReflectionsResolution"><a href="#collapsible-FlaxEngine_GlobalIlluminationSettings_ReflectionsResolution" class="expander" data-toggle="collapse">ReflectionsResolution</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GlobalIlluminationSettings_ReflectionsResolution" class="collapse in">
+  <div class="markdown level1 summary"><p>The indirect specular reflections render resolution. Full gives better quality, but half improves performance.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(110)]
+public ResolutionMode ReflectionsResolution</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEngine.ResolutionMode.html">ResolutionMode</a>
         <p>
       </td>
     </tr>
@@ -419,7 +569,7 @@ public float TemporalResponse</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

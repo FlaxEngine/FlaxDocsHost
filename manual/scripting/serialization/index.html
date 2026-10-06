@@ -106,12 +106,60 @@
 <h2 id="serialization-tips">Serialization tips</h2>
 <p>Here are listed various hints about Flax serialization:</p>
 <ul>
-<li>References to the scene objects (actors, scripts) are serialized as <code>Guid</code> (hex format, inlined). See <a href="https://docs.flaxengine.com/api/FlaxEngine.Object.html#FlaxEngine_Object_ID">Object.ID</a>.</li>
-<li>Editor uses default serialization rules for Undo</li>
-<li>Flax deserializes all child scene object before calling <code>OnAwake</code>/<code>OnStart</code> methods on loaded objects (parent object may not be deserialized yet).</li>
-<li>Avoid recursive references for custom objects types. It&#39;s better to use loop-references for scene objects.</li>
-<li>When performing code refactoring see <a href="../advanced/refactoring-renaming.html">this tutorial</a> about supporting old data format loading</li>
+<li>References to the scene objects (actors, scripts) are serialized as <code>Guid</code> (hex format, inlined). See <a href="https://docs.flaxengine.com/api/FlaxEngine.Object.html#FlaxEngine_Object_ID">Object.ID</a>,</li>
+<li>Editor uses default serialization rules for Undo,</li>
+<li>Flax deserializes all child scene object before calling <code>OnAwake</code>/<code>OnStart</code> methods on loaded objects (parent object may not be deserialized yet),</li>
+<li>Avoid recursive references for custom objects types. It&#39;s better to use loop-references for scene objects,</li>
+<li>When performing code refactoring see <a href="../advanced/refactoring-renaming.html">this tutorial</a> about supporting old data format loading.</li>
 </ul>
+<h3 id="enums-serialization">Enums serialization</h3>
+<p>Enumeration values are serialized as plain integers by default, using the value they hold. This works well for a single value or a combination of flags while providing fast serialization. Hovewer, when enum entries are added or moved their values might not be stable while devloping the game. For such case, enum type can be marked with <code>EnumString</code> attribute which works for both C# and C++ enums.</p>
+<div class="tabGroup" id="tabgroup_yJwxVkLaiK">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_yJwxVkLaiK_code-csharp" role="tab" aria-controls="tabpanel_yJwxVkLaiK_code-csharp" data-tab="code-csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_yJwxVkLaiK_code-cpp" role="tab" aria-controls="tabpanel_yJwxVkLaiK_code-cpp" data-tab="code-cpp" tabindex="-1">C++</a>
+</li>
+</ul>
+<section id="tabpanel_yJwxVkLaiK_code-csharp" role="tabpanel" data-tab="code-csharp">
+<pre><code class="lang-cs">/// &lt;summary&gt;
+/// Basic enum serialized as string.
+/// &lt;/summary&gt;
+[EnumString]
+public enum TestEnumString
+{
+    /// &lt;summary&gt;
+    /// Value 1
+    /// &lt;/summary&gt;
+    Value1,
+
+    /// &lt;summary&gt;
+    /// Value 2
+    /// &lt;/summary&gt;
+    Value2,
+
+    /// &lt;summary&gt;
+    /// Value 3
+    /// &lt;/summary&gt;
+    Value3,
+}
+</code></pre></section>
+<section id="tabpanel_yJwxVkLaiK_code-cpp" role="tabpanel" data-tab="code-cpp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cpp">// Basic enum serialized as string.
+API_ENUM(Attributes=&quot;EnumString&quot;)
+enum class TestEnumString
+{
+    // Value 1
+    Value1,
+    // Value 2
+    Value2,
+    // Value 3
+    Value3,
+};
+</code></pre></section>
+</div>
 <h2 id="serialization-callbacks">Serialization callbacks</h2>
 <p>Flax supports serialization callback methods. A callback can be used to manipulate an object before and/or after its serialization and deserialization by the serializer.</p>
 <ul>
@@ -121,6 +169,16 @@
 <li><code>OnDeserialized</code></li>
 </ul>
 <p>Example:</p>
+<div class="tabGroup" id="tabgroup_yJwxVkLaiK-1">
+<ul role="tablist">
+<li role="presentation">
+<a href="#tabpanel_yJwxVkLaiK-1_code-csharp" role="tab" aria-controls="tabpanel_yJwxVkLaiK-1_code-csharp" data-tab="code-csharp" tabindex="0" aria-selected="true">C#</a>
+</li>
+<li role="presentation">
+<a href="#tabpanel_yJwxVkLaiK-1_code-cpp" role="tab" aria-controls="tabpanel_yJwxVkLaiK-1_code-cpp" data-tab="code-cpp" tabindex="-1">C++</a>
+</li>
+</ul>
+<section id="tabpanel_yJwxVkLaiK-1_code-csharp" role="tabpanel" data-tab="code-csharp">
 <pre><code class="lang-cs">using System.Runtime.Serialization;
 
 public class MyScript : Script
@@ -149,7 +207,41 @@ public class MyScript : Script
         Debug.Log(&quot;OnDeserialized&quot;);
     }
 }
-</code></pre><h2 id="native-c-serialization">Native C++ serialization</h2>
+</code></pre></section>
+<section id="tabpanel_yJwxVkLaiK-1_code-cpp" role="tabpanel" data-tab="code-cpp" aria-hidden="true" hidden="hidden">
+<pre><code class="lang-cpp">#include &quot;Engine/Serialization/ISerializeModifier.h&quot;
+
+API_CLASS() class GAME_API MyScript : public Script
+{
+    API_AUTO_SERIALIZATION();
+    DECLARE_SCENE_OBJECT(MyScript);
+
+public:
+    API_FUNCTION(Attributes=&quot;OnSerializing&quot;, Hidden)
+    void OnSerializing(const CallbackContext&amp; context)
+    {
+    }
+
+    API_FUNCTION(Attributes=&quot;OnSerialized&quot;, Hidden)
+    void OnSerialized(const CallbackContext&amp; context)
+    {
+    }
+
+    API_FUNCTION(Attributes=&quot;OnDeserializing&quot;, Hidden)
+    void OnDeserializing(const CallbackContext&amp; context)
+    {
+        // &#39;context.Modifier-&gt;EngineBuild&#39; holds engine version of saved data
+    }
+
+    API_FUNCTION(Attributes=&quot;OnDeserialized&quot;, Hidden)
+    void OnDeserialized(const CallbackContext&amp; context)
+    {
+        // &#39;context.Modifier-&gt;EngineBuild&#39; holds engine version of saved data
+    }
+};
+</code></pre></section>
+</div>
+<h2 id="native-c-serialization">Native C++ serialization</h2>
 <p>To learn about C++ objects serialization see related documentation <a href="../cpp/serialization.html">here</a>.</p>
 </article>
           </div>
@@ -159,7 +251,7 @@ public class MyScript : Script
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/scripting/serialization/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/scripting/serialization/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -179,7 +271,7 @@ public class MyScript : Script
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

@@ -106,8 +106,11 @@
   </div>
   
   <div class="inheritedMembers">
-    <h5 id="inheritedMembers-GPUDeviceDX" data-uid="GPUDevice._drawGpuEventIndex"><a href="#collapsible-inheritedMembers-GPUDeviceDX" class="expander collapsed" data-toggle="collapse">Inherited Members</a></h5>
+    <h5 id="inheritedMembers-GPUDeviceDX" data-uid="GPUDevice._debugLayer"><a href="#collapsible-inheritedMembers-GPUDeviceDX" class="expander collapsed" data-toggle="collapse">Inherited Members</a></h5>
   <div id="collapsible-inheritedMembers-GPUDeviceDX" class="collapse">
+    <div>
+      <a class="xref" href="GPUDevice.html#GPUDevice__debugLayer">GPUDevice::_debugLayer</a>
+    </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice__drawGpuEventIndex">GPUDevice::_drawGpuEventIndex</a>
     </div>
@@ -122,6 +125,9 @@
     </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice__isRendering">GPUDevice::_isRendering</a>
+    </div>
+    <div>
+      <a class="xref" href="GPUDevice.html#GPUDevice__lastVSyncTask">GPUDevice::_lastVSyncTask</a>
     </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice__rendererType">GPUDevice::_rendererType</a>
@@ -298,10 +304,16 @@
       <a class="xref" href="ScriptingObject.html#ScriptingObject_GetManagedInstance__">ScriptingObject::GetManagedInstance()</a>
     </div>
     <div>
+      <a class="xref" href="GPUDevice.html#GPUDevice_GetMemoryStats__">GPUDevice::GetMemoryStats()</a>
+    </div>
+    <div>
       <a class="xref" href="GPUDevice.html#GPUDevice_GetMemoryUsage__">GPUDevice::GetMemoryUsage()</a>
     </div>
     <div>
       <a class="xref" href="GPUDevice.html#GPUDevice_GetNativePtr__">GPUDevice::GetNativePtr()</a>
+    </div>
+    <div>
+      <a class="xref" href="GPUDevice.html#GPUDevice_GetNativeQueue__">GPUDevice::GetNativeQueue()</a>
     </div>
     <div>
       <a class="xref" href="ScriptingObject.html#ScriptingObject_GetOrCreateManagedInstance__">ScriptingObject::GetOrCreateManagedInstance()</a>
@@ -371,6 +383,9 @@
     </div>
     <div>
       <a class="xref" href="ScriptingObject.html#ScriptingObject_NewObject__">ScriptingObject::NewObject()</a>
+    </div>
+    <div>
+      <a class="xref" href="GPUDevice.html#GPUDevice_OnCrash__">GPUDevice::OnCrash()</a>
     </div>
     <div>
       <a class="xref" href="ScriptingObject.html#ScriptingObject_OnDeleteObject__">ScriptingObject::OnDeleteObject()</a>
@@ -625,7 +640,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX_Dispose__.md&amp;value=---%0Auid%3A%20GPUDeviceDX.Dispose()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L140" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L95" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX_Dispose_" data-uid="GPUDeviceDX.Dispose*"></a>
@@ -661,7 +676,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX_GetAdapter__.md&amp;value=---%0Auid%3A%20GPUDeviceDX.GetAdapter()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L96" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L53" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX_GetAdapter_" data-uid="GPUDeviceDX.GetAdapter*"></a>
@@ -703,116 +718,10 @@
   
   <span class="small pull-right mobile-hide">
     <span class="divider"> </span>
-    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX_getRendererType_GPUAdapterDX___.md&amp;value=---%0Auid%3A%20GPUDeviceDX.getRendererType(GPUAdapterDX%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L52" title="View Source"><i class="fa fa-code"></i></a>
-  </span>
-  
-  <a id="GPUDeviceDX_getRendererType_" data-uid="GPUDeviceDX.getRendererType*"></a>
-  
-  <h4 id="GPUDeviceDX_getRendererType_GPUAdapterDX___" data-uid="GPUDeviceDX.getRendererType(GPUAdapterDX *)"><a href="#collapsible-GPUDeviceDX_getRendererType_GPUAdapterDX___" class="expander" data-toggle="collapse">getRendererType(GPUAdapterDX* adapter)</a></h4>
-  
-  <div id="collapsible-GPUDeviceDX_getRendererType_GPUAdapterDX___" class="collapse in">
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-
-  <div class="codewrapper">
-    <pre><code class="lang-cpp hljs">protected static RendererType getRendererType(GPUAdapterDX* adapter)</code></pre>
-  </div>
-
-  <h5 class="parameters">Parameters</h5>
-  <table>
-    <tr>
-      <td>
-        <span class="pull-right"><a class="xref" href="GPUAdapterDX.html">GPUAdapterDX</a></span>
-        <span class="parametername">adapter</span>
-        <p>
-      </td>
-    </tr>
-  </table>
-  
-  <h5 class="returns">Returns</h5>
-  <table>
-    <tr>
-      <td>
-        <a class="xref" href="RendererType.html">RendererType</a>
-        <p>
-      </td>
-    </tr>
-  </table>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  </div>
-  
-  <span class="small pull-right mobile-hide">
-    <span class="divider"> </span>
-    <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX_getShaderProfile_GPUAdapterDX___.md&amp;value=---%0Auid%3A%20GPUDeviceDX.getShaderProfile(GPUAdapterDX%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
-  </span>
-  <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L73" title="View Source"><i class="fa fa-code"></i></a>
-  </span>
-  
-  <a id="GPUDeviceDX_getShaderProfile_" data-uid="GPUDeviceDX.getShaderProfile*"></a>
-  
-  <h4 id="GPUDeviceDX_getShaderProfile_GPUAdapterDX___" data-uid="GPUDeviceDX.getShaderProfile(GPUAdapterDX *)"><a href="#collapsible-GPUDeviceDX_getShaderProfile_GPUAdapterDX___" class="expander" data-toggle="collapse">getShaderProfile(GPUAdapterDX* adapter)</a></h4>
-  
-  <div id="collapsible-GPUDeviceDX_getShaderProfile_GPUAdapterDX___" class="collapse in">
-  <div class="markdown level1 summary"></div>
-  <div class="markdown level1 conceptual"></div>
-  <h5 class="decalaration">Declaration</h5>
-
-  <div class="codewrapper">
-    <pre><code class="lang-cpp hljs">protected static ShaderProfile getShaderProfile(GPUAdapterDX* adapter)</code></pre>
-  </div>
-
-  <h5 class="parameters">Parameters</h5>
-  <table>
-    <tr>
-      <td>
-        <span class="pull-right"><a class="xref" href="GPUAdapterDX.html">GPUAdapterDX</a></span>
-        <span class="parametername">adapter</span>
-        <p>
-      </td>
-    </tr>
-  </table>
-  
-  <h5 class="returns">Returns</h5>
-  <table>
-    <tr>
-      <td>
-        <a class="xref" href="ShaderProfile.html">ShaderProfile</a>
-        <p>
-      </td>
-    </tr>
-  </table>
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  </div>
-  
-  <span class="small pull-right mobile-hide">
-    <span class="divider"> </span>
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX_Init__.md&amp;value=---%0Auid%3A%20GPUDeviceDX.Init()%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L104" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L60" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX_Init_" data-uid="GPUDeviceDX.Init*"></a>
@@ -857,7 +766,7 @@
     <a href="https://github.com/FlaxEngine/FlaxEngine/new/master/apiSpec/new?filename=GPUDeviceDX_UpdateOutputs_IDXGIAdapter___.md&amp;value=---%0Auid%3A%20GPUDeviceDX.UpdateOutputs(IDXGIAdapter%20*)%0Asummary%3A%20'*You%20can%20override%20summary%20for%20the%20API%20here%20using%20*MARKDOWN*%20syntax'%0A---%0A%0A*Please%20type%20below%20more%20information%20about%20this%20API%3A*%0A%0A" title="Improve this Doc"><i class="fa fa-pencil"></i></a>
   </span>
   <span class="small pull-right mobile-hide">
-    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L50" title="View Source"><i class="fa fa-code"></i></a>
+    <a href="https://github.com/FlaxEngine/FlaxEngine/blob/master/Source/Engine/GraphicsDevice/DirectX/GPUDeviceDX.h/#L49" title="View Source"><i class="fa fa-code"></i></a>
   </span>
   
   <a id="GPUDeviceDX_UpdateOutputs_" data-uid="GPUDeviceDX.UpdateOutputs*"></a>
@@ -928,7 +837,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

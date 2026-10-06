@@ -145,7 +145,7 @@
       <tr>
         <td>
           <p><a class="xref" href="RenderList.html">RenderList</a></p>
-          <p><p>Rendering cache container object for the draw calls collecting, sorting and executing. </p></p>
+          <p><p>Rendering cache container object for the draw calls collecting, sorting and executing. Reusable between frames or drawing tasks. </p></p>
         </td>
       </tr>
       <tr>
@@ -198,6 +198,12 @@
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="OcclusionCullingItems.html">OcclusionCullingItems</a></p>
+          <p><p>Utility for occlusion culling implementations to manage stable CullingId for objects with state tracking (over multiple frames). </p></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="MultiScaler.html">MultiScaler</a></p>
           <p><p>Scales an input texture to an output texture (down or up, depending on the relative size between input and output). Can perform image blurring. </p></p>
         </td>
@@ -240,6 +246,12 @@
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="IOcclusionCulling.html">IOcclusionCulling</a></p>
+          <p><p>Interface for occlusion querying and culling systems. Performs visibility checks for the scene objects (incl. meshes and lights). Implementations can use hardware occlusion queries, software rasterization, Hi-Z tests, or any other method to determine if an object is visible in the current view frustum and not occluded by other geometry. </p><p>Can be implemented only in the native code (C++) but also used in scripting for custom objects culling.</p></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="IFogRenderer.html">IFogRenderer</a></p>
           <p><p>Interface for objects that can render custom fog/atmosphere </p></p>
         </td>
@@ -252,8 +264,20 @@
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="HZBOcclusionCulling.html">HZBOcclusionCulling</a></p>
+          <p><p>Occlusion culling system based on Hierarchical Z-Buffer visibility test with a readback. It builds a mipmap chain from the depth buffer and runs a compute shader to test object bounding boxes against it to skip rendering unseen geometry. Results are readback with a few frames latency (objects can pop in fast motion). </p></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="HistogramPass.html">HistogramPass</a></p>
           <p><p>Luminance histogram rendering pass. Uses compute shaders. </p></p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p><a class="xref" href="HardwareOcclusionCulling.html">HardwareOcclusionCulling</a></p>
+          <p><p>Occlusion culling system based on hardware occlusion queries. Uses GPU query to determine if the object is visible (not occluded by other geometry) and can be drawn. Results are readback with a few frames latency (objects can pop in fast motion). </p></p>
         </td>
       </tr>
       <tr>
@@ -436,7 +460,7 @@
       </tr>
       <tr>
         <td>
-          <p><a class="xref" href="GeometryDrawStateData.html">GeometryDrawStateData</a></p>
+          <p><a class="xref" href="GeometryDrawState.html">GeometryDrawState</a></p>
           <p><p>Data container for meshes and skinned meshes rendering with minimal state caching. Used to update previous world transformation matrix for motion vectors pass and handle LOD transitions blending. </p></p>
         </td>
       </tr>
@@ -506,7 +530,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

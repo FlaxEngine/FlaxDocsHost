@@ -284,7 +284,13 @@
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_LookingAt_FlaxEngine_Vector3_">Actor.LookingAt(Vector3)</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_GetLookAtDirection_FlaxEngine_Vector3_">Actor.GetLookAtDirection(Vector3)</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_LookingAt_FlaxEngine_Vector3_FlaxEngine_Vector3_">Actor.LookingAt(Vector3, Vector3)</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_GetLookAtDirection_FlaxEngine_Vector3_FlaxEngine_Vector3_">Actor.GetLookAtDirection(Vector3, Vector3)</a>
     </div>
     <div>
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_ToBytes_FlaxEngine_Actor___">Actor.ToBytes(Actor[])</a>
@@ -440,16 +446,31 @@
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_Sphere">Actor.Sphere</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_BoundingSphere">Actor.BoundingSphere</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_Box">Actor.Box</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_BoundingBox">Actor.BoundingBox</a>
     </div>
     <div>
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_BoxWithChildren">Actor.BoxWithChildren</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_BoundingBoxWithChildren">Actor.BoundingBoxWithChildren</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_EditorBox">Actor.EditorBox</a>
     </div>
     <div>
+      <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_EditorBoundingBox">Actor.EditorBoundingBox</a>
+    </div>
+    <div>
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_EditorBoxChildren">Actor.EditorBoxChildren</a>
+    </div>
+    <div>
+      <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_EditorBoundingBoxWithChildren">Actor.EditorBoundingBoxWithChildren</a>
     </div>
     <div>
       <a class="xref" href="FlaxEngine.Actor.html#FlaxEngine_Actor_HasContentLoaded">Actor.HasContentLoaded</a>
@@ -782,6 +803,47 @@ public float Cascade4Spacing { get; set; }</code></pre>
   </div>
   
   
+  <a id="FlaxEngine_DirectionalLight_CascadeBlendSize_" data-uid="FlaxEngine.DirectionalLight.CascadeBlendSize*"></a>
+  
+  <h4 id="FlaxEngine_DirectionalLight_CascadeBlendSize" data-uid="FlaxEngine.DirectionalLight.CascadeBlendSize"><a href="#collapsible-FlaxEngine_DirectionalLight_CascadeBlendSize" class="expander" data-toggle="collapse">CascadeBlendSize</a></h4>
+  
+  <div id="collapsible-FlaxEngine_DirectionalLight_CascadeBlendSize" class="collapse in">
+  <div class="markdown level1 summary"><p>Percentage of the cascade distance over which cascades will blend together. This helps to hide the transition between cascades.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(70)]
+[EditorDisplay(&quot;Shadow&quot;, &quot;Cascade Blend Distance&quot;)]
+[Limit(0F, 1F, 1F)]
+[Unmanaged]
+public float CascadeBlendSize { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Single</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_DirectionalLight_CascadeCount_" data-uid="FlaxEngine.DirectionalLight.CascadeCount*"></a>
   
   <h4 id="FlaxEngine_DirectionalLight_CascadeCount" data-uid="FlaxEngine.DirectionalLight.CascadeCount"><a href="#collapsible-FlaxEngine_DirectionalLight_CascadeCount" class="expander" data-toggle="collapse">CascadeCount</a></h4>
@@ -862,6 +924,48 @@ public PartitionMode PartitionMode { get; set; }</code></pre>
   
   </div>
   
+  
+  <a id="FlaxEngine_DirectionalLight_SourceAngle_" data-uid="FlaxEngine.DirectionalLight.SourceAngle*"></a>
+  
+  <h4 id="FlaxEngine_DirectionalLight_SourceAngle" data-uid="FlaxEngine.DirectionalLight.SourceAngle"><a href="#collapsible-FlaxEngine_DirectionalLight_SourceAngle" class="expander" data-toggle="collapse">SourceAngle</a></h4>
+  
+  <div id="collapsible-FlaxEngine_DirectionalLight_SourceAngle" class="collapse in">
+  <div class="markdown level1 summary"><p>Light source angle (in degrees) that defines its angular diameter. Higher values produce softer shadows. The default value is 0.5357 degrees, which is the angular diameter of the Sun as seen from Earth. Set this to 0 to produce hard shadows with sharp edges.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(41)]
+[EditorDisplay(&quot;Light&quot;, null)]
+[Limit(0F, 4F, 0.001F)]
+[ValueCategory]
+[Unmanaged]
+public float SourceAngle { get; set; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Single</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
       <a class="xref" href="FlaxEditor.Utilities.Extensions.html#FlaxEditor_Utilities_Extensions_ReflectiveCompare__1___0___0_">Extensions.ReflectiveCompare&lt;T&gt;(T, T)</a>
@@ -898,7 +1002,7 @@ public PartitionMode PartitionMode { get; set; }</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

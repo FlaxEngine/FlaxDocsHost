@@ -94,6 +94,8 @@
 <p>Flax supports graphics programming via C++ and/or C# API that wraps the underlaying graphics beckend API with a thin abstraction layer. By using single API game and engine code can perform rendering and support multiple platforms such as DirectX, Vulkan and more. The API is <strong>low-level and object-oriented</strong>, as it contains most common types such as <em>GPUDevice</em>, <em>GPUContext</em>, <em>GPUTexture</em>, <em>GPUBuffer</em>, <em>GPUShader</em>, <em>GPUPipelineState</em>, etc.</p>
 <p>GPU pipeline uses <strong>slot-based binding model</strong> which is explicit and has low-overhead characteristic. When performing drawing or compute work dispatching the GPU resources such as textures and buffers are binded using resource views to the explicit pipeline slots - SRV/UAV/CB. The binding slots are global to all shader stages (vertex, pixel, compute, etc.) so texture view assigned to Shader Resource View slot can be used in binded pipeline state vertex/pixel/compute shaders. The engine implements shaders reflections and optimizes the direct stages binding under the hood.</p>
 <p>To learn more about graphics programming in Flax see related <a href="graphics-api.html">documentation here</a>.</p>
+<h3 id="gpu-debug-layer">GPU Debug Layer</h3>
+<p>Graphics backends (D3D11, D3D12, Vulkan, etc.) implement debugging and validation layers that can be enabled in <code>Development</code> or <code>Debug</code> builds to provide more information about rendering correctness. They can be enabled via  <code>-gpudebug</code> command line (expect performance overhead varying across devices and platforms).</p>
 <h2 id="shading-language">Shading language</h2>
 <p>Flax uses <strong>HLSL</strong> as a shading language as it&#39;s very popular in the industry and supports all major graphics rendering features. Additionally, engine will automatically compile HLSL shaders into target platform such as Vulkan or PS4 with full runtime support.
 To learn about HLSL syntax see <a href="https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-reference">Reference for HLSL</a> and <a href="https://docs.microsoft.com/en-us/windows/win32/direct3dhlsl/dx-graphics-hlsl-pguide">Programming guide for HLSL</a>.</p>
@@ -224,7 +226,7 @@ That’s why we use macros <em>META_PERMUTATION_2</em>. Then we can simply compi
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/shaders/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/shaders/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -244,7 +246,7 @@ That’s why we use macros <em>META_PERMUTATION_2</em>. Then we can simply compi
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

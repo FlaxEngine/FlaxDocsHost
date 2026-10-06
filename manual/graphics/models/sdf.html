@@ -139,6 +139,15 @@
 <p>Global SDF is used by <a href="../lighting/gi/realtime.html">Realtime Global Illumination</a> but can be accessed in Particles, Materials and Shaders. If you plan to use it in Content items, then check <strong>Enable Global SDF</strong> in the Graphics Settings. If checked, Global SDF rendering is enabled (before scene rendering). You can control its Quality just like other Graphics quality settings.</p>
 <p>You can preview the Global SDF in every Editor viewport (both scene and model editors) with <strong>View -&gt; Debug View -&gt; Global SDF</strong>.</p>
 <p>Every object (model, terrain, foliage) can control whether it&#39;s visible in Global SDF by using <code>DrawPass.GlobalSDF</code>.</p>
+<h4 id="global-sdf-overdraw">Global SDF Overdraw</h4>
+<p><img src="media/global-sdf-perf-debug-mode.png" alt="Global SDF Overdraw Debug View Mode"></p>
+<p>Use <code>Debug View -&gt; Optimization -&gt; Global SDF Overdraw</code> mode to inspect scene complexity. Areas with red color are made of more objects that affect Global SDF chunks rasterization performance. Final overdraw complexity is calculated based on:</p>
+<ul>
+<li>amount of objects,</li>
+<li>amount of rasterization dispatches (each for separate layer of models or terrain patches),</li>
+<li>use of dynamic objects.</li>
+</ul>
+<p>Chunks without dynamic objects are rasterized only when needed, while chunks with dynamic objects perform frequent SDF updates that affect performance. Also, using more than <code>28</code> ovbjects per chunk enforces additional layered rasterization passes which use more bandwitch. Global SDF uses cascades and rejects too small objects from drawing into cascades based on cascade voxel size which greatly improve scalability.</p>
 <h3 id="global-sdf-in-content">Global SDF in Content</h3>
 <h4 id="gpu-graph-nodes">GPU Graph Nodes</h4>
 <p><img src="media/global-sdf-material.png" alt="Sampling Global SDF in Material"></p>
@@ -160,7 +169,7 @@
 <h4 id="shaders">Shaders</h4>
 <p>Global SDF can be sampled in custom shaders by using a utility header with constant buffer data and textures bound to GPU Context. Example:</p>
 <pre><code class="lang-hlsl">// Include Global SDF utility
-#include &quot;./Flax/GlobalSignDistanceField.hlsl&quot;
+#include &quot;./Flax/Utils/GlobalSignDistanceField.hlsl&quot;
 
 META_CB_BEGIN(0, Data)
 //..constants..
@@ -246,6 +255,7 @@ void Render()
 <li>If a model is used on levels with very large or very small scales (eg. <em>1000</em> or <em>0.0001</em>) then apply this scale to the import transform or adjust the SDF resolution scale on the asset to have similar SDF quality.</li>
 <li>Use Global SDF debug view to analyze the SDF scene (it should roughly match the actual scene geometry - that&#39;s what the GI algorithm sees).</li>
 <li>Use <code>StaticFlags</code> for static objects so Global SDF can optimize rasterization of static scene.</li>
+<li>Use <code>Global SDF Overdraw</code> debug view mode to inspect scene complexity. Areas with red color are made of more objects that affect Global SDF chunks rasterization performance.</li>
 </ul>
 </article>
           </div>
@@ -255,7 +265,7 @@ void Render()
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/graphics/models/sdf.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/graphics/models/sdf.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -275,7 +285,7 @@ void Render()
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

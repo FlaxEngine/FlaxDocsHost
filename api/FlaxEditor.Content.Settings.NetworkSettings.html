@@ -229,6 +229,162 @@ public int MaxClients</code></pre>
   
   
   
+  <h4 id="FlaxEditor_Content_Settings_NetworkSettings_MaxMessagesPerUpdate" data-uid="FlaxEditor.Content.Settings.NetworkSettings.MaxMessagesPerUpdate"><a href="#collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxMessagesPerUpdate" class="expander" data-toggle="collapse">MaxMessagesPerUpdate</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxMessagesPerUpdate" class="collapse in">
+  <div class="markdown level1 summary"><p>Limit for network manager messages amount to process within a single update. Prevents flooding the network system with too many messages and causing performance issues. Use 0 to process all messages.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(2000)]
+[EditorDisplay(&quot;Security Limits&quot;, null)]
+[Limit(0F, 3.40282347E+38F, 1F)]
+public int MaxMessagesPerUpdate</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Int32</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEditor_Content_Settings_NetworkSettings_MaxMessagesPerUpdatePerClient" data-uid="FlaxEditor.Content.Settings.NetworkSettings.MaxMessagesPerUpdatePerClient"><a href="#collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxMessagesPerUpdatePerClient" class="expander" data-toggle="collapse">MaxMessagesPerUpdatePerClient</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxMessagesPerUpdatePerClient" class="collapse in">
+  <div class="markdown level1 summary"><p>Limit for network manager messages amount to process within a single update by a single client. Prevents flooding the network system with too many messages and causing performance issues. Use 0 to process all messages.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(2005)]
+[EditorDisplay(&quot;Security Limits&quot;, null)]
+[Limit(0F, 3.40282347E+38F, 1F)]
+public int MaxMessagesPerUpdatePerClient</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Int32</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEditor_Content_Settings_NetworkSettings_MaxSyncParts" data-uid="FlaxEditor.Content.Settings.NetworkSettings.MaxSyncParts"><a href="#collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxSyncParts" class="expander" data-toggle="collapse">MaxSyncParts</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxSyncParts" class="collapse in">
+  <div class="markdown level1 summary"><p>Limit for network replication partial messages in-flight. Used to reduce object RPC/Replication/Spawn partial chunks that need multiple messages in order to process (due to large data size). Use 0 to disable this feature.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(2005)]
+[EditorDisplay(&quot;Security Limits&quot;, null)]
+[Limit(0F, 30F, 1F)]
+public int MaxSyncParts</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Int32</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
+  <h4 id="FlaxEditor_Content_Settings_NetworkSettings_MaxSyncPartTTL" data-uid="FlaxEditor.Content.Settings.NetworkSettings.MaxSyncPartTTL"><a href="#collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxSyncPartTTL" class="expander" data-toggle="collapse">MaxSyncPartTTL</a></h4>
+  
+  <div id="collapsible-FlaxEditor_Content_Settings_NetworkSettings_MaxSyncPartTTL" class="collapse in">
+  <div class="markdown level1 summary"><p>Limit for network replication partial messages, within which all parts should arrive (in seconds). Used to limiting amount of in-flight parts or reject lost parts of object RPC/Replication/Spawn partial chunks. Use 0 to disable this feature.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[EditorOrder(2005)]
+[EditorDisplay(&quot;Security Limits&quot;, null)]
+[Limit(0F, 30F, 1F)]
+public float MaxSyncPartTTL</code></pre>
+  </div>
+
+  
+  
+  
+  <h5 class="fieldValue">Field Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Single</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  
   <h4 id="FlaxEditor_Content_Settings_NetworkSettings_NetworkDriver" data-uid="FlaxEditor.Content.Settings.NetworkSettings.NetworkDriver"><a href="#collapsible-FlaxEditor_Content_Settings_NetworkSettings_NetworkDriver" class="expander" data-toggle="collapse">NetworkDriver</a></h4>
   
   <div id="collapsible-FlaxEditor_Content_Settings_NetworkSettings_NetworkDriver" class="collapse in">
@@ -418,7 +574,7 @@ public uint ProtocolVersion</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

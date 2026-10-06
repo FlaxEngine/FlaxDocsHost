@@ -376,6 +376,44 @@ public static FontAsset[] FallbackFonts { get; set; }</code></pre>
   </div>
   
   
+  <a id="FlaxEngine_Font_GlobalScale_" data-uid="FlaxEngine.Font.GlobalScale*"></a>
+  
+  <h4 id="FlaxEngine_Font_GlobalScale" data-uid="FlaxEngine.Font.GlobalScale"><a href="#collapsible-FlaxEngine_Font_GlobalScale" class="expander" data-toggle="collapse">GlobalScale</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Font_GlobalScale" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets the global font scaling factor used to rasterize font glyphs at higher resolutions (eg. for high-DPI displays or UI scaling).</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+public static float GlobalScale { get; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="xref">System.Single</span>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_Font_Height_" data-uid="FlaxEngine.Font.Height*"></a>
   
   <h4 id="FlaxEngine_Font_Height" data-uid="FlaxEngine.Font.Height"><a href="#collapsible-FlaxEngine_Font_Height" class="expander" data-toggle="collapse">Height</a></h4>
@@ -1123,7 +1161,7 @@ public int HitTestText(string text, ref TextRange textRange, Float2 location, re
   <h4 id="FlaxEngine_Font_Invalidate" data-uid="FlaxEngine.Font.Invalidate"><a href="#collapsible-FlaxEngine_Font_Invalidate" class="expander" data-toggle="collapse">Invalidate()</a></h4>
   
   <div id="collapsible-FlaxEngine_Font_Invalidate" class="collapse in">
-  <div class="markdown level1 summary"><p>Invalidates all cached dynamic font atlases using this font. Can be used to reload font characters after changing font asset options.</p>
+  <div class="markdown level1 summary"><p>Refresh cached metrics and invalidates all cached characters (in atlases). Can be used after changing font asset options.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -1610,6 +1648,47 @@ public FontLineCache[] ProcessText(string text, ref TextRange textRange, ref Tex
   
   </div>
   
+  
+  <a id="FlaxEngine_Font_SetGlobalScale_" data-uid="FlaxEngine.Font.SetGlobalScale*"></a>
+  
+  <h4 id="FlaxEngine_Font_SetGlobalScale_System_Single_" data-uid="FlaxEngine.Font.SetGlobalScale(System.Single)"><a href="#collapsible-FlaxEngine_Font_SetGlobalScale_System_Single_" class="expander" data-toggle="collapse">SetGlobalScale(Single)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_Font_SetGlobalScale_System_Single_" class="collapse in">
+  <div class="markdown level1 summary"><p>Sets the global font scaling factor used to rasterize font glyphs at higher resolutions (eg. for high-DPI displays or UI scaling).
+Calling this rebuilds the cached glyphs and metrics of every loaded font so text rendered afterwards stays crisp at the new scale.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[Unmanaged]
+public static void SetGlobalScale(float scale)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Single</span></span>
+        <span class="parametername">scale</span>
+        <p><p>The new font scale (must be greater than 0).</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
       <a class="xref" href="FlaxEditor.Utilities.Extensions.html#FlaxEditor_Utilities_Extensions_ReflectiveCompare__1___0___0_">Extensions.ReflectiveCompare&lt;T&gt;(T, T)</a>
@@ -1646,7 +1725,7 @@ public FontLineCache[] ProcessText(string text, ref TextRange textRange, ref Tex
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

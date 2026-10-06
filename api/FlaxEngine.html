@@ -1384,6 +1384,13 @@ It also allows you to constrain limits to only specific axes or completely lock 
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.EnumStringAttribute.html">EnumStringAttribute</a></p>
+          <p><p>Changes enum serialization to use string names instead of integer values. This makes saved data resilient to enum reordering or changes in values (but not to renaming enums). Deserialization accepts both string names and integer values for backward compatibility.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.EnvironmentProbe.html">EnvironmentProbe</a></p>
           <p><p>Environment Probe can capture space around the objects to provide reflections.</p>
 </p>
@@ -1792,6 +1799,13 @@ all partial-precision numbers are positive.
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.GPUMemoryStats.html">GPUMemoryStats</a></p>
+          <p><p>Contains information about current GPU memory usage and budget.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.GPUPipelineState.html">GPUPipelineState</a></p>
           <p><p>Describes full graphics pipeline state within single object.</p>
 </p>
@@ -1925,6 +1939,20 @@ all partial-precision numbers are positive.
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.Graphics.GI.html">Graphics.GI</a></p>
+          <p><p>Global Illumination rendering configuration and API.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p><a class="xref" href="FlaxEngine.Graphics.MotionVectors.html">Graphics.MotionVectors</a></p>
+          <p><p>Motion Vectors rendering configuration.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.Graphics.PostProcessing.html">Graphics.PostProcessing</a></p>
           <p><p>Post Processing effects rendering configuration.</p>
 </p>
@@ -1974,6 +2002,15 @@ all partial-precision numbers are positive.
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.HardwareOcclusionCulling.html">HardwareOcclusionCulling</a></p>
+          <p><p>Occlusion culling system based on hardware occlusion queries.
+Uses GPU query to determine if the object is visible (not occluded by other geometry) and can be drawn.
+Results are readback with a few frames latency (objects can pop in fast motion).</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.HeaderAttribute.html">HeaderAttribute</a></p>
           <p><p>Inserts a header control with a custom text into the editor layout.</p>
 </p>
@@ -2016,8 +2053,24 @@ all partial-precision numbers are positive.
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.HZBOcclusionCulling.html">HZBOcclusionCulling</a></p>
+          <p><p>Occlusion culling system based on Hierarchical Z-Buffer visibility test with a readback.
+It builds a mipmap chain from the depth buffer and runs a compute shader to test object bounding boxes against it to skip rendering unseen geometry.
+Results are readback with a few frames latency (objects can pop in fast motion).</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.IESProfile.html">IESProfile</a></p>
           <p><p>Contains IES profile texture used by the lights to simulate real life bulb light emission.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p><a class="xref" href="FlaxEngine.ImageFormat.html">ImageFormat</a></p>
+          <p><p>Enumeration of different image formats.</p>
 </p>
         </td>
       </tr>
@@ -2785,6 +2838,13 @@ which don&apos;t have any reason to be passing down the information otherwise.</
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.NetworkMessageFlags.html">NetworkMessageFlags</a></p>
+          <p><p>Message flags.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.NetworkProtocol.html">NetworkProtocol</a></p>
           <p><p>Network connection protocol type.</p>
 </p>
@@ -3226,6 +3286,13 @@ which don&apos;t have any reason to be passing down the information otherwise.</
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.ProfilerGPU.EventDelegate.html">ProfilerGPU.EventDelegate</a></p>
+          <p><p>Delegate for profiler event click callback. Can be used by external profiling tools integration inside Editor.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.ProfilerMemory.html">ProfilerMemory</a></p>
           <p><p>Provides memory allocations collecting utilities.</p>
 </p>
@@ -3365,6 +3432,13 @@ When used, the float or int will be shown as a slider in the editor instead of d
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.ReflectionsMode.html">ReflectionsMode</a></p>
+          <p><p>The reflections modes.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.ReflectionsTraceMode.html">ReflectionsTraceMode</a></p>
           <p><p>The screen space reflections modes.</p>
 </p>
@@ -3401,7 +3475,9 @@ When used, the float or int will be shown as a slider in the editor instead of d
       <tr>
         <td>
           <p><a class="xref" href="FlaxEngine.RenderContextBatch.html">RenderContextBatch</a></p>
-          <p><p>The high-level renderer context batch that encapsulates multiple rendering requests within a single task (eg. optimize main view scene rendering and shadow projections at once).</p>
+          <p><p>The high-level renderer context batch that encapsulates multiple rendering requests within a single task (eg. optimize main view scene rendering and shadow projections at once).
+Contains a set of context where the main (first) one is drawing the scene, while others are utility context for shadow maps (batched int oa single drawing process).
+All views share the same world origin.</p>
 </p>
         </td>
       </tr>
@@ -3429,7 +3505,7 @@ When used, the float or int will be shown as a slider in the editor instead of d
       <tr>
         <td>
           <p><a class="xref" href="FlaxEngine.RenderList.html">RenderList</a></p>
-          <p><p>Rendering cache container object for the draw calls collecting, sorting and executing.</p>
+          <p><p>Rendering cache container object for the draw calls collecting, sorting and executing. Reusable between frames or drawing tasks.</p>
 </p>
         </td>
       </tr>
@@ -3631,6 +3707,13 @@ When used, the float or int will be shown as a slider in the editor instead of d
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.ScriptingObjectInterfaceReference-1.html">ScriptingObjectInterfaceReference&lt;T&gt;</a></p>
+          <p><p>The scripting object reference with interface.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.SerializableScriptingObject.html">SerializableScriptingObject</a></p>
           <p><p>Base class for scripting objects that contain in-built serialization via ISerializable interface.</p>
 </p>
@@ -3727,6 +3810,13 @@ The <a class="xref" href="FlaxEngine.ShowInEditorAttribute.html">ShowInEditorAtt
           <p><a class="xref" href="FlaxEngine.SkinnedMesh.Vertex0.html">SkinnedMesh.Vertex0</a></p>
           <p><p>The Vertex Buffer 0 structure format.
 [Deprecated in v1.10]</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <p><a class="xref" href="FlaxEngine.SkinnedMeshBones.html">SkinnedMeshBones</a></p>
+          <p><p>Contains skeletal bones pose data for skinned mesh rendering.</p>
 </p>
         </td>
       </tr>
@@ -4566,6 +4656,14 @@ the limit is reached) the spring will pull the body back towards the limit using
       </tr>
       <tr>
         <td>
+          <p><a class="xref" href="FlaxEngine.IOcclusionCulling.html">IOcclusionCulling</a></p>
+          <p><p>Interface for occlusion querying and culling systems. Performs visibility checks for the scene objects (incl. meshes and lights).
+Implementations can use hardware occlusion queries, software rasterization, Hi-Z tests, or any other method to determine if an object is visible in the current view frustum and not occluded by other geometry.</p>
+</p>
+        </td>
+      </tr>
+      <tr>
+        <td>
           <p><a class="xref" href="FlaxEngine.ISerializable.html">ISerializable</a></p>
           <p><p>Interface for objects that can be serialized/deserialized to/from JSON format.</p>
 </p>
@@ -4597,7 +4695,7 @@ the limit is reached) the spring will pull the body back towards the limit using
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

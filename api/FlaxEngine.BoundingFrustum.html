@@ -849,7 +849,7 @@
   <h4 id="FlaxEngine_BoundingFrustum_Contains_FlaxEngine_Vector3__" data-uid="FlaxEngine.BoundingFrustum.Contains(FlaxEngine.Vector3@)"><a href="#collapsible-FlaxEngine_BoundingFrustum_Contains_FlaxEngine_Vector3__" class="expander" data-toggle="collapse">Contains(ref Vector3)</a></h4>
   
   <div id="collapsible-FlaxEngine_BoundingFrustum_Contains_FlaxEngine_Vector3__" class="collapse in">
-  <div class="markdown level1 summary"><p>Checks whether a point lay inside, intersects or lay outside the frustum.</p>
+  <div class="markdown level1 summary"><p>Checks whether a point lays inside, intersects or lays outside the frustum.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -1045,13 +1045,13 @@
   <h4 id="FlaxEngine_BoundingFrustum_FromCamera_FlaxEngine_Vector3_FlaxEngine_Vector3_FlaxEngine_Vector3_System_Single_System_Single_System_Single_System_Single_" data-uid="FlaxEngine.BoundingFrustum.FromCamera(FlaxEngine.Vector3,FlaxEngine.Vector3,FlaxEngine.Vector3,System.Single,System.Single,System.Single,System.Single)"><a href="#collapsible-FlaxEngine_BoundingFrustum_FromCamera_FlaxEngine_Vector3_FlaxEngine_Vector3_FlaxEngine_Vector3_System_Single_System_Single_System_Single_System_Single_" class="expander" data-toggle="collapse">FromCamera(Vector3, Vector3, Vector3, Single, Single, Single, Single)</a></h4>
   
   <div id="collapsible-FlaxEngine_BoundingFrustum_FromCamera_FlaxEngine_Vector3_FlaxEngine_Vector3_FlaxEngine_Vector3_System_Single_System_Single_System_Single_System_Single_" class="collapse in">
-  <div class="markdown level1 summary"><p>Creates a new frustum relaying on perspective camera parameters</p>
+  <div class="markdown level1 summary"><p>Creates a new frustum based on a perspective camera parameters.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
-    <pre><code class="lang-csharp hljs">public static BoundingFrustum FromCamera(Vector3 cameraPos, Vector3 lookDir, Vector3 upDir, float fov, float znear, float zfar, float aspect)</code></pre>
+    <pre><code class="lang-csharp hljs">public static BoundingFrustum FromCamera(Vector3 cameraPos, Vector3 lookDir, Vector3 upDir, float fov, float zNear, float zFar, float aspectRatio)</code></pre>
   </div>
 
   <h5 class="parameters">Parameters</h5>
@@ -1060,7 +1060,7 @@
       <td>
         <span class="pull-right"><a class="xref" href="FlaxEngine.Vector3.html">Vector3</a></span>
         <span class="parametername">cameraPos</span>
-        <p><p>The camera pos.</p>
+        <p><p>The camera position.</p>
 </p>
       </td>
     </tr>
@@ -1068,7 +1068,7 @@
       <td>
         <span class="pull-right"><a class="xref" href="FlaxEngine.Vector3.html">Vector3</a></span>
         <span class="parametername">lookDir</span>
-        <p><p>The look dir.</p>
+        <p><p>The look direction.</p>
 </p>
       </td>
     </tr>
@@ -1076,7 +1076,7 @@
       <td>
         <span class="pull-right"><a class="xref" href="FlaxEngine.Vector3.html">Vector3</a></span>
         <span class="parametername">upDir</span>
-        <p><p>Up dir.</p>
+        <p><p>Up direction.</p>
 </p>
       </td>
     </tr>
@@ -1084,31 +1084,31 @@
       <td>
         <span class="pull-right"><span class="xref">System.Single</span></span>
         <span class="parametername">fov</span>
-        <p><p>The fov.</p>
+        <p><p>The fov in radians.</p>
 </p>
       </td>
     </tr>
     <tr>
       <td>
         <span class="pull-right"><span class="xref">System.Single</span></span>
-        <span class="parametername">znear</span>
-        <p><p>The Z near.</p>
+        <span class="parametername">zNear</span>
+        <p><p>The Z near plane.</p>
 </p>
       </td>
     </tr>
     <tr>
       <td>
         <span class="pull-right"><span class="xref">System.Single</span></span>
-        <span class="parametername">zfar</span>
-        <p><p>The Z far.</p>
+        <span class="parametername">zFar</span>
+        <p><p>The Z far plane.</p>
 </p>
       </td>
     </tr>
     <tr>
       <td>
         <span class="pull-right"><span class="xref">System.Single</span></span>
-        <span class="parametername">aspect</span>
-        <p><p>The aspect.</p>
+        <span class="parametername">aspectRatio</span>
+        <p><p>The aspect ratio.</p>
 </p>
       </td>
     </tr>
@@ -1119,7 +1119,7 @@
     <tr>
       <td>
         <a class="xref" href="FlaxEngine.BoundingFrustum.html">BoundingFrustum</a>
-        <p><p>The bounding frustum calculated from perspective camera</p>
+        <p><p>The bounding frustum calculated from the perspective camera</p>
 </p>
       </td>
     </tr>
@@ -1142,14 +1142,15 @@
   <h4 id="FlaxEngine_BoundingFrustum_GetCorners" data-uid="FlaxEngine.BoundingFrustum.GetCorners"><a href="#collapsible-FlaxEngine_BoundingFrustum_GetCorners" class="expander" data-toggle="collapse">GetCorners()</a></h4>
   
   <div id="collapsible-FlaxEngine_BoundingFrustum_GetCorners" class="collapse in">
-  <div class="markdown level1 summary"><p>Returns the 8 corners of the frustum, element0 is Near1 (near right down corner)
-, element1 is Near2 (near right top corner)
-, element2 is Near3 (near Left top corner)
-, element3 is Near4 (near Left down corner)
-, element4 is Far1 (far right down corner)
-, element5 is Far2 (far right top corner)
-, element6 is Far3 (far left top corner)
-, element7 is Far4 (far left down corner)</p>
+  <div class="markdown level1 summary"><p>Returns the 8 corners of the frustum:
+<p>[0] is Near1 (Near right down corner)</p>
+<p>[1] is Near2 (Near right top corner)</p>
+<p>[2] is Near3 (Near left top corner)</p>
+<p>[3] is Near4 (Near left down corner)</p>
+<p>[4] is Far1 (Far right down corner)</p>
+<p>[5] is Far2 (Far right top corner)</p>
+<p>[6] is Far3 (Far left top corner)</p>
+<p>[7] is Far4 (Far left down corner)</p></p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -1187,14 +1188,15 @@
   <h4 id="FlaxEngine_BoundingFrustum_GetCorners_FlaxEngine_Vector3___" data-uid="FlaxEngine.BoundingFrustum.GetCorners(FlaxEngine.Vector3[])"><a href="#collapsible-FlaxEngine_BoundingFrustum_GetCorners_FlaxEngine_Vector3___" class="expander" data-toggle="collapse">GetCorners(Vector3[])</a></h4>
   
   <div id="collapsible-FlaxEngine_BoundingFrustum_GetCorners_FlaxEngine_Vector3___" class="collapse in">
-  <div class="markdown level1 summary"><p>Returns the 8 corners of the frustum, element0 is Near1 (near right down corner)
-, element1 is Near2 (near right top corner)
-, element2 is Near3 (near Left top corner)
-, element3 is Near4 (near Left down corner)
-, element4 is Far1 (far right down corner)
-, element5 is Far2 (far right top corner)
-, element6 is Far3 (far left top corner)
-, element7 is Far4 (far left down corner)</p>
+  <div class="markdown level1 summary"><p>Populates the array with the 8 corners of the frustum:
+<p>[0] is Near1 (Near right down corner)</p>
+<p>[1] is Near2 (Near right top corner)</p>
+<p>[2] is Near3 (Near left top corner)</p>
+<p>[3] is Near4 (Near left down corner)</p>
+<p>[4] is Far1 (Far right down corner)</p>
+<p>[5] is Far2 (Far right top corner)</p>
+<p>[6] is Far3 (Far left top corner)</p>
+<p>[7] is Far4 (Far left down corner)</p></p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -1417,9 +1419,9 @@
   <h4 id="FlaxEngine_BoundingFrustum_GetZoomToExtentsShiftDistance_FlaxEngine_BoundingBox__" data-uid="FlaxEngine.BoundingFrustum.GetZoomToExtentsShiftDistance(FlaxEngine.BoundingBox@)"><a href="#collapsible-FlaxEngine_BoundingFrustum_GetZoomToExtentsShiftDistance_FlaxEngine_BoundingBox__" class="expander" data-toggle="collapse">GetZoomToExtentsShiftDistance(ref BoundingBox)</a></h4>
   
   <div id="collapsible-FlaxEngine_BoundingFrustum_GetZoomToExtentsShiftDistance_FlaxEngine_BoundingBox__" class="collapse in">
-  <div class="markdown level1 summary"><p>Get the distance which when added to camera position along the lookat direction will do the effect of zoom to extents (zoom to fit) operation, so all the passed points will fit in the current view.
-if the returned value is positive, the camera will move toward the lookat direction (ZoomIn).
-if the returned value is negative, the camera will move in the reverse direction of the lookat direction (ZoomOut).</p>
+  <div class="markdown level1 summary"><p>Get the distance which when added to camera position along the look-at direction will do the effect of zoom to extents (zoom to fit) operation, so all the passed points will fit in the current view.
+if the returned value is positive, the camera will move toward the look-at direction (ZoomIn).
+if the returned value is negative, the camera will move in the reverse direction of the look-at direction (ZoomOut).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -1468,9 +1470,9 @@ if the returned value is negative, the camera will move in the reverse direction
   <h4 id="FlaxEngine_BoundingFrustum_GetZoomToExtentsShiftDistance_FlaxEngine_Vector3___" data-uid="FlaxEngine.BoundingFrustum.GetZoomToExtentsShiftDistance(FlaxEngine.Vector3[])"><a href="#collapsible-FlaxEngine_BoundingFrustum_GetZoomToExtentsShiftDistance_FlaxEngine_Vector3___" class="expander" data-toggle="collapse">GetZoomToExtentsShiftDistance(Vector3[])</a></h4>
   
   <div id="collapsible-FlaxEngine_BoundingFrustum_GetZoomToExtentsShiftDistance_FlaxEngine_Vector3___" class="collapse in">
-  <div class="markdown level1 summary"><p>Get the distance which when added to camera position along the lookat direction will do the effect of zoom to extents (zoom to fit) operation, so all the passed points will fit in the current view.
-if the returned value is positive, the camera will move toward the lookat direction (ZoomIn).
-if the returned value is negative, the camera will move in the reverse direction of the lookat direction (ZoomOut).</p>
+  <div class="markdown level1 summary"><p>Get the distance which when added to camera position along the look-at direction will do the effect of zoom to extents (zoom to fit) operation, so all the passed points will fit in the current view.
+if the returned value is positive, the camera will move toward the look-at direction (ZoomIn).
+if the returned value is negative, the camera will move in the reverse direction of the look-at direction (ZoomOut).</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -2162,7 +2164,7 @@ if the returned value is negative, the camera will move in the reverse direction
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

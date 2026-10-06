@@ -106,7 +106,7 @@ public class SpringArmCamera : Script
     /// &lt;summary&gt;
     /// Target camera actor.
     /// &lt;/summary&gt;
-    public Camera CamerActor;
+    public Camera CameraActor;
 
     /// &lt;summary&gt;
     /// Initial spring arm radius to roam around.
@@ -149,10 +149,10 @@ public class SpringArmCamera : Script
         // Auto-link actors
         if (!TargetActor)
             TargetActor = Actor;
-        if (!CamerActor)
+        if (!CameraActor)
         {
-            CamerActor = Scene.FindActor&lt;Camera&gt;();
-            if (CamerActor == null)
+            CameraActor = Scene.FindActor&lt;Camera&gt;();
+            if (CameraActor == null)
                 Debug.LogError(&quot;Missing camera&quot;);
         }
     }
@@ -160,7 +160,7 @@ public class SpringArmCamera : Script
     /// &lt;inheritdoc /&gt;
     public override void OnUpdate()
     {
-        if (!CamerActor || !TargetActor)
+        if (!CameraActor || !TargetActor)
             return;
 
         // Update input
@@ -175,15 +175,15 @@ public class SpringArmCamera : Script
         Vector3 direction = Vector3.Transform(Vector3.Forward, rotation) * Distance;
         Vector3 newPosition = targetPosition + direction;
         direction = (newPosition - targetPosition).Normalized;
-        CamerActor.Position = targetPosition + direction * Distance;
-        CamerActor.LookAt(targetPosition, Vector3.Up);
+        CameraActor.Position = targetPosition + direction * Distance;
+        CameraActor.LookAt(targetPosition, Vector3.Up);
 
         // Snap Camera if it intercepts with an environment
         if (Physics.RayCast(targetPosition, direction, out RayCastHit hit, Distance, CollisionLayers))
         {
-            var bias = CollisionDistanceBias + CamerActor.NearPlane;
+            var bias = CollisionDistanceBias + CameraActor.NearPlane;
             var distance = Mathf.Max(hit.Distance - bias, MinDistance);
-            CamerActor.Position = targetPosition + direction * distance;
+            CameraActor.Position = targetPosition + direction * distance;
         }
     }
 }
@@ -200,7 +200,7 @@ public class SpringArmCamera : Script
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/scripting/tutorials/spring-arm-camera.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/scripting/tutorials/spring-arm-camera.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -220,7 +220,7 @@ public class SpringArmCamera : Script
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

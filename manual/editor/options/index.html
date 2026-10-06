@@ -89,14 +89,13 @@
             <article class="content wrap" id="_content" data-uid="">
 <h1 id="editor-options">Editor Options</h1>
 
-<p>Editor Options window allows to view and modify the settings used by the editor. Editor options are saved in local user cache folder and are shared globally between all installed Flax Editor instanced. By adjusting the settings you can customize Flax Editor for your need.</p>
+<p>Editor Options allows to view and modify the settings used by the editor. Editor options are saved in local user cache folder and are shared globally between all installed Flax Editor instanced. By adjusting the settings you can customize the Flax Editor for your needs.</p>
 <h2 id="open-options-window">Open options window</h2>
 <p><img src="media/open-options.png" alt="Open Editor Options"></p>
-<p>To open editor options window use main menu button <strong>Tools -&gt; Options</strong>.</p>
+<p>To open editor options window use main menu button <strong>Edit -&gt; Editor Options</strong>.</p>
 <h2 id="usage">Usage</h2>
-<p>You can modify the properties and press <strong>Save</strong> icon on a toolstrip to apply the changes. If you want to restore the settings for a given category press <strong>Reset</strong> button.</p>
+<p>You can modify the properties and press the <strong>Save</strong> icon in the toolstrip to apply the changes. If you want to restore the settings for a given category, press the <strong>Reset</strong> button found at the bottom of each settings category.</p>
 <h2 id="general-options">General options</h2>
-<p><img src="media/options-general.png" alt="General Options"></p>
 <table>
 <thead>
 <tr>
@@ -106,12 +105,32 @@
 </thead>
 <tbody>
 <tr>
+<td><em>General</em></td>
+<td></td>
+</tr>
+<tr>
 <td><strong>Startup Scene Mode</strong></td>
 <td>The scene to load on editor startup. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>None</strong></td><td>Don&#39;t open scene on startup.</td></tr><tr><td><strong>Project Default</strong></td><td>The project default scene.</td></tr><tr><td><strong>Last Opened</strong></td><td>The last opened scene in the editor.</td></tr></tbody></table></td>
 </tr>
 <tr>
 <td><strong>Undo Actions Capacity</strong></td>
 <td>Limit for the editor undo actions. Higher values may increase memory usage but also improve changes rollback history length.</td>
+</tr>
+<tr>
+<td><strong>Editor FPS</strong></td>
+<td>Limit for the editor draw/update frames per second rate (FPS). Use higher values if you need more responsive interface or lower values to use less device power. Value 0 disables any limits.</td>
+</tr>
+<tr>
+<td><strong>Editor FPS when Not Focused</strong></td>
+<td>The FPS of the editor when the editor window is not focused. Usually set to lower then the editor FPS.</td>
+</tr>
+<tr>
+<td><strong>Build Actions</strong></td>
+<td>The sequence of actions to perform when using Build Scenes button. Can be used to configure this as button (eg. compile code or just update navmesh). Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>CSG</strong></td><td>Builds Constructive Solid Geometry brushes into meshes.</td></tr><tr><td><strong>EnvProbes</strong></td><td>Builds Env Probes and Sky Lights to prerendered cube textures.</td></tr><tr><td><strong>StaticLighting</strong></td><td>Builds static lighting into lightmaps.</td></tr><tr><td><strong>NavMesh</strong></td><td>Builds navigation meshes.</td></tr><tr><td><strong>CompileScripts</strong></td><td>Compiles the scripts.</td></tr></tbody></table></td>
+</tr>
+<tr>
+<td><em>Scripting</em></td>
+<td></td>
 </tr>
 <tr>
 <td><strong>Auto Reload Scripts On Main Window Focus</strong></td>
@@ -122,8 +141,32 @@
 <td>Determines whether automatically compile game scripts before starting the editor.</td>
 </tr>
 <tr>
+<td><strong>Script Memebers Order</strong></td>
+<td>Order of script properties/fields in properties panel. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>Alphabetical</strong></td><td>Shows properties/fields in alphabetical order.</td></tr><tr><td><strong>Declaration</strong></td><td>Shows properties/fields in declaration order.</td></tr></tbody></table></td>
+</tr>
+<tr>
 <td><strong>Auto Save Visual Script On Play Start</strong></td>
 <td>Determines whether automatically save the Visual Script asset editors when starting the play mode in editor.</td>
+</tr>
+<tr>
+<td><em>Content</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Use Asset Import Path Relative</strong></td>
+<td>If checked, imported file path will be stored relative to the project folder within imported asset metadata. Otherwise will use absolute path.</td>
+</tr>
+<tr>
+<td><strong>Auto Attach Debug Preview Actor</strong></td>
+<td>If checked, editor windows will try to automatically attach to the first found valid actor for preview. For example, Animation Graph window will pick the first matching instance to preview.</td>
+</tr>
+<tr>
+<td><strong>Auto Rebuild CSG</strong></td>
+<td>Determines whether perform automatic CSG rebuild on brush change.</td>
+</tr>
+<tr>
+<td><em>CSG</em></td>
+<td></td>
 </tr>
 <tr>
 <td><strong>Auto Rebuild CSG</strong></td>
@@ -134,12 +177,20 @@
 <td>Auto CSG rebuilding timeout (in milliseconds). Use lower value for more frequent and responsive updates but higher complexity.</td>
 </tr>
 <tr>
+<td><em>Navigation Mesh</em></td>
+<td></td>
+</tr>
+<tr>
 <td><strong>Auto Rebuild Nav Mesh</strong></td>
 <td>Determines whether perform automatic NavMesh rebuild on scene change.</td>
 </tr>
 <tr>
 <td><strong>Auto Rebuild Nav Mesh Timeout</strong></td>
 <td>Auto NavMesh rebuilding timeout (in milliseconds). Use lower value for more frequent and responsive updates but higher complexity.</td>
+</tr>
+<tr>
+<td><em>Auto Save</em></td>
+<td></td>
 </tr>
 <tr>
 <td><strong>Enable Auto Save</strong></td>
@@ -150,6 +201,10 @@
 <td>The interval between auto saves (in minutes).</td>
 </tr>
 <tr>
+<td><strong>Auto Save Reminder Time</strong></td>
+<td>The time before the auto save that the reminder popup shows (in seconds). Set to -1 to not show the reminder popup.</td>
+</tr>
+<tr>
 <td><strong>Auto Save Scenes</strong></td>
 <td>Enables or disables auto saving opened scenes.</td>
 </tr>
@@ -158,13 +213,16 @@
 <td>Enables or disables auto saving content.</td>
 </tr>
 <tr>
+<td><em>Analytics</em></td>
+<td></td>
+</tr>
+<tr>
 <td><strong>Enable Editor Analytics</strong></td>
 <td>Enables or disables anonymous editor analytics service used to improve editor experience and the quality.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="interface-options">Interface options</h2>
-<p><img src="media/options-interface.png" alt="Interface Options"></p>
 <table>
 <thead>
 <tr>
@@ -183,7 +241,7 @@
 </tr>
 <tr>
 <td><strong>Use Native Window System</strong></td>
-<td>Determines whether use native window title bar. Editor restart required.</td>
+<td>Determines whether use native window title bar. Editor restart required. <em>Windows Only.</em></td>
 </tr>
 <tr>
 <td><strong>Show Selected Camera Preview</strong></td>
@@ -194,8 +252,64 @@
 <td>Determines whether center mouse position on window focus in play mode. Helps when working with games that lock mouse cursor.</td>
 </tr>
 <tr>
+<td><strong>New Window Location</strong></td>
+<td>Define the opening method for new windows, open in a new tab by default. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>Float</strong></td><td>Spawn new windows as floating window.</td></tr><tr><td><strong>DockFill</strong></td><td>The dock fill as a tab.</td></tr><tr><td><strong>DockLeft</strong></td><td>The dock left.</td></tr><tr><td><strong>DockRight</strong></td><td>The dock right.</td></tr><tr><td><strong>DockTop</strong></td><td>The dock top.</td></tr><tr><td><strong>DockBottom</strong></td><td>The dock bottom.</td></tr></tbody></table></td>
+</tr>
+<tr>
+<td><strong>Icons Scale</strong></td>
+<td>Editor icons scale. Editor restart required.</td>
+</tr>
+<tr>
+<td><strong>Content Window Orientation</strong></td>
+<td>Define the opening method for new windows, open in a new tab by default. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>Horizontal</strong></td><td>Horizontal Content Window.</td></tr><tr><td><strong>Vertical</strong></td><td>Vertical Content Window.</td></tr></tbody></table></td>
+
+<tr>
+<td><strong>Auto Accept Color Picker Change</strong></td>
+<td>&quot;If checked, color pickers will always modify the color unless &#39;Cancel&#39; is pressed, otherwise color won&#39;t change unless &#39;Ok&#39; is pressed.&quot;</td>
+</tr>
+<tr>
+<td><strong>Value Formatting</strong></td>
+<td>The formatting option for numeric values in the editor Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>None</strong></td><td>No formatting.</td></tr><tr><td><strong>BaseUnit</strong></td><td>The Format using the base SI unit.</td></tr><tr><td><strong>AutoUnit</strong></td><td>Format using a unit that matches the value best.</td></tr></tbody></table></td>
+</tr>
+<tr>
+<td><strong>Sparate Value And Unit</strong></td>
+<td>The option to put a space between numbers and units for unit formatting.</td>
+</tr>
+<tr>
+<td><strong>Show Tree Lines</strong></td>
+<td>Toggles tree line visibility in places like the Scene or Content Panel</td>
+</tr>
+<tr>
+<td><em>Debug Log</em></td>
+<td></td>
+</tr>
+<tr>
 <td><strong>Debug Log Timestamps Format</strong></td>
 <td>The timestamps prefix mode for debug log messages. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>None</strong></td><td>No prefix.</td></tr><tr><td><strong>Utc</strong></td><td>The UTC time format.</td></tr><tr><td><strong>Local Time</strong></td><td>The local time format.</td></tr><tr><td><strong>Time Since Startup</strong></td><td>The time since startup (in seconds).</td></tr></tbody></table></td>
+</tr>
+<tr>
+<td><strong>Clear On Play</strong></td>
+<td>Clears all log entries on enter playmode.</td>
+</tr>
+<tr>
+<td><strong>Debug Log Collapse</strong></td>
+<td>Collapses similar or repeating log entries.</td>
+</tr>
+<tr>
+<td><strong>Pause On Error</strong></td>
+<td>Performs auto pause on error.</td>
+</tr>
+<tr>
+<td><strong>Show Error Messages</strong></td>
+<td>Shows/hides error messages.</td>
+</tr>
+<tr>
+<td><strong>Show Warning Messages</strong></td>
+<td>Shows/hides warning messages.</td>
+</tr>
+<tr>
+<td><strong>Show Info Messages</strong></td>
+<td>Shows/hides info messages.</td>
 </tr>
 <tr>
 <td><em>Output Log</em></td>
@@ -226,12 +340,64 @@
 <td>The output log text shadow offset. Set to 0 to disable this feature.</td>
 </tr>
 <tr>
+<td><strong>Focus Output Log On Compilation Error</strong></td>
+<td>Determines whether auto-focus output log window on code compilation error.</td>
+</tr>
+<tr>
+<td><strong>Focus Output Log On Game Build Error</strong></td>
+<td>Determines whether auto-focus output log window on game build error.</td>
+</tr>
+<tr>
+<td><strong>Scroll To Bottom</strong></td>
+<td>Scroll the output log view to bottom automatically after new lines are added.</td>
+</tr>
+<tr>
+<td><strong>Scroll To Bottom On On Play</strong></td>
+<td>Scroll the output log view to bottom automatically when Play Mode is entered.</td>
+</tr>
+<tr>
 <td><em>Play In-Editor</em></td>
 <td></td>
 </tr>
 <tr>
 <td><strong>Focus Game Window On Play</strong></td>
 <td>Determines whether auto-focus game window on play mode start.</td>
+</tr>
+<tr>
+<td><strong>Play Button Action</strong></td>
+<td>A value indicating what action should be taken upon pressing the play button. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>PlayGame</strong></td><td>Launches the game from the First Scene defined in the project settings.</td></tr><tr><td><strong>PlayScenes</strong></td><td>Launches the game using the scenes currently loaded in the editor.</td></tr></tbody></table></td>
+</tr>
+<tr>
+<td><strong>Game Window Mode</strong></td>
+<td>Determines how the game window is displayed when the game is launched. Possible options: <table><tbody><tr><th>Option</th><th>Description</th></tr><tr><td><strong>Docked</strong></td><td>Launches the game from the First Scene defined in the project settings.</td></tr><tr><td><strong>PopupWindow</strong></td><td>Shows the game window as a popup.</td></tr><tr><td><strong>MaximizedWindow</strong></td><td>Shows the game window maximized. (Same as pressing F11).</td></tr><tr><td><strong>BorderlessWindow</strong></td><td>Shows the game window borderless.</td></tr></tbody></table></td>
+</tr>
+<tr>
+<td><em>Visject</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Connection Curvature</strong></td>
+<td>The curvature of the line connecting to connected visject nodes.</td>
+</tr>
+<tr>
+<td><strong>Node Description Panel</strong></td>
+<td>Shows/hides the description panel in visual scripting context menu.</td>
+</tr>
+<tr>
+<td><strong>Grid Snapping</strong></td>
+<td>Toggles grid snapping when moving nodes.</td>
+</tr>
+<tr>
+<td><strong>Grid Snapping Size</strong></td>
+<td>Defines the size of the grid for nodes snapping.</td>
+</tr>
+<tr>
+<td><em>Cook &amp; Run</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Number of Game Clients To Launch</strong></td>
+<td>Gets ir sets a value indicating the number of game clients to launch when building and/or running cooked game.</td>
 </tr>
 <tr>
 <td><em>Fonts</em></td>
@@ -257,13 +423,12 @@
 <td><strong>Fallback Fonts</strong></td>
 <td>The list of fallback fonts to use when main text font is missing certain characters. Empty to use fonts from GraphicsSettings.</td>
 </tr>
-</tbody>
+</tr></tbody>
 </table>
 <h2 id="input-options">Input options</h2>
-<p><img src="media/options-input.png" alt="Input Options"></p>
-<p>Use this section to modify the input shortcuts binding used by the editor. By pressing <code>X</code> button you can remove the binding.</p>
+<p><img src="media/input-options-clear.png" alt="Open Editor Options"></p>
+<p>Use this section to modify the input shortcuts binding used by the editor. By pressing the <code>X</code> button you can remove the binding.</p>
 <h2 id="viewport-options">Viewport options</h2>
-<p><img src="media/options-viewport.png" alt="Viewport Options"></p>
 <table>
 <thead>
 <tr>
@@ -272,30 +437,141 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><em>General</em></td>
+<td></td>
+</tr>
 <tr>
 <td><strong>Mouse Sensitivity</strong></td>
 <td>The mouse movement sensitivity scale applied when using the viewport camera.</td>
 </tr>
 <tr>
-<td><strong>Default Movement Speed</strong></td>
-<td>The default movement speed for the viewport camera (must match the dropdown menu values in the viewport).</td>
+<td><strong>Mouse Wheel Sensitivity</strong></td>
+<td>The mouse wheel sensitivity applied to zoom in orthographic mode.</td>
 </tr>
 <tr>
-<td><strong>Default Near Plane</strong></td>
+<td><strong>Invert Mouse Y Axis Rotation</strong></td>
+<td>Whether to invert the Y rotation of the mouse in the editor viewport.</td>
+</tr>
+<tr>
+<td><em>Camera</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Total Camera Speed Steps</strong></td>
+<td>The total amount of steps the camera needs to go from minimum to maximum speed.</td>
+</tr>
+<tr>
+<td><strong>Camera Easing Degree</strong></td>
+<td>The degree to which the camera will be eased when using camera flight in the editor window (ignored if camera easing degree is enabled).</td>
+</tr>
+<tr>
+<td><em>Defaults</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Movement Speed</strong></td>
+<td>The default movement speed for the viewport camera (must be in range between minimum and maximum movement speed values).</td>
+</tr>
+<tr>
+<td><strong>Min Movement Speed</strong></td>
+<td>The default minimum movement speed for the viewport camera.</td>
+</tr>
+<tr>
+<td><strong>Max Movement Speed</strong></td>
+<td>The default maximum movement speed for the viewport camera.</td>
+</tr>
+<tr>
+<td><strong>Use Camera Easing</strong></td>
+<td>The default camera easing mode.</td>
+</tr>
+<tr>
+<td><strong>Near Plane</strong></td>
 <td>The default near clipping plane distance for the viewport camera.</td>
 </tr>
 <tr>
-<td><strong>Default Far Plane</strong></td>
+<td><strong>Far Plane</strong></td>
 <td>The default far clipping plane distance for the viewport camera.</td>
 </tr>
 <tr>
-<td><strong>Default Field Of View</strong></td>
-<td>The default field of view angle (in degrees) for the viewport camera.</td>
+<td><strong>Use Orthographic Projection</strong></td>
+<td>The default camera orthographic mode.</td>
+</tr>
+<tr>
+<td><strong>Orthographic Scale</strong></td>
+<td>The default camera orthographic scale (if camera uses orthographic mode).</td>
+</tr>
+<tr>
+<td><strong>Invert Panning</strong></td>
+<td>The default panning direction for the viewport camera.</td>
+</tr>
+<tr>
+<td><strong>Use Relative Panning</strong></td>
+<td>The default relative panning mode. Uses distance between camera and target to determine panning speed.</td>
+</tr>
+<tr>
+<td><strong>Panning Speed</strong></td>
+<td>The default camera panning speed (ignored if relative panning is enabled).</td>
+</tr>
+<tr>
+<td><strong>Use Persistence Over Defaults</strong></td>
+<td>Allow persistence setting from last session to override default settings.</td>
+</tr>
+<tr>
+<td><em>Grid</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Viewport Grid View Distance</strong></td>
+<td>The maximum distance you will be able to see the grid.</td>
+</tr>
+<tr>
+<td><strong>Viewport Grid Color</strong></td>
+<td>The color for the viewport grid.</td>
+</tr>
+<tr>
+<td><em>Viewport Icons</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Icons Minimum Size</strong></td>
+<td>The minimum size used for viewport icons.</td>
+</tr>
+<tr>
+<td><strong>Icons Maximum Size</strong></td>
+<td>The maximum size used for viewport icons.</td>
+</tr>
+<tr>
+<td><strong>Max Size Distance</strong></td>
+<td>The distance towards the camera at which the max icon scale will be applied. Set to 0 to disable scaling the icons based on the distance to the camera.</td>
+</tr>
+<tr>
+<td><em>Direction Gizmo</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>ShowDirectionGizmo</strong></td>
+<td>Sets the visibility of the direction gizmo in the main editor viewport.</td>
+</tr>
+<tr>
+<td><strong>Direction Gizmo Scale</strong></td>
+<td>The scale of the direction gizmo in the main viewport.</td>
+</tr>
+<tr>
+<td><strong>Direction Gizmo Background Opacity</strong></td>
+<td>The background opacity of the of the direction gizmo in the main viewport.</td>
+</tr>
+<tr>
+<td><strong>Direction Gizmo Opacity</strong></td>
+<td>The opacity of the of the direction gizmo in the main viewport.</td>
+</tr>
+<tr>
+<td><strong>Direction Gizmo Brightness</strong></td>
+<td>The brightness of the of the direction gizmo in the main viewport.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="visual-options">Visual options</h2>
-<p><img src="media/options-visual.png" alt="Visual Options"></p>
 <table>
 <thead>
 <tr>
@@ -305,8 +581,16 @@
 </thead>
 <tbody>
 <tr>
+<td><em>Gizmo</em></td>
+<td></td>
+</tr>
+<tr>
 <td><strong>Show Selection Outline</strong></td>
 <td>If checked, the selection outline will be visible.</td>
+</tr>
+<tr>
+<td><em>Transform Gizmo</em></td>
+<td></td>
 </tr>
 <tr>
 <td><strong>Selection Outline Color 0</strong></td>
@@ -325,13 +609,68 @@
 <td>The color used to highlight selected meshes and CSG surfaces.</td>
 </tr>
 <tr>
+<td><strong>Gizmo Opacity</strong></td>
+<td>The opacity of the transform gizmo.</td>
+</tr>
+<tr>
+<td><strong>Disabled Gizmo Brightness</strong></td>
+<td>How bright the transform gizmo is when it is disabled, for example when one of the selected actors is static in play mode. Use a value of 0 to make the gizmo fully gray. Value over 1 will result in the gizmo emitting light.</td>
+</tr>
+<tr>
+<td><em>UI Gizmo</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>UI Control Outline Size</strong></td>
+<td>The size of the selection outline for UI controls.</td>
+</tr>
+<tr>
+<td><strong>UI Pivot Color</strong></td>
+<td>The color of the pivot for the UI Gizmo.</td>
+</tr>
+<tr>
+<td><strong>UI Anchor Color</strong></td>
+<td>The color of the anchors for the UI Gizmo.</td>
+</tr>
+<tr>
+<td><em>Quality</em></td>
+<td></td>
+</tr>
+<tr>
 <td><strong>Enable MSAA For DebugDraw</strong></td>
 <td>Determines whether enable MSAA for DebugDraw primitives rendering. Helps with pixel aliasing but reduces performance.</td>
+</tr>
+<tr>
+<td><em>Preview</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Enable Particles Preview</strong></td>
+<td>A value indicating whether show looping particle effects in Editor viewport to simulate in-game look.</td>
+</tr>
+<tr>
+<td><em>Log</em></td>
+<td></td>
+</tr>
+<tr>
+<td><strong>Info Color</strong></td>
+<td>The color used for info messages in the Debug and Output Log.</td>
+</tr>
+<tr>
+<td><strong>Warning Color</strong></td>
+<td>The color used for warnings in the Debug and Output Log.</td>
+</tr>
+<tr>
+<td><strong>Error Color</strong></td>
+<td>The color used for errors in the Debug and Output Log.</td>
+</tr>
+<tr>
+<td><strong>Color Debug Log Text</strong></td>
+<td>Whether to use the set colors in the text of a Debug Log entry.</td>
 </tr>
 </tbody>
 </table>
 <h2 id="source-code-options">Source Code options</h2>
-<p><img src="media/options-source-code.png" alt="Source Code Options"></p>
 <table>
 <thead>
 <tr>
@@ -340,6 +679,10 @@
 </tr>
 </thead>
 <tbody>
+<tr>
+<td><em>Project Files</em></td>
+<td></td>
+</tr>
 <tr>
 <td><strong>Source Code Editor</strong></td>
 <td>The source code editing IDE to use for project and source files accessing.</td>
@@ -350,8 +693,28 @@
 </tr>
 </tbody>
 </table>
+<h2 id="theme">Theme</h2>
+<table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Selected Style</strong></td>
+<td>Currently selected style. <em>Restart editor to apply.</em></td>
+</tr>
+<tr>
+<td><strong>Styles</strong></td>
+<td>All available styles.</td>
+</tr>
+</tbody>
+</table>
 <h2 id="custom-options">Custom options</h2>
-<p>Editor supports extending the options by adding custom settings. This can be used by the editor plugins. To learn how to do it see the related <a href="../../scripting/tutorials/custom-editor-settings.html">tutorial here</a>.</p>
+<p>The Editor supports extending the options by adding custom settings. This can be used by the editor plugins. 
+To learn how to use custom option see the <a href="../../scripting/tutorials/custom-editor-settings.html">tutorial here</a>.</p>
 </article>
           </div>
           
@@ -360,7 +723,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/5490b038f86ee7a430863686ed450cc81071bebd/manual/editor/options/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/editor/options/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
@@ -380,7 +743,7 @@
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

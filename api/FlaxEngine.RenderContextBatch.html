@@ -92,7 +92,9 @@
             <article class="content wrap" id="_content" data-uid="FlaxEngine.RenderContextBatch">
   <h1 id="FlaxEngine_RenderContextBatch" data-uid="FlaxEngine.RenderContextBatch">Class RenderContextBatch
   </h1>
-  <div class="markdown level0 summary"><p>The high-level renderer context batch that encapsulates multiple rendering requests within a single task (eg. optimize main view scene rendering and shadow projections at once).</p>
+  <div class="markdown level0 summary"><p>The high-level renderer context batch that encapsulates multiple rendering requests within a single task (eg. optimize main view scene rendering and shadow projections at once).
+Contains a set of context where the main (first) one is drawing the scene, while others are utility context for shadow maps (batched int oa single drawing process).
+All views share the same world origin.</p>
 </div>
   <div class="markdown level0 conceptual"></div>
 
@@ -300,6 +302,45 @@ public sealed class RenderContextBatch : ValueType</code></pre>
   
   
   </div>
+  <h3 id="properties">Properties
+  </h3>
+  
+  
+  <a id="FlaxEngine_RenderContextBatch_MainContext_" data-uid="FlaxEngine.RenderContextBatch.MainContext*"></a>
+  
+  <h4 id="FlaxEngine_RenderContextBatch_MainContext" data-uid="FlaxEngine.RenderContextBatch.MainContext"><a href="#collapsible-FlaxEngine_RenderContextBatch_MainContext" class="expander" data-toggle="collapse">MainContext</a></h4>
+  
+  <div id="collapsible-FlaxEngine_RenderContextBatch_MainContext" class="collapse in">
+  <div class="markdown level1 summary"><p>Gets the main rendering context (for the main view). Returns the first context, other ones are usually used for shadow map projections.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public ref RenderContext MainContext { get; }</code></pre>
+  </div>
+
+  
+  
+  
+  
+  <h5 class="propertyValue">Property Value</h5>
+  <table>
+    <tr>
+      <td>
+        <a class="xref" href="FlaxEngine.RenderContext.html">RenderContext</a>
+        <p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  </div>
   
   <h3 id="extensionmethods">Extension Methods</h3>
   <div>
@@ -334,7 +375,7 @@ public sealed class RenderContextBatch : ValueType</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>

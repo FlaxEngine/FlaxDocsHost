@@ -660,14 +660,14 @@ public Color BackgroundColor { get; set; }</code></pre>
   <h4 id="FlaxEngine_GUI_Control_Enabled" data-uid="FlaxEngine.GUI.Control.Enabled"><a href="#collapsible-FlaxEngine_GUI_Control_Enabled" class="expander" data-toggle="collapse">Enabled</a></h4>
   
   <div id="collapsible-FlaxEngine_GUI_Control_Enabled" class="collapse in">
-  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether the control can respond to user interaction</p>
+  <div class="markdown level1 summary"><p>Gets or sets a value indicating whether the control can respond to user interaction. Disabled control remains visible but is grayed out.</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[EditorOrder(520)]
-[Tooltip(&quot;If checked, control will receive input events of the user interaction.&quot;)]
+[Tooltip(&quot;If checked, control will receive input events of the user interaction. Disabled control remains visible but is grayed out.&quot;)]
 public bool Enabled { get; set; }</code></pre>
   </div>
 
@@ -1982,6 +1982,35 @@ public void EndMouseCapture()</code></pre>
   </div>
   
   
+  <a id="FlaxEngine_GUI_Control_EndTextInput_" data-uid="FlaxEngine.GUI.Control.EndTextInput*"></a>
+  
+  <h4 id="FlaxEngine_GUI_Control_EndTextInput" data-uid="FlaxEngine.GUI.Control.EndTextInput"><a href="#collapsible-FlaxEngine_GUI_Control_EndTextInput" class="expander" data-toggle="collapse">EndTextInput()</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_Control_EndTextInput" class="collapse in">
+  <div class="markdown level1 summary"><p>Disables <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_OnCharInput_System_Char_">OnCharInput(Char)</a> events.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[NoAnimate]
+public virtual void EndTextInput()</code></pre>
+  </div>
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_GUI_Control_Focus_" data-uid="FlaxEngine.GUI.Control.Focus*"></a>
   
   <h4 id="FlaxEngine_GUI_Control_Focus" data-uid="FlaxEngine.GUI.Control.Focus"><a href="#collapsible-FlaxEngine_GUI_Control_Focus" class="expander" data-toggle="collapse">Focus()</a></h4>
@@ -2356,7 +2385,7 @@ public Control LinkTooltip(string text, Tooltip customTooltip = null)</code></pr
   <h4 id="FlaxEngine_GUI_Control_OnCharInput_System_Char_" data-uid="FlaxEngine.GUI.Control.OnCharInput(System.Char)"><a href="#collapsible-FlaxEngine_GUI_Control_OnCharInput_System_Char_" class="expander" data-toggle="collapse">OnCharInput(Char)</a></h4>
   
   <div id="collapsible-FlaxEngine_GUI_Control_OnCharInput_System_Char_" class="collapse in">
-  <div class="markdown level1 summary"><p>On input character</p>
+  <div class="markdown level1 summary"><p>On character input</p>
 </div>
   <div class="markdown level1 conceptual"></div>
   <h5 class="decalaration">Declaration</h5>
@@ -2395,6 +2424,10 @@ public virtual bool OnCharInput(char c)</code></pre>
   
   
   
+  <h5 id="FlaxEngine_GUI_Control_OnCharInput_System_Char__remarks">Remarks</h5>
+  <div class="markdown level1 remarks"><p>Requires text input enabled in order to receive character input events.
+See <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_StartTextInput">StartTextInput()</a>.</p>
+</div>
   
   
   
@@ -4661,6 +4694,61 @@ public void Resize(ref Float2 value)</code></pre>
   </div>
   
   
+  <a id="FlaxEngine_GUI_Control_SetAnchors_" data-uid="FlaxEngine.GUI.Control.SetAnchors*"></a>
+  
+  <h4 id="FlaxEngine_GUI_Control_SetAnchors_FlaxEngine_Float2_FlaxEngine_Float2_System_Boolean_" data-uid="FlaxEngine.GUI.Control.SetAnchors(FlaxEngine.Float2,FlaxEngine.Float2,System.Boolean)"><a href="#collapsible-FlaxEngine_GUI_Control_SetAnchors_FlaxEngine_Float2_FlaxEngine_Float2_System_Boolean_" class="expander" data-toggle="collapse">SetAnchors(Float2, Float2, Boolean)</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_Control_SetAnchors_FlaxEngine_Float2_FlaxEngine_Float2_System_Boolean_" class="collapse in">
+  <div class="markdown level1 summary"><p>Sets the anchors for the control.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">public void SetAnchors(Float2 anchorMin, Float2 anchorMax, bool preserveBounds)</code></pre>
+  </div>
+
+  <h5 class="parameters">Parameters</h5>
+  <table>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Float2.html">Float2</a></span>
+        <span class="parametername">anchorMin</span>
+        <p><p>The minimum anchors point to use.</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><a class="xref" href="FlaxEngine.Float2.html">Float2</a></span>
+        <span class="parametername">anchorMax</span>
+        <p><p>The maximum anchors point to use.</p>
+</p>
+      </td>
+    </tr>
+    <tr>
+      <td>
+        <span class="pull-right"><span class="xref">System.Boolean</span></span>
+        <span class="parametername">preserveBounds</span>
+        <p><p>True if preserve current control bounds, otherwise will align control position accordingly to the anchor location.</p>
+</p>
+      </td>
+    </tr>
+  </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
   <a id="FlaxEngine_GUI_Control_SetPivotInternal_" data-uid="FlaxEngine.GUI.Control.SetPivotInternal*"></a>
   
   <h4 id="FlaxEngine_GUI_Control_SetPivotInternal_FlaxEngine_Float2__" data-uid="FlaxEngine.GUI.Control.SetPivotInternal(FlaxEngine.Float2@)"><a href="#collapsible-FlaxEngine_GUI_Control_SetPivotInternal_FlaxEngine_Float2__" class="expander" data-toggle="collapse">SetPivotInternal(ref Float2)</a></h4>
@@ -4876,7 +4964,7 @@ public void Resize(ref Float2 value)</code></pre>
 
   <div class="codewrapper">
     <pre><code class="lang-csharp hljs">[NoAnimate]
-public void StartMouseCapture(bool useMouseScreenOffset = false)</code></pre>
+public void StartMouseCapture(bool screenSpaceMouseWrap = false)</code></pre>
   </div>
 
   <h5 class="parameters">Parameters</h5>
@@ -4884,12 +4972,41 @@ public void StartMouseCapture(bool useMouseScreenOffset = false)</code></pre>
     <tr>
       <td>
         <span class="pull-right"><span class="xref">System.Boolean</span></span>
-        <span class="parametername">useMouseScreenOffset</span>
-        <p><p>If set to <code>true</code> will use mouse screen offset.</p>
+        <span class="parametername">screenSpaceMouseWrap</span>
+        <p><p>If set to <code>true</code> will wrap when it hits a screen border.</p>
 </p>
       </td>
     </tr>
   </table>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  </div>
+  
+  
+  <a id="FlaxEngine_GUI_Control_StartTextInput_" data-uid="FlaxEngine.GUI.Control.StartTextInput*"></a>
+  
+  <h4 id="FlaxEngine_GUI_Control_StartTextInput" data-uid="FlaxEngine.GUI.Control.StartTextInput"><a href="#collapsible-FlaxEngine_GUI_Control_StartTextInput" class="expander" data-toggle="collapse">StartTextInput()</a></h4>
+  
+  <div id="collapsible-FlaxEngine_GUI_Control_StartTextInput" class="collapse in">
+  <div class="markdown level1 summary"><p>Enables <a class="xref" href="FlaxEngine.GUI.Control.html#FlaxEngine_GUI_Control_OnCharInput_System_Char_">OnCharInput(Char)</a> events.</p>
+</div>
+  <div class="markdown level1 conceptual"></div>
+  <h5 class="decalaration">Declaration</h5>
+
+  <div class="codewrapper">
+    <pre><code class="lang-csharp hljs">[NoAnimate]
+public virtual void StartTextInput()</code></pre>
+  </div>
+
   
   
   
@@ -5248,7 +5365,7 @@ public void UpdateTransform()</code></pre>
             <span class="pull-right">
               <a href="#top">Back to top</a>
             </span>
-            Copyright © 2012-2024 Wojciech Figat
+            Copyright © 2012-2026 Wojciech Figat
             
           </div>
         </div>
