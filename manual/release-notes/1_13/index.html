@@ -90,25 +90,496 @@
 <h1 id="flax-113-release-notes">Flax 1.13 release notes</h1>
 
 <h2 id="highlights">Highlights</h2>
-<h3 id="todo">TODO</h3>
-<p>TODO</p>
+<h3 id="gi-improvements">GI Improvements</h3>
+<p><img src="media/ddgi.gif" alt="GI Improvements"></p>
+<p>Our <code>DDGI</code> implementation for realtime Global Illumination effect got several quality and performance updates to run even better. Now, DDGI sampling and filtering in areas far from probes yield much better results with properly preserved indirect shadowing. Also, there is a new option to render DDGI indirect lighting in half-res with bilateral upscaling. See <a href="../../graphics/lighting/gi/realtime.html">docs to learn</a> more about how to use it or play our <a href="https://store.steampowered.com/app/2138130/Flax_Engine__Tech_Demo_2022">Tech Demo on Steam</a>.</p>
+<h3 id="net-10-and-c-14">.NET 10 and C# 14</h3>
+<p><img src="media/dotnet10-on-switch.jpg" alt=".NET 10 and C# 14 on Switch"></p>
+<p>Flax utilizes the modern .NET to run C# code efficiently across the various platforms (desktop, mobile, and consoles). We’ve been supporting .NET 8, 9, and 10, but the base version was .NET 8 LTS. Since <strong>.NET 8 reaches end-of-life support later this year, we’ve migrated to the latest .NET 10</strong> which adds <strong>C# 14</strong> and major performance improvements. This version is also <code>Long Term Support</code>, meaning it will receive frequent updates and security patches over the next few years. In the picture above, you can see <strong>Flax running with .NET 10 on Nintendo Switch</strong>.</p>
+<h3 id="pcss-shadows">PCSS Shadows</h3>
+<p><img src="media/soft-point-shadows-pcss.gif" alt="PCSS Shadows"></p>
+<p>We&#39;ve added a new high-quality PCSS shadow sampling algorithm with <strong>variable-size penumbra</strong>, which reflects <strong>realistic-looking shadowing</strong>. Now, the shadow penumbra adapts to the light source size and works with all light types (point, spot, directional). Altogether with DDGI, it creates believable lighting for any game type: from low-poly to high-fidelity worlds.</p>
+<p><img src="media/pcss-shadows.gif" alt="PCSS Shadows and DDGI"></p>
+<h3 id="local-co-op-with-split-screen">Local Co-op with Split-screen</h3>
+<p><img src="media/split-4.gif" alt="Local Co-op with Split-screen"></p>
+<p>In 1.13 update, Flax allows rendering multiple viewports into the main window output with sub-rectangles for GUI. We’ve created a new sample project that showcases split-screen rendering with multiple HUDs. It&#39;s a simple local co-op racing game project available <a href="https://github.com/FlaxEngine/SplitScreenSample">here</a> and based on <a href="https://github.com/FlaxEngine/ArizonaFramework">Arizona Framework</a> which got proper support for multiple local players out of the box.</p>
+<h3 id="ddgi-specular-reflections">DDGI Specular Reflections</h3>
+<p><img src="media/reflections.gif" alt="DDGI Specular Reflections"></p>
+<p>Real-time global illumination gets rough specular reflections! No need to place Environment Probes anymore. <strong>All lighting becomes fully dynamic</strong>. Flax already has <strong>full-scene reflections tracing</strong> (via our custom software ratracer based on SDFs) but only for mirror-like surfaces. Materials of higher roughness fall back to prebaked (or dynamic) Environment Probes. Now, <a href="../../graphics/lighting/gi/realtime.html">DDGI</a> can allocate a new set of probes with specular:</p>
+<p><img src="media/ddgi-specular-probes.jpg" alt="DDGI Specular Probes"></p>
+<p>Complex scenes can have around <code>50,000</code> probes automatically placed around the camera (in cascades) and updated periodically. On presented level, effect adds <code>49mb</code> of VRAM and <code>0.5ms</code> - <code>0.9ms</code> of GPU time (on <em>2080Ti</em>). Rough reflections view:</p>
+<p><img src="media/ddgi-reflections.gif" alt="DDGI Rough Reflections View"></p>
+<h3 id="online-platform-sample">Online Platform Sample</h3>
+<p><img src="media/online-sample.png" alt="Online Platform Sample"></p>
+<p>We’ve released a new simple showcase project for Online Platform usage. It&#39;s an example of how to access online player profile information, including avatar, achievements, friends list, and more (available <a href="https://github.com/FlaxEngine/OnlinePlatformSample">here</a>). It uses new functionality in the <code>IOnlinePlatform</code> interface, including <strong>user avatars</strong>, <strong>overlay UI</strong>, and <strong>rich-presence</strong> access. The project contains Steam and Xbox Live plugins (PS4/PS5/Switch functionality is available only for registered developers).</p>
+<p>Additionally, we’ve added new functionalities to <code>IOnlinePlatform</code> interface including: <strong>user avatars</strong>, <strong>overlay UI</strong>, and <strong>rich-presence</strong> access.</p>
+<h3 id="properties-panel-search">Properties Panel Search</h3>
+<p><img src="media/properties-search.gif" alt="Properties Panel Search"></p>
+<p>Properties panel gets a search field to boost productivity and usability! The highly awaited feature comes to Editor, including the main properties panel and the one inside prefab editor.</p>
+<h3 id="occlusion-culling">Occlusion Culling</h3>
+<table>
+<thead>
+<tr>
+<th>Frustum culling only</th>
+<th>With occlusion culling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/culling-before.gif" alt="Frustum culling only"></td>
+<td><img src="media/culling-after.gif" alt="With occlusion culling"></td>
+</tr>
+</tbody>
+</table>
+<p>Finally, the occlusion culling system is coming to Flax! Now, the game can decide whether and how to cull occluded objects to reduce draw calls and improve performance, especially in interior-based games. In the videos above, you can see a before/after comparison of culling based on Hardware Occlusion Queries. It allows skipping objects occluded by others. A side effect is that it can cause some object popping artifacts, especially under heavy motion. Aside from culling based on hardware queries, we&#39;ve implemented HZB-based culling, which yields more conservative results and scales better with high object counts. It works on static/animated models, particle effects, texts, terrain, foliage, and even dynamic shadows.</p>
+<p>In the future, we plan to implement GPU-only culling with indirect drawing to skip the CPU-readback latency issue (via Two-Pass Culling). Finally, the new interface allows plugging in custom culling implementations (eg., software rasterization or even pre-baked offline).</p>
+<h3 id="new-wireframe-debug-view">New Wireframe Debug View</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><img src="media/wireframe-1.png" alt="New Wireframe Debug View"></td>
+<td><img src="media/wireframe-2.png" alt="New Wireframe Debug View"></td>
+</tr>
+</tbody>
+</table>
+<p>Old and unusable wireframe view mode got a refresh, and <strong>now it looks good</strong>. Wireframe lines are drawn on top of the lit viewport with a <strong>depth-based color gradient</strong> and <strong>alpha-blending occluded meshes</strong> to improve readability. This view comes in handy when profiling or inspecting level and content.</p>
+<h3 id="reversed-z">Reversed Z</h3>
+<p>Flax rendering offers a new way of reversed depth projection that draws the scene depth buffer from <code>1</code> to <code>0</code>, instead of the typical <code>0</code> to <code>1</code>. This results in more depth precision being moved far from camera, where is usually needed, thus improving the quality of rendering large worlds. The new approach is default but can be disabled in custom engine builds. See <em>Migration Guide</em> down below to learn how this change might affect your projects.</p>
+<h3 id="audio-device-detection">Audio Device Detection</h3>
+<p>On many platforms, such as Windows, Linux, Android, macOS, iOS, and Web we use <code>OpenAL</code> API to play audio. This allows us to cover a lot of systems with the same implementation code. However, on Desktop we had issues with no auto-switching the output audio device when changing it on the system. Now, if players toggle output from headphones to speakers, your game will automatically follow and redirect the output to a proper device.</p>
+<h3 id="hardware-instancing-for-animated-model">Hardware Instancing for Animated Model</h3>
+<p><img src="media/animated-model-instancing.png" alt="Hardware Instancing for Animated Model"></p>
+<p>Animated Models rendering has been refactored to store their skeleton bones data inside a global shared GPU buffer. This allowed us to <strong>batch the same skinned meshes</strong> using the same materials to <strong>draw at once within a single draw call</strong>. New feature greatly improves performance and helps to scale projects made with Flax to large open-worlds. In the picture above, you can see <strong>5,000</strong> animated and rendered basic characters (from <em>Mixamo</em>) that run at 60fps, including per-bone motion blur and shadows (on <em>RTX 2080 Ti</em>). Instancing significantly reduces CPU overhead; in this case, <strong>all of those models are animated and rendered within 4ms</strong>.</p>
+<h3 id="fsr-4-and-taau">FSR 4 and TAAU</h3>
+<p>Nowadays, upscaling rendered image has become an integral part of most of the released games. While it leads to overblurry visuals with a lack of pixel-perfect sharpness, it has become a necessity in order to target higher frame rates, especially on 4K displays. Flax already offers ready-to-use <a href="https://github.com/FlaxEngine/FidelityFX-FSR">FSR</a> and <a href="https://github.com/FlaxEngine/DLSS">DLSS</a> plugins but we’ve added in-built support for upscaling game image during Temporal AA, which is commonly known as <strong>Temporal Anti-Aliasing Upsampling</strong> (<strong>TAAU</strong>). This method performs image upscaling while doing temporal history blending and yields acceptable results for small upscaling (eg. 80% render res). Our FSR plugin has been updated to the latest SDK version which contains <strong>AMD FSR 4</strong>.</p>
+<p>Additionally, we’ve fixed global material textures mip level offset which ensures textures stay sharper when rendering image in lower resolution.</p>
+<h3 id="all-way-resizable-nodes">All-Way Resizable Nodes</h3>
+<p><img src="media/all-resiable-nodes.gif" alt="All-Way Resizable Nodes"></p>
+<p>Various resizable nodes such as comments or curves can be resized from all sides now. Also, node edges highlight when a mouse cursor hovers over them to ease usage. Try it, it feels so smooth now!</p>
+<h3 id="gpu-memory-profiler-update">GPU Memory Profiler Update</h3>
+<p><img src="media/gpu-memory-profiler-preview.png" alt="GPU Memory Profiler Update"></p>
+<p>GPU Memory profiler tab can <strong>preview selected resource</strong> now. It displays details such as data format, resource size, or dimensions. Textures (incl. render targets) are visualized and can be saved to file with a button. Additionally, GPU resource list has been filtered to skip showing internal objects such as PSOs, constant buffers, and others that are not relevant to game developers, hence their small impact.</p>
+<h3 id="behavior-trees-improvements">Behavior Trees Improvements</h3>
+<p><img src="media/bt-improvements.png" alt="Behavior Trees Improvements"></p>
+<p>Behavior Trees editing got several significant improvements. Node decorators can <strong>display condition debug text</strong>, which greatly improves the readability of the logic. During play-mode those condition texts are colored based on the condition result to further improve the debugging experience. Also, decorators should match node size to reduce misplacement bugs.</p>
+<h3 id="object-interface-reference">Object Interface Reference</h3>
+<p>For those who like using Object Oriented Programming with interfaces and extendable scripting, we’ve added a new utility called <code>ScriptingObjectInterfaceReference&lt;T&gt;</code>. It holds a reference to an object (eg. <code>Script</code> or <code>Actor</code>) which implements an interface <code>T</code>. It works in both C++ and C# code with full support for serialization, prefab references, and editor that shows an object picker in properties panel.</p>
+<h3 id="ui-post-processing">UI Post Processing</h3>
+<p><img src="../../ui/tutorials/media/curved-gui.gif" alt="UI Post Processing"></p>
+<p><code>RenderToTextureControl</code> draws the underlying UI structure into a texture and displays its contents instead of redrawing complex UI every frame. Now, it allows to draw a rendered UI with a custom material shader. In the shown example with some heavy distortion. It&#39;s an easy way to stylize player HUD to match the artistic vision of the game. See the dedicated <a href="../../ui/tutorials/create-curved-ui.html">tutorial</a> on how to do it yourself.</p>
+<h3 id="roadmap-to-flax-20">Roadmap to Flax 2.0</h3>
+<p><strong>Flax has been proven as a production-ready engine with released titles and an actively growing community</strong>. Now, it&#39;s time to start planning our next steps. In August 2026, we had an open discussion on <a href="https://flaxengine.com/discord">our Discord server</a> about the future and expectations of <strong>Flax 2.0</strong> (<a href="https://discord.com/channels/437989205315158016/437989205315158018/1534493407110631474">link to thread</a>). Then we put major topics and ideas into the <a href="https://trello.com/c/LRLczTAV/374-flax-20">roadmap card</a> (subject to change).
+The current plan is as follows:</p>
+<ul>
+<li>Start discussions and design</li>
+<li>Release <strong>Flax 1.13</strong> (October 2026) <em>&lt;- we&#39;re here now</em></li>
+<li>Release <strong>Flax 1.14</strong> in Q1 2027 with:<ul>
+<li>New Editor Style</li>
+<li>Focus on non-rendering areas (esp. UI, Input and Scripting)</li>
+<li>Branch off for Flax 2.0</li>
+</ul>
+</li>
+<li>Release <strong>Flax 1.15</strong> in Q3 2027<ul>
+<li>Mostly bug fixing</li>
+</ul>
+</li>
+<li>Release <strong>Flax 2.0 late 2027</strong></li>
+</ul>
+<p>This provides about a year of ongoing updates of Flax 1 for those who want to start using it or are in active production. We aim to provide full backwards compatibility when upgrading projects to Flax 2. We invite everyone to come and join Flax Discord to be part of this discussion on <code>#flax-2</code> channel.</p>
 <h2 id="migration-guide">Migration Guide</h2>
-<h3 id="todo-1">TODO</h3>
-<p>TODO</p>
+<h3 id="from-net-8-to-net-10">From .NET 8 to .NET 10</h3>
+<p>Our policy on <strong>.NET compatibility</strong> is to use the current <strong>Long Term Support (LTS) version as a base</strong> for the engine, with an option to run on the newer .NET. For example, previous Flax 1.12 uses .NET 8, which ends its support lifecycle soon; thus, Flax 1.13 uses .NET 10 as a base (LTS for the next 2 years). This is crucial for proper support on consoles and mobile, which are less flexible in terms of new .NET updates (due to limited team resources). Now, C# 14 is supported by default, but C# projects cannot be loaded with older Visual Studio versions anymore: Microsoft&#39;s decision to use <strong>Visual Studio 2026 for .NET 10 (and higher)</strong>.</p>
+<h3 id="reverse-z">Reverse Z</h3>
+<p>Switching to reversed depth buffer changes the order of values in depth buffer and projection matrix layout. Instead of going from <code>0</code> to <code>1</code>, the order is reversed to <code>1</code> to <code>0</code> - adds more precision to far distances, which improves overall rendering quality. Most materials and shaders should work out of the box, but in case of visual issues, see <code>Common.hlsl</code> header in engine to use utilities such as <code>DEPTH_RANGE_MIN</code>/<code>DEPTH_RANGE_MAX</code>/<code>DEPTH_CMP</code> in your shader code. Also, <code>ComparisonFunc</code> enum got new <code>Default</code>/<code>DefaultInv</code>/<code>DefaultEqual</code> entires that map to proper depth testing no matter the current engine config on the reversed depth. Engine can be built with <code>UseReverseZ</code> set to <code>false</code> in <code>Flax.flaxproj</code> to use the default projection.</p>
+<h3 id="vulkan-updates">Vulkan Updates</h3>
+<p>We&#39;ve upgraded the minimum supported Vulkan API version on several platforms:</p>
+<ul>
+<li>Windows to <code>1.2</code>,</li>
+<li>Android to <code>1.1</code>,</li>
+<li>macOS/iOS to <code>1.4</code>.</li>
+</ul>
+<p>This still provides very good player support coverage and simplifies implementation and gives more room for improvements</p>
+<h3 id="scene-animation-remapping-of-script-ids">Scene Animation Remapping of Script IDs</h3>
+<p>We&#39;ve fixed Scene Animation <code>Script</code> tracks created for prefab objects to store the script <code>PrefabObjectID</code> instead of the runtime instance <code>ID</code>. This allows <code>SceneAnimationPlayer.UsePrefabObjects</code> to remap prefab script tracks correctly when a scene animation is played on prefab instances. There is no automatic migration; thus existing Scene Animation assets that were already saved with incorrect script runtime IDs will not be fixed automatically and need to be re-authored or re-saved after retargeting the affected script tracks. <a href="https://github.com/FlaxEngine/FlaxEngine/pull/4150">#4150</a></p>
 <h3 id="api-changes">API Changes</h3>
 <ul>
 <li>Automatic GPU Debug Layer has been disabled in <code>Debug</code> builds and can be activated manually via command line <code>-gpudebug</code> in both <code>Debug</code> and <code>Development</code> builds. <code>GPU_ENABLE_DIAGNOSTICS</code> has been renamed to <code>GPU_ENABLE_DEBUG_LAYER</code>.</li>
 </ul>
-<h3 id="known-issues">Known Issues</h3>
-<ul>
-<li>On Linux with <code>X11</code> the new <code>SDL</code> platform backend doesn&#39;t work with drag&amp;drop if <code>XInput2</code> is active. Use Wayland (<code>-wayland</code> command arg) or compile engine with <code>SDL: false</code> for Linux on X11.</li>
-</ul>
 <h2 id="changelog">Changelog</h2>
-<h3 id="version-113xxxx0---xx-xx-2026">Version 1.13.XXXX.0 - XX XX 2026</h3>
-<p>Contributors: TODO</p>
-<p>PRs merged: TODO</p>
+<h3 id="version-11370120---21-october-2026">Version 1.13.7012.0 - 21 October 2026</h3>
+<p>Contributors: mafiesto4, lifeformed, Muzz, HydrogenC, Niko, GoaLitiuM, xrEugene, RomanZhu, Snakemonster, envision3d, xxSeys1, ThePhantomMask, Tryibion, Duroxxigar, ifromstone, jb-perrier, Alewinn-TerizKoming, luchu1993, TyGrze, ZaPx64, CodeForBeauty, DanielMacura, daveranan, Swiggies, vaibhav8a, ghueldre-pierre, Withaust, killerdevildog, fibref, vthirulo, TONYflare123, hallister, meet-brad-ch</p>
+<p>PRs merged: 130</p>
 <ul>
-<li>TODO</li>
+<li>Add <strong>Hardware Occlusion Culling</strong> to models, foliage, particles, terrain and local light shadows</li>
+<li>Add <strong>HZB Occlusion Culling</strong></li>
+<li>Add more logging on GPU crash</li>
+<li>Add <code>Array</code> ctor from <code>Span</code></li>
+<li>Add security limits for network to avoid too many messages processing</li>
+<li>Add option to hide debug commands (eg. one auto-added within container class)</li>
+<li>Add new defaults to Graphics settings to target <code>High</code> by default</li>
+<li>Add auto-fill to plugin project clone based on clipboard</li>
+<li>Add debug preview to selected resource in GPU Memory tab</li>
+<li>Add API to draw Skinned Model from code with Animated Model pose</li>
+<li>Add <code>FLAXENGINE_VERSION_MAJOR</code>/<code>FLAXENGINE_VERSION_MINOR</code> macros to shaders compilation</li>
+<li>Add <code>PostProcessEffect.CollectDrawCalls</code> to properly draw custom meshes</li>
+<li>Add temporal dithering and more accurate blending for contact shadows</li>
+<li>Add volume debug draw highlight to the selected env probe</li>
+<li>Add <strong>Light Overlap debug view mode</strong></li>
+<li>Add <code>IndirectShadowsStrength</code> to <code>GI</code> settings for artist-controlled light leaking</li>
+<li>Add <strong>NVIDIA PerfSDK plugin for Flax</strong> Engine</li>
+<li>Add <code>Graphics.Shadows.Dump</code> command for profiling shadow mapping</li>
+<li>Add <code>Graphics.GI.Dump</code> command for profiling DDGI/GlobalSDF</li>
+<li>Add <code>Graphics.GI.GetConvergence</code> to use GI bounce progress for game loading screens/fades</li>
+<li>Add new <strong>DDGI Reflections rendering</strong> mode for <strong>fully dynamic indirect specular</strong></li>
+<li>Add <code>CanBuild</code> to target for selective project references compilation</li>
+<li>Add <code>GIProbesSpacing</code> and <code>GlobalSurfaceAtlasResolution</code> to global <code>Graphics</code> for runtime editing</li>
+<li>Add noise to Global SDF and Surface Atlas debug preview to smooth the tracing</li>
+<li>Add Global SDF dynamic chunks updates between full cascade updates to hide latency on fast moving objects</li>
+<li>Add new <code>Lighting</code> debug view mode for both diffuse and specular lighting preview without material colors</li>
+<li>Add option to render DDGI indirect lighting in half-res with bilateral upscaling</li>
+<li>Add zooming in and out (FOV) in editor viewport using <code>C</code> and <code>Z</code> keys</li>
+<li>Add support for Windows 11 SDK version <code>28000</code></li>
+<li>Add auto focus on model when changing Base Model in Anim Graph</li>
+<li>Add direction gizmo rotation while holding right mouse button</li>
+<li>Add help support to Debug Commands via XML docs parsing</li>
+<li>Add client-side window decorations support for macOS editor windows</li>
+<li>Add <code>MacWindow</code> logo loading and use correct one for Editor</li>
+<li>Add Volume to audio clip import options</li>
+<li>Add material instance creation out of other instance</li>
+<li>Add filtering whitespaces to Xml doc comments of type members and optimize filtering</li>
+<li>Add type picker when creating abstract class or interface</li>
+<li>Add cross button to unset abstract class or interface object value</li>
+<li>Add layers settings shortcut to actor layer dropdown</li>
+<li>Add support for building Android targets from macOS</li>
+<li>Add navigation to Slider control</li>
+<li>Add <code>Create Prefab Variant</code> option to Prefab asset context menu</li>
+<li>Add utility UI Control spawn menu inside scene/prefab context-menu</li>
+<li>Add middle and right mouse button actions to asset/object pickers to clear value or show popup quickly</li>
+<li>Add shortcut to show editor windows content (<code>Ctrl + 0</code>)</li>
+<li>Add max .NET version to 11</li>
+<li>Add hiding tooltips when mouse buttons are pressed</li>
+<li>Add custom <strong>animation inputs to Multi Blend nodes</strong></li>
+<li>Add improved tooltips to Visual Script types with file name</li>
+<li>Add auto-scroll the Content Window navigation bar to the current folder</li>
+<li>Add grey display for deprecated enum options</li>
+<li>Add improved Rider projects C++ preprocessor definitions (Linux/macOS)</li>
+<li>Add new <code>ScriptingObjectInterfaceReference</code> to reference object with interface</li>
+<li>Add rich text formatting to Debug Log title messages</li>
+<li>Add <code>Start</code>/<code>EndTextInput</code> for control to toggle character input events</li>
+<li>Add MSDF font enhancement (eg. shared size per-asset)</li>
+<li>Add <strong>word wrap support to Rich Text Box</strong></li>
+<li>Add various improvements to CSG Brushes editing workflow</li>
+<li>Add more useful titles for BT decorator nodes</li>
+<li>Add red/green highlights to debug BT node decorator result</li>
+<li>Add editable keyframe proxies for linear and bezier curve editors, including time/frame fields and curve values</li>
+<li>Add tangent editing support for bezier curve keyframes in the keyframe edit popup</li>
+<li>Add curve keyframe edit popup draggable so it can be moved away from the curve view</li>
+<li>Add <strong>CLion support</strong> (via CMake project files)</li>
+<li>Add option when entering play mode to always restore to the editor window after exiting play mode</li>
+<li>Add auto-select of newly copied/moved content items</li>
+<li>Add <code>CHECK_NO_RETURN</code> for checks in code that should continue function execution</li>
+<li>Add <code>VariantType::GetScriptingType</code> for easier type information access</li>
+<li>Add simpler <code>Variant::Enum</code> that auto-setups variant type from enum scripting info</li>
+<li>Add more LOD Generation options to model import settings (eg. borders lock, preserve UVs)</li>
+<li>Add <code>Physics::DeleteScene</code></li>
+<li>Add <strong>properties search field</strong></li>
+<li>Add distance-scale to vertex paint vertices</li>
+<li>Add vertex paint brush size changing with shift+scroll</li>
+<li>Add improvements to Gameplay Globals editing</li>
+<li>Add auto-renaming newly added Visject parameters</li>
+<li>Add <strong>Texture and Cube Texture support to Gameplay Globals</strong></li>
+<li>Add <code>RealtimeSkybox</code> mode to <code>SkyLight</code> for dynamic skylight</li>
+<li>Add <code>Brightness</code>, <code>ResolusionScale</code>, <code>DebugView</code>, and <code>LayerMask</code> to viewport persistence</li>
+<li>Add Video playback value on Video Player</li>
+<li>Add way to get blackboard by type</li>
+<li>Add <code>AGENTS.md</code> file (to Engine repo)</li>
+<li>Add auto scroll to new track when adding track to animation</li>
+<li>Add groups to Animated Model properties and improve skeleton debug drawing</li>
+<li>Add GetValue by type in c# for gameplay globals</li>
+<li>Add <code>Escape</code> key to deselect in Editor</li>
+<li>Add <code>VersionControlInfo</code> to output game build info and log game version with branch/commit info</li>
+<li>Add <code>D3D12MemoryAllocator</code> for resource allocations on DX12</li>
+<li>Add <code>GPUMemoryStats</code> for GPU video memory stats</li>
+<li>Add <code>GPUDrawPass</code> for more efficient render attachments setup</li>
+<li>Add detecting Vulkan SDK version in build tool</li>
+<li>Add scalability via AA Quality setting for TAA</li>
+<li>Add <strong>realistic soft shadows on Ultra quality</strong> with <code>PCSS</code> filter</li>
+<li>Add <code>SourceAngle</code> property to Directional light that controls PCSS penumbra size</li>
+<li>Add highlight to Motion Vectors Debug view for better content optimizing</li>
+<li>Add <code>Optimization</code> sub-group in view modes list in Editor Viewport</li>
+<li>Add VSync support to Vulkan</li>
+<li>Add support for loading custom mouse cursor images</li>
+<li>Add support for using macros in scripting function parameter default values</li>
+<li>Add <code>GetTextureData</code> function to texture API in C#</li>
+<li>Add &#39;GPUBuffer&#39; parameter type to materials and particles</li>
+<li>Add rendering stats for Data Upload</li>
+<li>Add <strong>Reversed Z rendering</strong> for higher depth buffer precision in open-worlds</li>
+<li>Add in-built editors for <code>DateTime</code> and <code>TimeSpan</code></li>
+<li>Add <code>ShowInPlayMode</code> to <code>HideInEditor</code> attribute for properties/fields that should display in editor only during play mode</li>
+<li>Add new <code>Level.PreloadSceneAsync</code> for streaming levels before they need to be loaded in</li>
+<li>Add debug prints for logs init for console issues troubleshooting</li>
+<li>Add missing serialization and empty ctor to <code>CultureInfo</code></li>
+<li>Add <code>EditorUtilities::GetSDK</code> to query SDKs via <code>Flax.Build</code> from editor</li>
+<li>Add <code>FromMemory</code> and <code>LoadMemory</code> to <code>Texture</code> for loading images from memory</li>
+<li>Add <code>GetUserAvarar</code> to Online Platform interface</li>
+<li>Add <strong>rich-presence to Online Platform interface (status text and game id)</strong></li>
+<li>Add game overlay UI utilities to Online Platform interface</li>
+<li>Add online platform implementation for <strong>PSN on PS5</strong></li>
+<li>Add GDK manifest localization to fix packaging issue</li>
+<li>Add half-res DDGI reflections resolving to optimize rendering on low-end devices</li>
+<li>Add Global SDF trace step scale for SSR reflections to handle SSR Quality</li>
+<li>Add <code>ViewportRect</code> to <code>Camera</code> and rendering for split-screen drawing</li>
+<li>Add <code>ViewportRect</code> to <code>UICanvas</code> for UI placement</li>
+<li>Add <code>InputLatencyMs</code> stat to <code>ProfilingTools</code></li>
+<li>Add <code>Loaded</code> event to <code>Asset</code> in scripting</li>
+<li>Add <code>BoundingSphere.Transform</code> with <code>Transform</code> instead of <code>Matrix</code></li>
+<li>Add <code>GPUQueryType::BinaryOcclusion</code> for simpler visibility checks</li>
+<li>Add <code>MaterialTextureMipBias</code> to control texture mip bias in materials for better frame upscaling</li>
+<li>Add new <strong>temporal upsampling option (TAAU)</strong> when using location <code>DuringAntiAliasing</code></li>
+<li>Add new FSR 4.1 plugin update (SDK 2.3)</li>
+<li>Add <code>Graphics::MotionVectors::MinObjectScreenSize</code> to skip too small objects from drawing motion vectors</li>
+<li>Add mesh index buffer optimization based on <code>meshoptimizer</code> library</li>
+<li>Add Global SDF Overdraw debug mode for content optimizations</li>
+<li>Add improvements to  DDGI sampling and filtering in areas far from probes</li>
+<li>Add improved fallback GI outside the DDGI range to use a special ambient probe for stability</li>
+<li>Add <code>CascadeBlendSize</code> to Directional Light</li>
+<li>Add <code>DefaultProbeCubemapFormat</code> to Graphics Settings with option to compress env probe textures</li>
+<li>Add <code>MeshAccessor.LoadBuffer</code> with format for Index Buffers</li>
+<li>Add <strong>Temporal Antialiasing as default AA method</strong></li>
+<li>Add selection drawing and picking gizmo to Foliage Types editing tab</li>
+<li>Add audio device change detection in OpenAL backend</li>
+<li>Add <code>ExpandChildSize</code> option to vertical/horizontal panels to resize child controls to fill the panel size</li>
+<li>Add <code>DrawMaterial</code> feature to <code>RenderToTextureControl</code> for custom post-processing the cached UI image</li>
+<li>Add <code>ConstantInvalidate</code> option to <code>RenderToTextureControl</code> for no-cached image</li>
+<li>Add <code>Bypass</code> feature to <code>RenderToTextureControl</code> to skip rendering cached image</li>
+<li>Disable Motion Blur and Eye Adaptation by default</li>
+<li>Deprecate the <code>Direction</code> actor property and replace with <code>Forward</code></li>
+<li>Remove deprecated <code>UWP</code> platform from Game Cooker window</li>
+<li>Rename <code>SceneRenderTask::RenderingPercentage</code> to <code>RenderScale</code></li>
+<li>Rename Sphere Mask node A and B inputs to be more clear what they do</li>
+<li>Rename Actor bounding box and sphere properties to be more verbose with <code>Bounding</code> prefix</li>
+<li>Rename <code>BRDF</code> visibility functions prefix to <code>V_</code> from <code>Vis_</code></li>
+<li>Change default for showing Debug Draw in game window</li>
+<li>Optimize XML documentation reference parsing and overall performance</li>
+<li>Optimize model actors entries serialization</li>
+<li>Optimize auto generated Variant Types in bindings to reduce dynamic memory allocs in game builds</li>
+<li>Optimize dirty shadow bounds update for particles and foliage</li>
+<li>Optimize Vulkan texture clears with render pass attachments clear operation</li>
+<li>Optimize Vulkan render passes with a new <code>GPUDrawPass</code> to manually control attachment operations in higher-level API</li>
+<li>Optimize various rendering effects with <code>GPUDrawPass</code></li>
+<li>Optimize GPU memory allocations on D3D12 with <code>D3D12MemoryAllocator</code></li>
+<li>Optimize foliage serialization by batching instance data, performing quantization, and LZ4 compression</li>
+<li>Optimize first scene startup by preloading it during loading screen</li>
+<li>Optimize content modifications watching events processing in large projects</li>
+<li>Optimize CPU rendering of shadowed foliage by splitting draw contexts into separate async jobs</li>
+<li>Optimize foliage instance bounds calculations</li>
+<li>Optimize <code>FoliageInstance</code> size to cut down memory by and reduce cache misses when drawing foliage</li>
+<li>Optimize foliage rendering with less cache misses</li>
+<li>Optimize foliage drawing by caching per-instance world matrix</li>
+<li>Optimize large scene files loading by aligning json pool allocator pages to 64kB</li>
+<li>Optimize large scene/prefa/json assets metadata loading by avoiding parsing full contents</li>
+<li>Optimize draw calls batching and instancing with better sort keys generation and processing</li>
+<li>Optimize shadows and depth rendering with instancing support for transparent shaders</li>
+<li>Optimize <code>LightmapUVs</code> to be stored already as <code>Half4</code> to avoid runtime conversions during rendering</li>
+<li>Optimize scene rendering loop performance</li>
+<li>Optimize Global Surface Atlas to cache objects shader data</li>
+<li>Optimize Global Surface Atlas updates distribution for subobjects (eg. foliage instances)</li>
+<li>Optimize Global Surface Atlas with object draws limit per frame</li>
+<li>Optimize Global Surface Atlas defragmentation with copying old atlas to avoid redrawing all objects</li>
+<li>Optimize Global Surface Atlas full direct lighting redraw to copy whole emissive atlas at once</li>
+<li>Optimize basic <code>Mathf</code> function to use more inlining</li>
+<li>Optimize <code>Mathf</code> to use <code>float</code> versions of intrinsic</li>
+<li>Optimize <strong>Animated Model rendering with hardware instancing</strong></li>
+<li>Optimize animated model startup to avoid double init of the bones buffer and pose</li>
+<li>Optimize resizing dictionary to add new unique keys faster for primitive and <code>int</code> values</li>
+<li>Optimize DDGI probes debug with a batched instanced draw</li>
+<li>Optimize DDGI indirect lighting resolving to use depth bounds test</li>
+<li>Optimize rendering when using TAA to draw PostFX directly to backbuffer</li>
+<li>Optimize development-only shaders and rendering code to compile it out in Release game builds</li>
+<li>Refactor <code>BRDF</code> roughness input to be squared</li>
+<li>Refactor Temporal Anti-Aliasing shader to have less ghosting and quality scalability</li>
+<li>Refactor <code>RenderingUpscaleLocation</code> enum item names</li>
+<li>Refactor <code>Wireframe</code> view mode to draw wireframe on top of lit view</li>
+<li>Refactor <code>Asset</code> events naming to match engine scheme</li>
+<li>Refactor <code>CommandLine</code> parsing and processing</li>
+<li>Refactor <code>GeometryDrawStateData</code> storage into <code>RenderBufers</code> for correct split-screen rendering</li>
+<li>Refactor <code>ISceneRenderingListener</code> events to contain more data</li>
+<li>Refactor rendering code by moving <code>RenderContext</code> to a separate harder file</li>
+<li>Refactor <code>Actor::Draw</code> to use only variant with <code>RenderContextBatch</code> to simplify rendering code</li>
+<li>Refactor <code>NetworkMessage</code> and <code>NetworkStream</code> to handle errors gracefully, including in Release builds</li>
+<li>Refactor engine shaders folder to have better organization</li>
+<li>Refactor <code>OnlinePlatformXboxLive</code> and <code>OnlinePlatformSteam</code> into shared <code>FlaxEngine.Online</code> namespace</li>
+<li><strong>Update to .NET 10</strong></li>
+<li>Update <code>LZ4</code> library to <code>v1.10</code></li>
+<li>Update to the latest Vulkan SDK <code>1.4.350</code></li>
+<li>Update Vulkan API to <code>1.2</code> on Windows</li>
+<li>Update Vulkan API to <code>1.1</code> on Android</li>
+<li>Update Vulkan API to <code>1.4</code> on macOS and iOS</li>
+<li>Update <code>DirectX12Agility</code> to <code>1.619.3</code></li>
+<li>Update <code>DirectXShaderCompiler</code> to <code>1.9.2602</code></li>
+<li>Update actor <code>LookingAt</code> to be a more descriptive name</li>
+<li>Fix deprecated flag usage when loading scenes over multiple frames</li>
+<li>Fix loading <code>SceneReference</code> property in Visual Script</li>
+<li>Fix Global Surface Atlas rasterization of objects with negative scale</li>
+<li>Fix Global Surface Atlas tiles padding and position precision to have proper stability</li>
+<li>Fix DDGI sampling when using non-directional lighting (eg. smoke particles or volumetric fog)</li>
+<li>Fix default shadow depth bias values and control them based on shadow resolution/quality mix</li>
+<li>Fix Directional Light fade at distance</li>
+<li>Fix Directional Light rendering to be skipped when color alpha is zero</li>
+<li>Fix <code>Guid</code> diff serialization and loading invalid values</li>
+<li>Fix editing flag enum to properly toggle bits incl. bit masks</li>
+<li>Fix missing SDK print for ones from modules or plugins</li>
+<li>Fix editing array of <code>CultureInfo</code> values</li>
+<li>Fix <code>ForDistribution</code> build option to not be explicitly enabled in <code>Release</code> builds</li>
+<li>Fix various shader warnings</li>
+<li>Fix UI double-click actions to work only with left mouse button</li>
+<li>Fix editor fonts resolution scale on High DPI screens</li>
+<li>Fix main camera by proper active cameras list ordering</li>
+<li>Fix delay on virtual GPU texture upload to be immediate</li>
+<li>Fix Quad Overdraw pass to skip draws from materials that don&#39;t support it</li>
+<li>Fix <code>CanvasScaler</code> point projection when using location offset</li>
+<li>Fix for flickering tree structures on expand/collapse</li>
+<li>Fix Windows SDKs and Toolsets log from build tool to be sorted descending by version</li>
+<li>Fix compiling project with plugins for Web</li>
+<li>Fix project version control info for empty <code>.git</code> repo</li>
+<li>Fix Global Surface Atlas sampling sub-texel error</li>
+<li>Fix self-shadowing artifacts in DDGI on fast moving objects</li>
+<li>Fix DDGI/SDF quality in editor view when moving static objects around</li>
+<li>Fix Debug Draw shapes manual depth test when using resolution upscaling</li>
+<li>Fix various rendering elements when using upscaling</li>
+<li>Fix using <code>Tools</code> menu without Game Settings asset</li>
+<li>Fix custom draw calls submission within post-process callback</li>
+<li>Fix Global Surface Atlas with large worlds</li>
+<li>Fix height fog density calculation with large worlds</li>
+<li>Fix warnings when running on <code>null</code> renderer</li>
+<li>Fix rendering transparent material on WebGPU without shadows</li>
+<li>Fix occlusion queries on WebGPU and Vulkan</li>
+<li>Fix missing network messages reading init to avoid crashes on incorrect message</li>
+<li>Fix various edge-cases in network replication system to avoid crashes</li>
+<li>Fix dangling replication queue items and parts after client disconnected</li>
+<li>Fix saving virtual Material Instance asset</li>
+<li>Fix safety of the network handshake and C# network stream</li>
+<li>Fix <code>ENet</code> packet leak after receive event</li>
+<li>Fix <code>ENet</code> network driver to use 3 separate channels for different packet types</li>
+<li>Fix <code>ENet</code> network driver stats from all peers</li>
+<li>Fix assertion on shader load failure</li>
+<li>Fix missing <code>Int2</code>/<code>Int3</code>/<code>Int4</code> in <code>Variant</code> support implementation parts</li>
+<li>Fix Rider detection on macOS when installed in the user Applications folder</li>
+<li>Fix Vulkan Tracy timestamp queries on MoltenVK</li>
+<li>Fix macOS popup/tooltip windows handling</li>
+<li>Fix drag&amp;drop on X11 Linux with SDL</li>
+<li>Fix mouse position in events reported from caption area on Windows</li>
+<li>Fix window decoration buttons not clickable with DPI scale</li>
+<li>Fix property get/set function name length in dotnet bindings</li>
+<li>Fix output log history popup management to smoother usage</li>
+<li>Fix <code>MeshAccessor</code> triangle count calculation bug</li>
+<li>Fix Variant static typenames caching bug in Editor</li>
+<li>Fix asset &#39;Reload&#39; option to be available when asset failed to load for manual load</li>
+<li>Fix asset storage handling when file is locked</li>
+<li>Fix asset cache eviction for locked files to retain cached info</li>
+<li>Fix reloading assets that failed to load</li>
+<li>Fix dirtying scenes after building navmesh in Editor</li>
+<li>Fix scene texture node with <code>WorldPosition</code></li>
+<li>Fix model material access with empty entries</li>
+<li>Fix Web build when python is installed in folder with whitespaces in path</li>
+<li>Fix building deps for Windows ARM64</li>
+<li>Fix UI focus entries list when opening import files dialog</li>
+<li>Fix auto-selecting newly imported or created assets in Editor</li>
+<li>Fix prefab Script track IDs for Scene Animation remapping</li>
+<li>Fix vertex paint brush size to match the highlight sphere</li>
+<li>Fix Editor Grid jitter after TAA resolve</li>
+<li>Fix <code>ProgressBar</code> fill with large margin</li>
+<li>Fix spline editing in Large Worlds</li>
+<li>Fix alternating table row coloring</li>
+<li>Fix Render2D line thickness scaling</li>
+<li>Fix procedural Skinned Mesh creation from code</li>
+<li>Fix t-posing when Multi Blend 2D when one of the triangulated point animations is empty or loading</li>
+<li>Fix timeline curve expanding to properly show whole curve area</li>
+<li>Fix GUI blur panel to respect input image alpha</li>
+<li>Fix Camera Space canvas rendering to properly clip viewport</li>
+<li>Fix collapsed curve keyframes display bug</li>
+<li>Fix mesh vertices deduplication to use relative error, not fixed value</li>
+<li>Fix Large World offset bug in triplanar texture nodes</li>
+<li>Fix eye adaptation to be turned off in editor asset previews</li>
+<li>Fix shader error when using non-ASCII characters in material</li>
+<li>Fix importing skinned models with multiple LODs</li>
+<li>Fix text box highlighting not using DPI</li>
+<li>Fix material drag over highlights to not flicker</li>
+<li>Fix missing distortion rendering on Deformable materials</li>
+<li>Fix missing treeview folder shortcuts</li>
+<li>Fix project generation when configuration/platform is unsupported</li>
+<li>Fix Editor toolbar to exclude project path but only name</li>
+<li>Fix dynamic C# scripting features in Editor by preloading stdlib assembly</li>
+<li>Fix indexed properties from displaying in Editor (throws exception)</li>
+<li>Fix terrain resolution in editor</li>
+<li>Fix terrain collision leftover when destroyed manually</li>
+<li>Fix terrain patch add mode not picking patches in scaled terrain</li>
+<li>Fix game window resize to maintain placement within screen (eg. centered)</li>
+<li>Fix game window resolution when resizing during fullscreen on Windows</li>
+<li>Fix game window to maintain resolution and be centered when going out the fullscreen on Windows</li>
+<li>Fix window layout when changing System DPI on Windows</li>
+<li>Fix infinite grid actually infinite</li>
+<li>Fix mesh index buffer when using 32-bit indices</li>
+<li>Fix content browser stealing focus from popup asset windows on SDL</li>
+<li>Fix Wayland window not getting attached to the drag operation</li>
+<li>Fix Vulkan swapchain surface to be preserved during resize</li>
+<li>Fix the release of Vulkan samplers</li>
+<li>Fix <code>NodesCache</code> desync after hot-reload in Editor</li>
+<li>Fix C# std lib detection due to <code>RepositoryUrl</code> change</li>
+<li>Fix nested prefab stack overflow when adding new object to nested prefabs hierarchy</li>
+<li>Fix nested prefab stack overflow when applying changes with animated models inside hierarchy</li>
+<li>Fix CSG Brush face moving bugs</li>
+<li>Fix mesh collider updates after recooking collision data</li>
+<li>Fix curve track right-drag panning responsiveness</li>
+<li>Fix curve track resize handling</li>
+<li>Fix Scene Animation preview playback controls and time comparison behavior</li>
+<li>Fix scripts/content files getting deleted after file modifications</li>
+<li>Fix scripting assembly file loading when file is locked</li>
+<li>Fix Editor&#39;s Game window minor stability issues</li>
+<li>Fix Editor windows order when restoring after scripts reload</li>
+<li>Fix floating editor window ordering and focus restoration on macOS</li>
+<li>Fix default value in Editor when it&#39;s <code>null</code> for value-type</li>
+<li>Fix GUI traversal during child removal</li>
+<li>Fix streaming of wide/tall textures</li>
+<li>Fix discarding unsaved asset editor changes</li>
+<li>Fix Roslyn analyzer include resolution</li>
+<li>Fix using <code>NuGet</code> package with different dependencies</li>
+<li>Fix Game Cooker wait on code compile/load end before cooking starts</li>
+<li>Fix <code>ParseFloat</code> rejecting a &#39;+&#39; sign in the exponent</li>
+<li>Fix slider control with negative minimum range value</li>
+<li>Fix spawning actors in viewport to have better origin placement</li>
+<li>Fix animation slot bugs and stabilize scripting playback</li>
+<li>Fix BT node size when renaming decorator</li>
+<li>Fix bug in BT sub tree knowledge type validation</li>
+<li>Fix C# &#39;IsByRefLike&#39; types that cannot be created on heap</li>
+<li>Fix <code>In</code>/<code>Out</code> attribute warning in generated bindings for boolean arrays</li>
+<li>Fix Multi Blend animations reversed playback when using negative speed</li>
+<li>Fix missing mutex lock in Game Cooker thread</li>
+<li>Fix Wayland dragging events racing with SDL data offers- #4279</li>
+<li>Fix crash in scripting bindings when unboxing <code>null</code> class</li>
+<li>Fix crash on custom Assimp logger</li>
+<li>Fix crash on headless Editor game run</li>
+<li>Fix crash on inactive DDGI probes on 1st frame</li>
+<li>Fix crash on D3D11 init with debug when Direct3D debug layer is missing</li>
+<li>Fix crash when looping BT with Force Success node</li>
+<li>Fix crash when loading invalid <code>VisjectMeta</code></li>
+<li>Fix crash when using curves inside Anim Graph</li>
+<li>Fix crash when encoding CJK characters from UTF-16  into UTF-8</li>
+<li>Fix crash when <code>GPUBuffer</code> creation fails on D3D11</li>
+<li>Fix crash when skeleton node has invalid binding in Animated Model pose</li>
+<li>Fix crash <code>StringUtils::Copy</code> on Win32 when length is zero</li>
+<li>Fix crash on D3D11 draw without valid state set</li>
+<li>Fix crash on too long path on Unix</li>
+<li>Fix crash when reading process output on Windows with an empty data</li>
+<li>Fix crash when calling <code>DebugCommands</code> from async threads</li>
+<li>Fix crash when using <code>WheeledVehicle</code> as player pawn in Arizona Framework</li>
+<li>Fix crash on invalid Multi Blend 1D indices</li>
 </ul>
 </article>
           </div>
@@ -118,7 +589,7 @@
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/51d0526b31c10eab8fa6225c200e0114a6d7429c/manual/release-notes/1_13/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/a723b65e2bc55116b463e977d38de0ae015e2f3f/manual/release-notes/1_13/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
