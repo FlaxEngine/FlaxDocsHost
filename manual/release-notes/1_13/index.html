@@ -212,6 +212,49 @@ The current plan is as follows:</p>
 <li>Automatic GPU Debug Layer has been disabled in <code>Debug</code> builds and can be activated manually via command line <code>-gpudebug</code> in both <code>Debug</code> and <code>Development</code> builds. <code>GPU_ENABLE_DIAGNOSTICS</code> has been renamed to <code>GPU_ENABLE_DEBUG_LAYER</code>.</li>
 </ul>
 <h2 id="changelog">Changelog</h2>
+<h3 id="version-11370141---4-november-2026">Version 1.13.7014.1 - 4 November 2026</h3>
+<p>Contributors: mafiesto4, meet-brad-ch, GoaLitiuM, cNori, xxSeys1, ItsMrClockwork, fibref</p>
+<p>PRs merged: 22</p>
+<ul>
+<li>Add auto-select to scene editor window tab when using Pilot Actor feature</li>
+<li>Add <code>Scene</code> path and filename to game API</li>
+<li>Add <code>BatchedDrawCall</code> and <code>ConcurrentArenaAllocator</code> to public API</li>
+<li>Add <code>PreSkinnedPosition</code> and <code>PreSkinnedNormal</code> to Decal materials</li>
+<li>Add <code>input.TexCoord3D</code> to Decal for all-axis pixel placement information</li>
+<li>Add <code>BC6H</code> format compression/decompression support on non-Windows platforms</li>
+<li>Add line breaks to save yes no prompts for better readability</li>
+<li>Refactor shadows <code>Normal Offset Scale</code> to be unclamped over distance to properly apply to large local lights</li>
+<li>Fix point light shadow seams at cubemap projection sides to have additional margin for better filtering</li>
+<li>Fix missing <code>Level.SceneLoaded</code> event callback when preloading scenes</li>
+<li>Fix scene actions processing bug</li>
+<li>Fix viewport mouse ray precision and nav gizmo placement</li>
+<li>Fix BC7 texture compression of HDR image with <code>bc7enc16</code> lib on non-Windows platforms</li>
+<li>Fix probe baking finish event when texture compression fails</li>
+<li>Fix partial RPC cleanup on network message</li>
+<li>Fix invoking scripting updates that were added during <code>InvokeOnUpdate</code></li>
+<li>Fix empty new actor name regression</li>
+<li>Fix maximized window flickering on Wayland when restored from layout- #4371</li>
+<li>Fix using material instance with GPU Buffer parameter</li>
+<li>Fix drawing foliage type with only shadows</li>
+<li>Fix the unordered access views of DirectX 12 texture arrays</li>
+<li>Fix <code>GPUContextDX12::ResetUA</code> when multiple UAVs are bound</li>
+<li>Fix Vulkan debug layer warning during compute shader to have proper context loaded</li>
+<li>Fix Vulkan/D3D12 upload page buffer sizes to align properly</li>
+<li>Fix foliage instances dithered transitions over the cull distance or screen size cull to avoid popping artifacts</li>
+<li>Fix assertion failure involving Skinned Meshes</li>
+<li>Fix the index handling of <code>MeshAccelerationStructure</code> meshes merging</li>
+<li>Fix missing <code>Released</code> event call for GPU Resource properties</li>
+<li>Fix drawing bugs on other thread than main (eg. during drag&amp;drop)</li>
+<li>Fix Text Render culling bug when using render origin</li>
+<li>Fix memory allocation in <code>NativeInterop.GetTypeSize</code></li>
+<li>Fix picking nested types in Editor</li>
+<li>Fix <code>stb</code> texture block compression for the lowest mips</li>
+<li>Fix <code>Object Size</code> node in Decals</li>
+<li>Fix actor search highlights placement when changing scenes</li>
+<li>Fix importing glTF roughness and metalness factors with Assimp</li>
+<li>Fix crash on invalid <code>Variant</code> data in a stream</li>
+<li>Fix crash on start with DX12 on Intel Arc</li>
+</ul>
 <h3 id="version-11370120---21-october-2026">Version 1.13.7012.0 - 21 October 2026</h3>
 <p>Contributors: mafiesto4, lifeformed, Muzz, HydrogenC, Niko, GoaLitiuM, xrEugene, RomanZhu, Snakemonster, envision3d, xxSeys1, ThePhantomMask, Tryibion, Duroxxigar, ifromstone, jb-perrier, Alewinn-TerizKoming, luchu1993, TyGrze, ZaPx64, CodeForBeauty, DanielMacura, daveranan, Swiggies, vaibhav8a, ghueldre-pierre, Withaust, killerdevildog, fibref, vthirulo, TONYflare123, hallister, meet-brad-ch</p>
 <p>PRs merged: 130</p>
@@ -589,7 +632,7 @@ The current plan is as follows:</p>
               <div class="contribution">
                 <ul class="nav">
                   <li>
-                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/a723b65e2bc55116b463e977d38de0ae015e2f3f/manual/release-notes/1_13/index.md/#L1" class="contribution-link">Improve this Doc</a>
+                    <a href="https://github.com/FlaxEngine/FlaxDocs/blob/401d5cfcbb905a6d46b90af2208d238f60f132c2/manual/release-notes/1_13/index.md/#L1" class="contribution-link">Improve this Doc</a>
                   </li>
                 </ul>
               </div>
